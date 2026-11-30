@@ -1,0 +1,2 @@
+/* Bramble forest/light palette from bramble-app/src/theme/index.ts. */
+page{--bg:#F6F1E3;--grouped:#EFE9D8;--surface:#FFFDF6;--surface-alt:#F2EBDA;--ink:#3E4A38;--muted:#6B7561;--tertiary:#9AA38E;--line:#E2D9C2;--accent:#7FA05C;--deep:#5C7A40;--berry:#D96A5B;--gold:#E3A93C;}

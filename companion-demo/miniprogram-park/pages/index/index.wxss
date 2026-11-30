@@ -1,0 +1,160 @@
+.home-page {
+  padding-top: 48rpx;
+}
+
+/* 昵称行留出右侧头像空间，避免重叠 */
+.home-page > .page-subtitle {
+  display: block;
+  padding-right: 130rpx;
+  margin-top: 12rpx;
+}
+
+.header-row {
+  align-items: flex-start;
+  position: relative;
+  min-height: 0;
+}
+
+.header-title {
+  flex: 1;
+  margin-right: 140rpx;
+}
+
+/* 头像绝对定位，避免撑高标题行导致昵称与标题间距过大 */
+.avatar-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #dfe0cd;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.status-tag {
+  margin-top: 32rpx;
+}
+
+.status-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #cf6b5c;
+  margin-right: 12rpx;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+}
+
+.stat-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #55743a;
+  line-height: 1.3;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #6b7361;
+  margin-top: 8rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 64rpx;
+  background: #cfd0ba;
+}
+
+.write-btn {
+  background: #4a6b32;
+  border-radius: 32rpx;
+  height: 112rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 48rpx;
+}
+
+.write-btn-text {
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.explore-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 48rpx;
+}
+
+.explore-card {
+  width: calc(50% - 14rpx);
+  margin-right: 28rpx;
+  margin-bottom: 28rpx;
+  background: #ffffff;
+  border-radius: 40rpx;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4rpx 20rpx rgba(74, 107, 50, 0.06);
+}
+
+.explore-card:nth-child(even) {
+  margin-right: 0;
+}
+
+.explore-img {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 28rpx;
+  display: block;
+}
+
+.explore-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2f3626;
+  display: block;
+  margin-top: 24rpx;
+}
+
+.explore-subtitle {
+  font-size: 22rpx;
+  color: #6b7361;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.explore-go {
+  margin-top: 24rpx;
+}
+
+.explore-go-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #55743a;
+}
+
+.explore-go-arrow {
+  font-size: 28rpx;
+  color: #55743a;
+  margin-left: 4rpx;
+}

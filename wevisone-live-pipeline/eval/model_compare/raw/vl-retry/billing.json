@@ -1,0 +1,18 @@
+{
+  "rows": [
+    {
+      "object_id": "ap-5F5ah7CcTnMPj0SLMjxqZc",
+      "description": "irisview-model-compare",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.06692540",
+      "cost_by_resource": {
+        "CPU": "0.00517747",
+        "A10G": "0.05377754",
+        "Network Egress": "0.00171264",
+        "Memory": "0.00625775"
+      }
+    }
+  ],
+  "app_cost_usd": 0.0669254
+}

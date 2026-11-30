@@ -1,0 +1,40 @@
+.settings-page { padding-top: 48rpx; }
+.settings-title { margin-bottom: 8rpx; }
+.settings-list { margin-top: 40rpx; }
+
+.setting-card { margin-bottom: 20rpx; }
+.setting-row { padding: 4rpx 0; }
+.setting-label { font-size: 30rpx; color: #2f3626; }
+.setting-value { font-size: 26rpx; }
+
+.inline-editor {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background: #e8efd9;
+  border-radius: 16rpx;
+}
+.inline-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #2f3626;
+  background: transparent;
+}
+.inline-placeholder { color: #6b7361; }
+.inline-save {
+  background: #4a6b32;
+  color: #fff;
+  border-radius: 999rpx;
+  padding: 12rpx 32rpx;
+  font-size: 26rpx;
+}
+
+.back-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 72rpx;
+}
+.back-text { font-size: 30rpx; color: #4a6b32; }

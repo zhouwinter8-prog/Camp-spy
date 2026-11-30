@@ -1,0 +1,212 @@
+{
+  "奶茶店": {
+    "descriptors": [
+      "奶茶",
+      "茶饮",
+      "饮品店",
+      "茶"
+    ],
+    "queries": [],
+    "definition": "现制奶茶或茶饮饮品店"
+  },
+  "茶叶店": {
+    "descriptors": [
+      "茶叶",
+      "茶业",
+      "茶葉",
+      "茶業",
+      "茶具"
+    ],
+    "queries": [],
+    "definition": "出售茶叶茶具的商店"
+  },
+  "咖啡店": {
+    "descriptors": [
+      "咖啡",
+      "coffee"
+    ],
+    "queries": [],
+    "definition": "制作或售卖咖啡的店铺"
+  },
+  "药店": {
+    "descriptors": [
+      "药店",
+      "药房",
+      "pharmacy"
+    ],
+    "queries": [],
+    "definition": "出售药品的药房"
+  },
+  "餐厅": {
+    "descriptors": [
+      "餐厅",
+      "饭店",
+      "餐馆",
+      "粉面",
+      "快餐",
+      "菜馆",
+      "小馆",
+      "小吃",
+      "食堂"
+    ],
+    "queries": [],
+    "definition": "提供饭菜正餐的小吃店或餐馆"
+  },
+  "出口标识": {
+    "descriptors": [
+      "出口",
+      "exit"
+    ],
+    "queries": [
+      "exit sign"
+    ],
+    "definition": "指示建筑出口的文字图标箭头",
+    "directional": true
+  },
+  "地铁入口": {
+    "descriptors": [
+      "地铁",
+      "地铁口",
+      "subway",
+      "metro"
+    ],
+    "queries": [
+      "subway entrance sign"
+    ],
+    "definition": "地铁车站或入口指引",
+    "directional": true
+  },
+  "自动取款机": {
+    "descriptors": [
+      "自动取款机",
+      "取款",
+      "atm"
+    ],
+    "queries": [
+      "ATM machine"
+    ],
+    "definition": "ATM银行取款设备"
+  },
+  "充电设施": {
+    "descriptors": [
+      "充电",
+      "充电桩",
+      "充电站"
+    ],
+    "queries": [
+      "charging station"
+    ],
+    "definition": "供电或充电设备"
+  },
+  "健身房": {
+    "descriptors": [
+      "健身",
+      "健身房",
+      "gym"
+    ],
+    "queries": [],
+    "definition": "健身锻炼的场所"
+  },
+  "美发店": {
+    "descriptors": [
+      "美发",
+      "沙龙",
+      "理发",
+      "salon"
+    ],
+    "queries": [],
+    "definition": "理发美发沙龙"
+  },
+  "运动场馆": {
+    "descriptors": [
+      "体育",
+      "运动",
+      "球馆",
+      "拳馆",
+      "体育馆"
+    ],
+    "queries": [],
+    "definition": "拳馆球馆等运动场所"
+  },
+  "导向标识": {
+    "descriptors": [
+      "指引",
+      "导向",
+      "指示牌",
+      "指路",
+      "方向"
+    ],
+    "queries": [],
+    "definition": "指示地点和行进方向的牌子",
+    "directional": true
+  },
+  "广告牌": {
+    "descriptors": [
+      "广告",
+      "广告牌",
+      "宣传海报",
+      "促销"
+    ],
+    "queries": [],
+    "definition": "宣传商品服务的海报广告"
+  },
+  "未知": {
+    "descriptors": [],
+    "queries": [],
+    "definition": "文字含糊或无法可靠判断"
+  },
+  "玩具店": {
+    "descriptors": [
+      "玩具",
+      "玩具店",
+      "潮玩"
+    ],
+    "queries": [],
+    "definition": "售卖玩具的店铺"
+  },
+  "洗手设施": {
+    "descriptors": [
+      "洗手台",
+      "洗手池",
+      "洗手盆",
+      "washbasin"
+    ],
+    "queries": [
+      "washbasin"
+    ],
+    "definition": "洗手池洗手台洗手盆，不是卫生间指示"
+  },
+  "警示标识": {
+    "descriptors": [
+      "警示",
+      "小心地滑",
+      "警告"
+    ],
+    "queries": [],
+    "definition": "提醒危险或小心事项"
+  },
+  "提示标识": {
+    "descriptors": [
+      "提示牌",
+      "提示标识",
+      "告示",
+      "须知",
+      "注意事项"
+    ],
+    "queries": [],
+    "definition": "提醒行为规范，如使用后冲水"
+  },
+  "厕所标识": {
+    "descriptors": [
+      "厕所",
+      "洗手间",
+      "卫生间",
+      "restroom",
+      "toilet"
+    ],
+    "queries": [
+      "restroom sign"
+    ],
+    "definition": "洗手间卫生间WC或男女厕所图标，不是洗手池"
+  }
+}

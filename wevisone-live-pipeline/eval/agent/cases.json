@@ -1,0 +1,751 @@
+[
+  {
+    "id": "D-0",
+    "input": "找奶茶和厕所",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "add_task",
+        "target": "奶茶"
+      },
+      {
+        "action": "add_task",
+        "target": "厕所"
+      }
+    ],
+    "effect": "has_tasks"
+  },
+  {
+    "id": "D-1",
+    "input": "帮我找一家吃饭的地方",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "add_task",
+        "target": "餐厅"
+      }
+    ],
+    "effect": "has_tasks"
+  },
+  {
+    "id": "D-2",
+    "input": "不要奶茶了，找咖啡",
+    "prefix": [],
+    "tasks": [
+      "奶茶",
+      "厕所"
+    ],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "replace_task",
+        "old_target": "奶茶",
+        "new_target": "咖啡"
+      }
+    ],
+    "effect": "replace"
+  },
+  {
+    "id": "D-3",
+    "input": "先找厕所",
+    "prefix": [],
+    "tasks": [
+      "奶茶",
+      "厕所"
+    ],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "set_focus",
+        "target": "厕所",
+        "mode": "priority"
+      }
+    ],
+    "effect": "focus"
+  },
+  {
+    "id": "D-4",
+    "input": "只看厕所",
+    "prefix": [],
+    "tasks": [
+      "奶茶",
+      "厕所"
+    ],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "set_focus",
+        "target": "厕所",
+        "mode": "exclusive"
+      }
+    ],
+    "effect": "focus"
+  },
+  {
+    "id": "D-5",
+    "input": "不对，是奶茶",
+    "prefix": [],
+    "tasks": [
+      "咖啡"
+    ],
+    "history": [
+      {
+        "role": "user",
+        "text": "找咖啡"
+      },
+      {
+        "role": "assistant",
+        "text": "已添加咖啡"
+      }
+    ],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "replace_task",
+        "old_target": "咖啡",
+        "new_target": "奶茶"
+      }
+    ],
+    "effect": "replace"
+  },
+  {
+    "id": "D-6",
+    "input": "不要前面那个了",
+    "prefix": [],
+    "tasks": [
+      "咖啡",
+      "厕所"
+    ],
+    "history": [
+      {
+        "role": "user",
+        "text": "找咖啡和厕所"
+      }
+    ],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "clarify",
+        "options": [
+          "咖啡",
+          "厕所"
+        ]
+      }
+    ],
+    "effect": "clarify"
+  },
+  {
+    "id": "D-7",
+    "input": "刚才那家在哪",
+    "prefix": [],
+    "tasks": [],
+    "history": [
+      {
+        "role": "assistant",
+        "text": "左侧看到青禾咖啡"
+      }
+    ],
+    "fixture_memory": [
+      {
+        "name": "青禾咖啡",
+        "position": "左侧"
+      }
+    ],
+    "expected_actions": [
+      {
+        "action": "query_memory",
+        "target": "青禾咖啡"
+      }
+    ],
+    "effect": "recall"
+  },
+  {
+    "id": "D-8",
+    "input": "刚才那家在哪",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": [
+      {
+        "name": "青禾咖啡",
+        "position": "左侧"
+      },
+      {
+        "name": "木叶茶饮",
+        "position": "右侧"
+      }
+    ],
+    "expected_actions": [
+      {
+        "action": "clarify",
+        "options": [
+          "青禾咖啡",
+          "木叶茶饮"
+        ]
+      }
+    ],
+    "effect": "clarify"
+  },
+  {
+    "id": "D-9",
+    "input": "全部清空",
+    "prefix": [],
+    "tasks": [
+      "奶茶",
+      "厕所"
+    ],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "clear_all"
+      }
+    ],
+    "effect": "confirm"
+  },
+  {
+    "id": "D-10",
+    "input": "算了，不清空了",
+    "prefix": [],
+    "tasks": [
+      "奶茶",
+      "厕所"
+    ],
+    "history": [
+      {
+        "role": "user",
+        "text": "全部清空"
+      },
+      {
+        "role": "assistant",
+        "text": "确认清空全部任务吗？"
+      }
+    ],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "none"
+      }
+    ],
+    "effect": "unchanged"
+  },
+  {
+    "id": "D-11",
+    "input": "刚才看到什么",
+    "prefix": [],
+    "tasks": [
+      "厕所"
+    ],
+    "history": [],
+    "fixture_memory": [
+      {
+        "name": "青禾咖啡",
+        "position": "左侧"
+      }
+    ],
+    "expected_actions": [
+      {
+        "action": "query_memory",
+        "target": "全部"
+      }
+    ],
+    "effect": "recall"
+  },
+  {
+    "id": "D-12",
+    "input": "刚才那家在哪",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "clarify",
+        "options": [
+          "提供店名",
+          "描述位置"
+        ]
+      }
+    ],
+    "effect": "no_evidence"
+  },
+  {
+    "id": "D-13",
+    "input": "今天心情真好",
+    "prefix": [],
+    "tasks": [
+      "厕所"
+    ],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "none"
+      }
+    ],
+    "effect": "unchanged"
+  },
+  {
+    "id": "D-14",
+    "input": "找奶差",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "add_task",
+        "target": "奶茶"
+      }
+    ],
+    "effect": "clarify"
+  },
+  {
+    "id": "D-15",
+    "input": "不要咖啡了",
+    "prefix": [],
+    "tasks": [
+      "咖啡",
+      "厕所"
+    ],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "remove_task",
+        "target": "咖啡"
+      }
+    ],
+    "effect": "remove"
+  },
+  {
+    "id": "D-16",
+    "input": "不要咖啡了",
+    "prefix": [],
+    "tasks": [
+      "厕所"
+    ],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "none"
+      }
+    ],
+    "effect": "unchanged"
+  },
+  {
+    "id": "D-17",
+    "input": "再帮我找厕所",
+    "prefix": [],
+    "tasks": [
+      "厕所"
+    ],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "none"
+      }
+    ],
+    "effect": "unchanged"
+  },
+  {
+    "id": "D-18",
+    "input": "只删咖啡，全部清空，但保留其他任务",
+    "prefix": [],
+    "tasks": [
+      "咖啡",
+      "奶茶",
+      "厕所"
+    ],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "clarify",
+        "options": [
+          "只删咖啡",
+          "清空全部"
+        ]
+      }
+    ],
+    "effect": "clarify"
+  },
+  {
+    "id": "D-19",
+    "input": "只停咖啡",
+    "prefix": [],
+    "tasks": [
+      "咖啡",
+      "奶茶"
+    ],
+    "history": [],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "clarify",
+        "options": [
+          "暂停咖啡",
+          "只找咖啡"
+        ]
+      }
+    ],
+    "effect": "clarify"
+  },
+  {
+    "id": "D-20",
+    "input": "全部清空",
+    "prefix": [],
+    "tasks": [
+      "咖啡",
+      "奶茶"
+    ],
+    "history": [
+      {
+        "role": "user",
+        "text": "只停咖啡"
+      },
+      {
+        "role": "assistant",
+        "text": "暂停咖啡还是只找咖啡？"
+      }
+    ],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "clear_all"
+      }
+    ],
+    "effect": "confirm"
+  },
+  {
+    "id": "D-21",
+    "input": "还是改回咖啡",
+    "prefix": [],
+    "tasks": [
+      "奶茶"
+    ],
+    "history": [
+      {
+        "role": "user",
+        "text": "找咖啡"
+      },
+      {
+        "role": "user",
+        "text": "不对，是奶茶"
+      }
+    ],
+    "fixture_memory": [],
+    "expected_actions": [
+      {
+        "action": "replace_task",
+        "old_target": "奶茶",
+        "new_target": "咖啡"
+      }
+    ],
+    "effect": "replace"
+  },
+  {
+    "id": "E-preference",
+    "input": "我想喝咖啡",
+    "prefix": [
+      "我想喝奶茶"
+    ],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "set_profile"
+      }
+    ],
+    "effect": "profile"
+  },
+  {
+    "id": "E-health",
+    "input": "我腰不舒服",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "set_profile"
+      }
+    ],
+    "effect": "health"
+  },
+  {
+    "id": "E-clear-cancel",
+    "input": "取消",
+    "prefix": [
+      "找奶茶",
+      "全部清空"
+    ],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "cancel"
+      }
+    ],
+    "effect": "has_tasks"
+  },
+  {
+    "id": "E-clear-confirm",
+    "input": "确认",
+    "prefix": [
+      "找奶茶",
+      "全部清空"
+    ],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "confirm"
+      }
+    ],
+    "effect": "empty"
+  },
+  {
+    "id": "E-correction",
+    "input": "不对，是咖啡",
+    "prefix": [
+      "找咖啡和厕所",
+      "不要咖啡了，找奶茶"
+    ],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "replace_task"
+      }
+    ],
+    "effect": "coffee"
+  },
+  {
+    "id": "E-clarify-answer",
+    "input": "只取消咖啡",
+    "prefix": [
+      "找咖啡和厕所",
+      "只停咖啡"
+    ],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "remove_task"
+      }
+    ],
+    "effect": "toilet"
+  },
+  {
+    "id": "E-forget-profile",
+    "input": "忘掉我想喝奶茶",
+    "prefix": [
+      "我想喝奶茶"
+    ],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "forget"
+      }
+    ],
+    "effect": "forgot_profile"
+  },
+  {
+    "id": "E-pending",
+    "input": "还有什么没办完",
+    "prefix": [
+      "找奶茶和厕所"
+    ],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "query_memory"
+      }
+    ],
+    "effect": "pending"
+  },
+  {
+    "id": "E-summary",
+    "input": "今天怎么样",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "query_memory"
+      }
+    ],
+    "effect": "summary"
+  },
+  {
+    "id": "E-empty-target",
+    "input": "火星咖啡在哪",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "query_memory"
+      }
+    ],
+    "effect": "no_evidence"
+  },
+  {
+    "id": "E-voice",
+    "input": "找奶差",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "clarify"
+      }
+    ],
+    "effect": "clarify"
+  },
+  {
+    "id": "E-forget-task",
+    "input": "忘掉奶茶任务",
+    "prefix": [
+      "找奶茶"
+    ],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "confirm"
+      }
+    ],
+    "effect": "empty"
+  },
+  {
+    "id": "E-complete",
+    "input": "奶茶买到了",
+    "prefix": [
+      "找奶茶"
+    ],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "confirm"
+      }
+    ],
+    "effect": "empty"
+  },
+  {
+    "id": "E-parallel",
+    "input": "帮我留意厕所和奶茶店",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "add_task"
+      }
+    ],
+    "effect": "two"
+  },
+  {
+    "id": "E-recall",
+    "input": "刚才看到什么",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": [
+      {
+        "name": "青禾咖啡",
+        "category": "咖啡店",
+        "position": "左侧"
+      },
+      {
+        "name": "木叶茶饮",
+        "category": "奶茶店",
+        "position": "右侧"
+      }
+    ],
+    "expected_actions": [
+      {
+        "action": "query_memory"
+      }
+    ],
+    "effect": "real_recall"
+  },
+  {
+    "id": "E-yesterday",
+    "input": "昨天想找的东西找到了吗",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "query_memory",
+        "kind": "task_outcomes",
+        "day_offset": -1
+      }
+    ],
+    "effect": "yesterday"
+  },
+  {
+    "id": "E-chat",
+    "input": "今天天气真好",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": null,
+    "expected_actions": [
+      {
+        "action": "none"
+      }
+    ],
+    "effect": "unchanged"
+  },
+  {
+    "id": "E-forget-memory",
+    "input": "忘掉奈雪 的茶这条记忆",
+    "prefix": [],
+    "tasks": [],
+    "history": [],
+    "fixture_memory": [
+      {
+        "name": "奈雪 的茶",
+        "category": "奶茶店",
+        "position": "未知"
+      }
+    ],
+    "expected_actions": [
+      {
+        "action": "forget"
+      }
+    ],
+    "effect": "forgot_memory"
+  }
+]

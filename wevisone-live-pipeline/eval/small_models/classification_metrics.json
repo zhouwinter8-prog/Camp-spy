@@ -1,0 +1,530 @@
+[
+  {
+    "id": 32,
+    "cpu": 2,
+    "label": "健身房",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 32,
+    "cpu": 4,
+    "label": "健身房",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 57,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "奶茶店",
+    "clip": "提示标识"
+  },
+  {
+    "id": 57,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "奶茶店",
+    "clip": "提示标识"
+  },
+  {
+    "id": 58,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "餐厅",
+    "qwen": "未知",
+    "clip": "奶茶店"
+  },
+  {
+    "id": 58,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "餐厅",
+    "qwen": "未知",
+    "clip": "奶茶店"
+  },
+  {
+    "id": 88,
+    "cpu": 2,
+    "label": "美发店",
+    "descriptor": "美发店",
+    "qwen": "广告牌",
+    "clip": "提示标识"
+  },
+  {
+    "id": 88,
+    "cpu": 4,
+    "label": "美发店",
+    "descriptor": "美发店",
+    "qwen": "广告牌",
+    "clip": "提示标识"
+  },
+  {
+    "id": 89,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "餐厅",
+    "qwen": "未知",
+    "clip": "美发店"
+  },
+  {
+    "id": 89,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "餐厅",
+    "qwen": "未知",
+    "clip": "美发店"
+  },
+  {
+    "id": 101,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "茶叶店"
+  },
+  {
+    "id": 101,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "茶叶店"
+  },
+  {
+    "id": 172,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "导向标识"
+  },
+  {
+    "id": 172,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "导向标识"
+  },
+  {
+    "id": 198,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "奶茶店"
+  },
+  {
+    "id": 198,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "奶茶店"
+  },
+  {
+    "id": 226,
+    "cpu": 2,
+    "label": "未知",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 226,
+    "cpu": 4,
+    "label": "未知",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 228,
+    "cpu": 2,
+    "label": "健身房",
+    "descriptor": "健身房",
+    "qwen": "健身房",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 228,
+    "cpu": 4,
+    "label": "健身房",
+    "descriptor": "健身房",
+    "qwen": "健身房",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 248,
+    "cpu": 2,
+    "label": "未知",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 248,
+    "cpu": 4,
+    "label": "未知",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 268,
+    "cpu": 2,
+    "label": "茶叶店",
+    "descriptor": "奶茶店",
+    "qwen": "茶叶店",
+    "clip": "茶叶店"
+  },
+  {
+    "id": 268,
+    "cpu": 4,
+    "label": "茶叶店",
+    "descriptor": "奶茶店",
+    "qwen": "茶叶店",
+    "clip": "茶叶店"
+  },
+  {
+    "id": 299,
+    "cpu": 2,
+    "label": "未知",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "提示标识"
+  },
+  {
+    "id": 299,
+    "cpu": 4,
+    "label": "未知",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "提示标识"
+  },
+  {
+    "id": 301,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "自动取款机"
+  },
+  {
+    "id": 301,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "自动取款机"
+  },
+  {
+    "id": 322,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "茶叶店"
+  },
+  {
+    "id": 322,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "茶叶店"
+  },
+  {
+    "id": 391,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "奶茶店",
+    "clip": "奶茶店"
+  },
+  {
+    "id": 391,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "奶茶店",
+    "clip": "奶茶店"
+  },
+  {
+    "id": 425,
+    "cpu": 2,
+    "label": "茶叶店",
+    "descriptor": "奶茶店",
+    "qwen": "茶叶店",
+    "clip": "茶叶店"
+  },
+  {
+    "id": 425,
+    "cpu": 4,
+    "label": "茶叶店",
+    "descriptor": "奶茶店",
+    "qwen": "茶叶店",
+    "clip": "茶叶店"
+  },
+  {
+    "id": 426,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "餐厅",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 426,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "餐厅",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 448,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "奶茶店",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 448,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "奶茶店",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 486,
+    "cpu": 2,
+    "label": "导向标识",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 486,
+    "cpu": 4,
+    "label": "导向标识",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 488,
+    "cpu": 2,
+    "label": "未知",
+    "descriptor": "导向标识",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 488,
+    "cpu": 4,
+    "label": "未知",
+    "descriptor": "导向标识",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 529,
+    "cpu": 2,
+    "label": "导向标识",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 529,
+    "cpu": 4,
+    "label": "导向标识",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 530,
+    "cpu": 2,
+    "label": "导向标识",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 530,
+    "cpu": 4,
+    "label": "导向标识",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 559,
+    "cpu": 2,
+    "label": "未知",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "提示标识"
+  },
+  {
+    "id": 559,
+    "cpu": 4,
+    "label": "未知",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "提示标识"
+  },
+  {
+    "id": 560,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "出口标识",
+    "qwen": "出口标识",
+    "clip": "提示标识"
+  },
+  {
+    "id": 560,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "出口标识",
+    "qwen": "出口标识",
+    "clip": "提示标识"
+  },
+  {
+    "id": 588,
+    "cpu": 2,
+    "label": "出口标识",
+    "descriptor": "出口标识",
+    "qwen": "出口标识",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 588,
+    "cpu": 4,
+    "label": "出口标识",
+    "descriptor": "出口标识",
+    "qwen": "出口标识",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 591,
+    "cpu": 2,
+    "label": "奶茶店",
+    "descriptor": "奶茶店",
+    "qwen": "奶茶店",
+    "clip": "奶茶店"
+  },
+  {
+    "id": 591,
+    "cpu": 4,
+    "label": "奶茶店",
+    "descriptor": "奶茶店",
+    "qwen": "奶茶店",
+    "clip": "奶茶店"
+  },
+  {
+    "id": 628,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "广告牌",
+    "clip": "药店"
+  },
+  {
+    "id": 628,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "广告牌",
+    "clip": "药店"
+  },
+  {
+    "id": 646,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 646,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "地铁入口"
+  },
+  {
+    "id": 663,
+    "cpu": 2,
+    "label": "未知",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 663,
+    "cpu": 4,
+    "label": "未知",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 683,
+    "cpu": 2,
+    "label": "运动场馆",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 683,
+    "cpu": 4,
+    "label": "运动场馆",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 701,
+    "cpu": 2,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "奶茶店",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 701,
+    "cpu": 4,
+    "label": "餐厅",
+    "descriptor": "未知",
+    "qwen": "奶茶店",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 702,
+    "cpu": 2,
+    "label": "运动场馆",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "运动场馆"
+  },
+  {
+    "id": 702,
+    "cpu": 4,
+    "label": "运动场馆",
+    "descriptor": "未知",
+    "qwen": "未知",
+    "clip": "运动场馆"
+  }
+]

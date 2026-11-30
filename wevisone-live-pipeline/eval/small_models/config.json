@@ -1,0 +1,96 @@
+{
+  "targets": [
+    {
+      "id": "yoshinoya",
+      "name": "吉野家",
+      "window": [
+        5,
+        25
+      ],
+      "kind": "name"
+    },
+    {
+      "id": "nayuki",
+      "name": "奈雪的茶",
+      "window": [
+        22,
+        31
+      ],
+      "kind": "name_proxy_for_category"
+    },
+    {
+      "id": "restroom",
+      "name": "厕所图标",
+      "window": [
+        26.5,
+        29.5
+      ],
+      "kind": "icon"
+    }
+  ],
+  "window_convention": "左闭右开；仅可读窗作为召回分母，窗外报警另报，不能直接当误报",
+  "name_matching": "去空白及标点；单框及通用空间相邻双框拼接后，枚举长度N-1/N/N+1子串，编辑距离<=1；同时保留纯单框计数；空间规则见analyze.py candidates，无品牌条件",
+  "ocr_tiles": "2x2或3x2，每块宽高为无重叠块的1.2倍，等距覆盖整帧",
+  "detector_prompts": [
+    "restroom sign",
+    "toilet sign",
+    "WC sign"
+  ],
+  "detector_confidence": 0.1,
+  "detector_imgsz": 960,
+  "descriptor_rule": "按taxonomy原始顺序取第一个匹配类，保留全部命中类供审查；空命中未知",
+  "annotation_status": "初标，待协调Claude复核，不能称为最终人工真值",
+  "evidence_times": [
+    10.0,
+    18.5,
+    23.0,
+    27.0,
+    28.0,
+    30.0
+  ],
+  "icon_review_times": [
+    26.5,
+    27.0,
+    27.5,
+    28.0,
+    28.5,
+    29.0
+  ],
+  "evidence_by_target": {
+    "yoshinoya": [
+      10.0,
+      18.5
+    ],
+    "nayuki": [
+      23.0,
+      30.0
+    ],
+    "restroom": [
+      27.0,
+      27.5,
+      28.5
+    ]
+  },
+  "failure_examples": [
+    {
+      "config": "960",
+      "ts": 24.0
+    },
+    {
+      "config": "1920",
+      "ts": 18.5
+    },
+    {
+      "config": "1920",
+      "ts": 26.0
+    },
+    {
+      "config": "server_rec1920",
+      "ts": 18.5
+    }
+  ],
+  "main_step": 0.5,
+  "negative_step": 1.0,
+  "native_detector_imgsz": 1920,
+  "restroom_evidence_mode": "full_native"
+}

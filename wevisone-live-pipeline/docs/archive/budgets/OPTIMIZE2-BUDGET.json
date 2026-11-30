@@ -1,0 +1,39 @@
+{
+  "experiment": "OPTIMIZE2 single 40s comparison",
+  "baseline": "runtime/20261107-033754",
+  "baseline_commit": "4cbdd10",
+  "estimated_runtime_s": [
+    70,
+    200
+  ],
+  "estimated_allowance_usd": [
+    0.04,
+    0.18
+  ],
+  "gpu": "A10G",
+  "gpu_containers": 1,
+  "gpu_max_requests": 24,
+  "max_session_s": 300,
+  "cpu": "Modal 2 CPU / 2048MiB / 1 container",
+  "cpu_max_requests": 96,
+  "personal_spending_authorized": false,
+  "existing_credits_only": true,
+  "input": "same 40s / 2fps / 960x540",
+  "policy": {
+    "adjacent_threshold": 0.065,
+    "max_segment_span_s": 1,
+    "icon_fallback_every_keyframes": 3,
+    "candidate_per_frame_cap": 2
+  },
+  "stop": [
+    "first inference failure",
+    "300s",
+    "one video feed drained"
+  ],
+  "created_at": 1793994945.1291895,
+  "ocr_weights": [
+    "ch_PP-OCRv4_det_infer.onnx 4745517 bytes",
+    "ch_PP-OCRv4_rec_infer.onnx 10857958 bytes",
+    "ch_ppocr_mobile_v2.0_cls_infer.onnx 585532 bytes"
+  ]
+}

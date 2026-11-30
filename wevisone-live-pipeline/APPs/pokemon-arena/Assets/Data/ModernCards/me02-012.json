@@ -1,0 +1,43 @@
+{
+  "id": "me02-012",
+  "name": "Charmeleon",
+  "localId": "012",
+  "hp": 110,
+  "types": [
+    "Fire"
+  ],
+  "stage": "Stage1",
+  "evolveFrom": "Charmander",
+  "abilities": null,
+  "attacks": [
+    {
+      "cost": [
+        "Fire"
+      ],
+      "name": "Steady Firebreathing",
+      "damage": 40
+    }
+  ],
+  "weaknesses": [
+    {
+      "type": "Water",
+      "value": "×2"
+    }
+  ],
+  "retreat": 2,
+  "regulationMark": "I",
+  "legal": {
+    "standard": true,
+    "expanded": true
+  },
+  "set": {
+    "cardCount": {
+      "official": 94,
+      "total": 130
+    },
+    "id": "me02",
+    "logo": "https://assets.tcgdex.net/en/me/me02/logo",
+    "name": "Phantasmal Flames"
+  },
+  "updated": "2026-08-16T20:05:43+08:00"
+}

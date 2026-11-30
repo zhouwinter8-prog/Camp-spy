@@ -1,0 +1,322 @@
+[
+  {
+    "app_id": "ap-IFPGaEqimhhyFEOFOiKc81",
+    "description": "irisview-small-models",
+    "state": "ephemeral",
+    "tasks": "1",
+    "created_at": "2026-11-07 20:42:52+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-5F5ah7CcTnMPj0SLMjxqZc",
+    "description": "irisview-model-compare",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 20:47:02+08:00",
+    "stopped_at": "2026-11-07 20:50:18+08:00"
+  },
+  {
+    "app_id": "ap-bE8W3AOSF7lQAc6qRFPSIh",
+    "description": "irisview-model-compare",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 20:45:44+08:00",
+    "stopped_at": "2026-11-07 20:46:04+08:00"
+  },
+  {
+    "app_id": "ap-zPGLPcRhDkgnxGYQZooE5y",
+    "description": "irisview-model-compare",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 20:40:50+08:00",
+    "stopped_at": "2026-11-07 20:45:29+08:00"
+  },
+  {
+    "app_id": "ap-8CKWx0YJbhBII378PtGB3i",
+    "description": "irisview-small-models",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 20:38:45+08:00",
+    "stopped_at": "2026-11-07 20:43:04+08:00"
+  },
+  {
+    "app_id": "ap-SlNHXOGpBsNV9kD8nm2Ekf",
+    "description": "irisview-small-models",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 20:38:05+08:00",
+    "stopped_at": "2026-11-07 20:39:24+08:00"
+  },
+  {
+    "app_id": "ap-yYS0LixZN1RhkP3r6NZbkI",
+    "description": "irisview-model-compare",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 20:37:26+08:00",
+    "stopped_at": "2026-11-07 20:38:36+08:00"
+  },
+  {
+    "app_id": "ap-A9gEdEkfYnOWOCfDR5cDnH",
+    "description": "irisview-small-models",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 20:36:20+08:00",
+    "stopped_at": "2026-11-07 20:37:40+08:00"
+  },
+  {
+    "app_id": "ap-BY2mF9dU0Jg1uXtbHNP6bD",
+    "description": "irisview-small-models",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 20:34:44+08:00",
+    "stopped_at": "2026-11-07 20:39:18+08:00"
+  },
+  {
+    "app_id": "ap-JuED6FHl1wV6zItV3JEVtJ",
+    "description": "irisview-asr",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-11-07 19:41:58+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-MyxKB0NdBYD9hYVfPfsUsE",
+    "description": "irisview-asr",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 19:40:34+08:00",
+    "stopped_at": "2026-11-07 19:41:57+08:00"
+  },
+  {
+    "app_id": "ap-TcOXf2KtkC5FJONbuPGtqV",
+    "description": "irisview-asr",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 19:39:00+08:00",
+    "stopped_at": "2026-11-07 19:40:10+08:00"
+  },
+  {
+    "app_id": "ap-eissES1Mup0MIbOF5RmRtn",
+    "description": "irisview-asr",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 19:37:58+08:00",
+    "stopped_at": "2026-11-07 19:38:45+08:00"
+  },
+  {
+    "app_id": "ap-JvZJmj4QeGNaC6lAlMY6ds",
+    "description": "irisview-asr",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 19:35:41+08:00",
+    "stopped_at": "2026-11-07 19:37:45+08:00"
+  },
+  {
+    "app_id": "ap-AXGGu1mWos3QIv4TRJhxES",
+    "description": "irisview-live-inference",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 19:25:07+08:00",
+    "stopped_at": "2026-11-07 19:27:04+08:00"
+  },
+  {
+    "app_id": "ap-DuyLvc7ZS6r6AoyGow3Nrm",
+    "description": "irisview-live-inference",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-07 19:10:18+08:00",
+    "stopped_at": "2026-11-07 19:11:12+08:00"
+  },
+  {
+    "app_id": "ap-Ct1GAegIrwmoHjWmE3fuFg",
+    "description": "openloong-longtask4-semantic-realtime",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-07 17:32:25+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-LFnjNUwJ8dDdRRKxbhdgma",
+    "description": "openloong-round3-AC-supplement-confirmation",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-07 13:49:12+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-H5Q7ZjjETTdj3erKQJFZWE",
+    "description": "openloong-round3-AC-primary-confirmation",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-07 13:05:01+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-2NdQOd3OsuEl8TECzT1GjN",
+    "description": "openloong-round3-realtime",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-07 10:51:53+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-UX6cxDTBuTF4lyQpHcszEJ",
+    "description": "openloong-longtask3",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 21:42:05+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-u1J6U7br6EDnLiv2Mn2j3j",
+    "description": "openloong-time-execution",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 18:49:54+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-s0Kvks5Qt3uazFHFW4vtw0",
+    "description": "openloong-time-planner-final-real",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 18:14:18+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-2ZaAio83U0YU2IAdbcd5Uw",
+    "description": "openloong-time-planner-final",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 18:06:40+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-FJ8KMMF2r3wl1zAndWhK1r",
+    "description": "openloong-time-planner-trap",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 17:50:47+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-doVzOBpSTc52WWmAplPTa8",
+    "description": "openloong-region-only",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 14:29:09+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-UTYVBRNaOwHBG9WWiFT0G1",
+    "description": "openloong-baseline-comparison",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 13:43:53+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-ntu66OvEUnBsPbwrLBogne",
+    "description": "openloong-control-timeout",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 13:23:38+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-oFYe1R10svVnADVhP665Fi",
+    "description": "openloong-straight-region",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 12:30:59+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-1AB5960vlbev3NAgJijxiA",
+    "description": "openloong-strict-region",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 11:26:54+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-AGau6DUHVtKYKnAd8XsaBK",
+    "description": "openloong-trap160",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 09:48:38+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-gOMIDa8IC1vQJ90gnkTZmD",
+    "description": "openloong-trap-retry",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 09:29:10+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-hVxXrXh3TzLZpMDNgsj8O1",
+    "description": "openloong-trap-test",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 09:09:10+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-WPZQ60XpX9r9JzyQI3jZYL",
+    "description": "openloong-empty-goal-400",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 08:42:24+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-QpoHvLRZh3UkCzcdh24JZN",
+    "description": "openloong-empty-goal",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 08:08:49+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-A0UyPRGyUCvbqEuXYeHpWj",
+    "description": "openloong-input-gate",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 08:02:01+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-PtuuAG02aWsw3T0Qi0dOS1",
+    "description": "openloong-step21",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 03:27:05+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-QMLLo7ODbzTj3s8IBGKm9x",
+    "description": "openloong-step2",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 02:51:22+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-aqkDdtz94CBFdLX6HyXDGM",
+    "description": "openloong-slam",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-10-06 00:56:13+08:00",
+    "stopped_at": null
+  },
+  {
+    "app_id": "ap-FdxVVQZndRKAPoqqCpuVjZ",
+    "description": "gobang-ai",
+    "state": "deployed",
+    "tasks": "0",
+    "created_at": "2026-03-20 15:23:12+08:00",
+    "stopped_at": null
+  }
+]

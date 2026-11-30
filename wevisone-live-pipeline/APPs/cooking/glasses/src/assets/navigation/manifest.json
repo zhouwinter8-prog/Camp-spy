@@ -1,0 +1,23 @@
+{
+  "width": 600,
+  "height": 260,
+  "textureWidth": 192,
+  "textureHeight": 83,
+  "frames": [
+    "idle",
+    "pepper-prep",
+    "pepper-cook",
+    "meat-cook",
+    "pepper-finish",
+    "tomato-prep",
+    "egg-cook",
+    "tomato-cook",
+    "tomato-finish",
+    "soup-prep",
+    "soup-boil",
+    "soup-finish",
+    "served",
+    "tomato-served",
+    "soup-served"
+  ]
+}

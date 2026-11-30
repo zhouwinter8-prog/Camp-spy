@@ -1,0 +1,19 @@
+{
+  "frozen_at": 1793997773.5863166,
+  "basis": "dev only; no held-out inference yet",
+  "sha256": {
+    "tracking.py": "2518b9c86569ed28d0d944a7362e25b884a721087b61f3f2f7a8d75d3409eaeb",
+    "scheduling.py": "29622af2b26ad95932936a39bd3856ce8b890213e15500ddb827b4251a87f58c",
+    "intents.py": "306c71bf08e9d6087d289712b8b51cec556276043ee532795c7abf61a8cc6438",
+    "taxonomy.json": "c4f2eca8b17ac9666dd00f225637c9efcac2e6b502ab8209b557ed46ac5f29ee",
+    "understanding.py": "410ef47a70cadbffa90a58ff9430a5bfbdf052520c07703a7d65cbe0e6153094",
+    "modal_worker.py": "e459d363231c3c1c6f75e6d432ac6fcbce1765b05cdd5074a0e9eed6c8ecd582",
+    "track_pipeline.py": "878ea02211766abb4e169823d031e3be91163b0d2142bbfe5ba9a28187d27d00",
+    "server.py": "f845cabaf3485f0f4b17d2393c14f7268ba80d8425e60a9a2bc3f6e6546f6562",
+    "unified_memory.py": "113417bfb4c13f3ee4497a69e39fc5fb3766005f232f774f39fb42b617370840",
+    "benchmark_batch.py": "71c76d26a4c0d34348f3b19bfa76aa3c53b42a021c88ce01ca32a2e35afadaba"
+  },
+  "cpu_detector": "unavailable within setup budget",
+  "object_path": "time-paced WeVisOne referring then neutral crop understanding",
+  "no_holdout_tuning": true
+}

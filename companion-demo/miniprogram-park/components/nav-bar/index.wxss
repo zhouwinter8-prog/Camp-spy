@@ -1,0 +1,46 @@
+/* 自定义导航栏：米黄背景，与页面内容一致，无白条 */
+.nav-bar-wrap {
+  width: 100%;
+  background: #faf6e6;
+  box-sizing: border-box;
+}
+.nav-bar-inner {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+}
+.nav-back, .nav-back-placeholder, .nav-right-placeholder {
+  width: 88rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 2;
+}
+.nav-back { justify-content: center; }
+.nav-back-hover { opacity: 0.55; }
+/* 用两条 border 旋转绘制 chevron，接近微信原生返回图标 */
+.nav-back-chevron {
+  width: 22rpx;
+  height: 22rpx;
+  border-left: 4rpx solid #2f3626;
+  border-bottom: 4rpx solid #2f3626;
+  transform: rotate(45deg);
+  margin-left: 6rpx;
+}
+.nav-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2f3626;
+  white-space: nowrap;
+  max-width: 440rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

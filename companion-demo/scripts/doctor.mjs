@@ -1,0 +1,14 @@
+import {existsSync,readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const root=new URL('../',import.meta.url);
+const has=p=>existsSync(new URL(p,root));
+const probe=(cmd,args)=>{const r=spawnSync(cmd,args,{encoding:'utf8',windowsHide:true,timeout:15000});return r.status===0?r.stdout.trim():null;};
+const python=probe('py',['-3.12','-c','import sys;print(sys.version.split()[0])'])||probe('python',['-c','import sys;print(sys.version.split()[0])']);
+const env=has('.env')?readFileSync(new URL('.env',root),'utf8'):'';
+const configured=!!(process.env.LLM_API_KEY||process.env.DEEPSEEK_API_KEY||env.split(/\r?\n/).some(line=>/^\s*(LLM_API_KEY|DEEPSEEK_API_KEY)\s*=\s*[^#\s]+/.test(line)&&!/(your-key|replace|example)/i.test(line)));
+const report={node:process.versions.node,python,platform:process.platform,root:fileURLToPath(root),apiKeyConfigured:configured,dependencies:has('node_modules/ws/package.json'),models:{whisper:has('models/whisper-base/model.bin'),vector:has('models/memory-embedding/manifest.json'),chattts:has('models/chattts/manifest.json'),sensevoice:has('models/sensevoice-small/manifest.json')},runtimes:{whisper:has('vendor/voice/faster_whisper'),vector:has('vendor/vector/fastembed'),pipecat:has('vendor/pipecat/pipecat'),chattts:has('vendor/chattts-runtime/Scripts/python.exe'),sensevoice:has('vendor/sensevoice-runtime/Scripts/python.exe')},checks:{}};
+for(const name of ['chattts','sensevoice'])if(report.runtimes[name])report.checks[name]=!!probe(fileURLToPath(new URL(`vendor/${name}-runtime/Scripts/python.exe`,root)),['-c',`import ${name==='chattts'?'torch,ChatTTS':'torch,funasr'};print('ok')`]);
+console.log(JSON.stringify(report,null,2));
+console.log('Core: npm ci -> configure .env -> npm test -> npm start. Full: setup-windows.cmd --full.');
+if(!report.dependencies||Number(process.versions.node.split('.')[0])<24)process.exitCode=1;

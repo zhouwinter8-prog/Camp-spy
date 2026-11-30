@@ -1,0 +1,13 @@
+{
+  "description": "小棘文字陪伴小程序",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "appid": "wx07c9f76ff74896f7",
+  "projectname": "xiaoj-companion",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "urlCheck": true
+  }
+}

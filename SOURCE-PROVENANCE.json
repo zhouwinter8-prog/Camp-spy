@@ -1,0 +1,18 @@
+{
+  "title": "山友",
+  "snapshot_date": "2026-11-30",
+  "projects": {
+    "companion-demo": {
+      "origin": "https://github.com/zhouwinter8-prog/xiaoj-wechat-companion.git",
+      "base_commit": "d293f02a35bd6276bbb598424430b3485e49e5f0",
+      "snapshot_includes_local_changes": true
+    },
+    "wevisone-live-pipeline": {
+      "origin": "https://github.com/joejoy-oss/wevisone-live-pipeline.git",
+      "base_commit": "6a35c45d83affc66a70c01cd7f1f3f9de4a33ca7",
+      "snapshot_includes_local_changes": true
+    }
+  },
+  "excluded": "credentials, personal databases, models, installed dependencies, local runtime outputs",
+  "companion_export": "scripts/package-source.py, supplemented with current tracked mobile source"
+}

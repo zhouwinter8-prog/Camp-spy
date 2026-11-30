@@ -1,0 +1,64 @@
+<nav-bar title="个人中心" />
+<view class="page profile-page">
+  <!-- 资料卡：点击进入编辑资料 -->
+  <view class="card profile-card" bindtap="goEditProfile">
+    <image class="avatar profile-avatar" src="{{avatar}}" mode="aspectFill" />
+    <view class="grow profile-info">
+      <text class="profile-name">{{nickname}}</text>
+      <text class="muted profile-meta">{{metaText}}</text>
+    </view>
+    <text class="icon-pencil">✎</text>
+  </view>
+
+  <!-- 游客绑定微信入口：紧跟资料卡 -->
+  <view wx:if="{{isGuest === true}}" class="card menu-card bind-card" bindtap="bindWechat">
+    <view class="between">
+      <view class="row bind-left">
+        <view class="bind-icon">
+          <image class="bind-icon-img" src="/images/wechat-icon.png" mode="aspectFill" />
+        </view>
+        <view class="bind-texts">
+          <text class="menu-label">微信一键登录</text>
+          <text class="muted bind-sub">登录后开启云端聊天；成长数据暂存当前设备</text>
+        </view>
+      </view>
+      <view class="row menu-right">
+        <text class="icon-chevron">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="section-wrap">
+    <view class="section-heading">
+      <text class="section-label">我的乐园</text>
+      <view class="section-line"></view>
+    </view>
+    <view class="card menu-card" bindtap="goBadge">
+      <view class="between">
+        <text class="menu-label">我的徽章墙</text>
+        <view class="row menu-right">
+          <text class="muted menu-hint">{{badgeHint}}</text>
+          <text class="icon-chevron">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录：仅已绑定微信时显示 -->
+  <view wx:if="{{isGuest === false}}" class="card menu-card logout-card" bindtap="signOut">
+    <view class="between">
+      <text class="menu-label logout-label">退出登录</text>
+      <view class="row menu-right">
+        <text class="icon-chevron">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 返回首页 -->
+  <view class="back-wrap">
+    <view class="btn-ghost back-pill" bindtap="goBack">
+      <text>返回首页</text>
+    </view>
+  </view>
+</view>

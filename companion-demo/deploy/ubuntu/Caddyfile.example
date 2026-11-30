@@ -1,0 +1,12 @@
+# Replace with a domain you control. This is not a live domain or deployed config.
+api.example.com {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        X-Frame-Options DENY
+    }
+    reverse_proxy 127.0.0.1:3020 {
+        flush_interval -1
+    }
+}

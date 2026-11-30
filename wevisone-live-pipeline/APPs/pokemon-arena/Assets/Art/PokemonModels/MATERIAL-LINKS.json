@@ -1,0 +1,24 @@
+{
+  "Bulbasaur": {
+    "Material #12": "pm0001_00_BodyB1.png",
+    "Material #11": "pm0001_00_Eye1_Merged.png",
+    "Material #10": "pm0001_00_BodyA1.png"
+  },
+  "Ivysaur": {
+    "Material #46": "pm0002_00_BodyA1.png",
+    "Material #47": "pm0002_00_Eye1.png",
+    "Material #48": "pm0002_00_BodyB1.png",
+    "Material #49": "pm0002_00_BodyC1.png"
+  },
+  "Charmander": {
+    "Material #34": "pm0004_00_Eye1.png",
+    "Material #35": "pm0004_00_Body1.png",
+    "Mat": null
+  },
+  "Charmeleon": {
+    "Material #34": "pm0005_00_Body1.png",
+    "Material #35": "pm0005_00_Eye1_Merged.png",
+    "Mat": null,
+    "Mat.1": null
+  }
+}

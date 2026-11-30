@@ -1,0 +1,180 @@
+{
+  "repository": "https://github.com/PoGo-Devs/PoGo-3D-Assets",
+  "status": "community assets; underlying Pokemon rights not granted by download",
+  "files": [
+    {
+      "file": "001_Bulbasaur/Bulbasaur.fbx",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/001_Bulbasaur/Bulbasaur.fbx",
+      "sha256": "78960d3aa595afdf7512a82c868463054a20049b958fa84d719e4d260767c382",
+      "bytes": 421648
+    },
+    {
+      "file": "001_Bulbasaur/Bulbasaur_anim_Attack.fbx",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/001_Bulbasaur/Bulbasaur_anim_Attack.fbx",
+      "sha256": "9b3db2fd3f10a60f22c7a215c7e0428358b662d319f17b551768616c512e1820",
+      "bytes": 601840
+    },
+    {
+      "file": "001_Bulbasaur/tex/pm0001_00_BodyA1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/001_Bulbasaur/tex/pm0001_00_BodyA1.png",
+      "sha256": "15ec199d017d4144c7a6ef0fef1bd36d436c02ca2b15048f2f23f4867d21e9a6",
+      "bytes": 61724
+    },
+    {
+      "file": "001_Bulbasaur/tex/pm0001_00_BodyB1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/001_Bulbasaur/tex/pm0001_00_BodyB1.png",
+      "sha256": "f73c63282c5c171a40734b3e43e22cedf0fedebd2798e6f118710dad53048faf",
+      "bytes": 30213
+    },
+    {
+      "file": "001_Bulbasaur/tex/pm0001_00_Eye1_Merged.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/001_Bulbasaur/tex/pm0001_00_Eye1_Merged.png",
+      "sha256": "d1270a6f24401c68ce542b65ee2344b3a78c7352666fbb6031a8b2dce7c4bd58",
+      "bytes": 31663
+    },
+    {
+      "file": "002_Ivysaur/Ivysaur.fbx",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/002_Ivysaur/Ivysaur.fbx",
+      "sha256": "e239ec05e53a65824acfd6a36c9f00aadad8a122c248c9aadff1fcbd58caeb63",
+      "bytes": 475280
+    },
+    {
+      "file": "002_Ivysaur/tex/pm0002_00_BodyA1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/002_Ivysaur/tex/pm0002_00_BodyA1.png",
+      "sha256": "b4c510b80301f3650758d6495ae1c685936ed6d14be4a0c20ce1ae11b1184a96",
+      "bytes": 40777
+    },
+    {
+      "file": "002_Ivysaur/tex/pm0002_00_BodyB1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/002_Ivysaur/tex/pm0002_00_BodyB1.png",
+      "sha256": "76faef7511d14c4ea28ca4106cef84e3aa685c949b7fbd30706cc90ba323bac9",
+      "bytes": 28509
+    },
+    {
+      "file": "002_Ivysaur/tex/pm0002_00_BodyC1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/002_Ivysaur/tex/pm0002_00_BodyC1.png",
+      "sha256": "fe985a9feb537893f7fa1635591154c1ec9334bd156cc65ca811cceab470f0e9",
+      "bytes": 8229
+    },
+    {
+      "file": "002_Ivysaur/tex/pm0002_00_Eye1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/002_Ivysaur/tex/pm0002_00_Eye1.png",
+      "sha256": "ed60615cbe2b3c862e422afe6942667886e65e362c1a5116dd88d4ac85c0abd0",
+      "bytes": 30188
+    },
+    {
+      "file": "004_Charmander/Charmander.fbx",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/004_Charmander/Charmander.fbx",
+      "sha256": "7d4409fe2d796971ddea16d6bbd9f2c49271ffca966aa68f1d227a0858653440",
+      "bytes": 354816
+    },
+    {
+      "file": "004_Charmander/tex/773dee750c33093fd74279637db1a38b.jpg",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/004_Charmander/tex/773dee750c33093fd74279637db1a38b.jpg",
+      "sha256": "e17ebdb0a46c6b184900f14e501686e67326b5bef08bb56e81c12e6d00726164",
+      "bytes": 45489
+    },
+    {
+      "file": "004_Charmander/tex/pm0004_00_Body1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/004_Charmander/tex/pm0004_00_Body1.png",
+      "sha256": "eef06a159856b5cbf88ec3083ad4d6822dd800b8db2e204eac7516495cd93ad3",
+      "bytes": 26794
+    },
+    {
+      "file": "004_Charmander/tex/pm0004_00_Eye1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/004_Charmander/tex/pm0004_00_Eye1.png",
+      "sha256": "8b91af9774a8de865571d408c54ede37590bea7cd0681b67aa29be8908d053e9",
+      "bytes": 34608
+    },
+    {
+      "file": "004_Charmander/tex/pm0004_00_FireCoreA1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/004_Charmander/tex/pm0004_00_FireCoreA1.png",
+      "sha256": "f96639678bcbf86e6155721a3d78b2b401e66f2a9be395fe2e6c7037fcb1bcca",
+      "bytes": 580
+    },
+    {
+      "file": "004_Charmander/tex/pm0004_00_FireCoreA2.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/004_Charmander/tex/pm0004_00_FireCoreA2.png",
+      "sha256": "be2eed9595c7fb7049286d0ff526bfdad148c63aa8f0b505c422f0ad4201f6b0",
+      "bytes": 399
+    },
+    {
+      "file": "004_Charmander/tex/pm0004_00_FireStenA1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/004_Charmander/tex/pm0004_00_FireStenA1.png",
+      "sha256": "183a1b532ab00ecd2347f9e5e5ea8f07bedd157f474b4a62dc668cec59eb4eb2",
+      "bytes": 11646
+    },
+    {
+      "file": "004_Charmander/tex/pm0004_00_FireStenA2.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/004_Charmander/tex/pm0004_00_FireStenA2.png",
+      "sha256": "1ca063c3d645f5b18603dcf951d2e4db5513e9d9c3c4785ac9763f08beef7849",
+      "bytes": 5965
+    },
+    {
+      "file": "004_Charmander/tex/pm0004_00_FireStenAMask.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/004_Charmander/tex/pm0004_00_FireStenAMask.png",
+      "sha256": "24890b1cc2ff98b8420d5e6f0210b3f2ba6bcbbe7e2b3800e6b2127fdd04deb3",
+      "bytes": 508
+    },
+    {
+      "file": "005_Charmeleon/Charmeleon.fbx",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/005_Charmeleon/Charmeleon.fbx",
+      "sha256": "6d3f59a78d8c81429326af9338625a2c053b3aeaee2dff450d37dcffa70f2dd5",
+      "bytes": 362992
+    },
+    {
+      "file": "005_Charmeleon/tex/pm0005_00_Body1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/005_Charmeleon/tex/pm0005_00_Body1.png",
+      "sha256": "12d4e19106e8e06e043345b6f76fa4e1d2b7b8f1e2fd1528565b0b7e3a10206b",
+      "bytes": 46726
+    },
+    {
+      "file": "005_Charmeleon/tex/pm0005_00_Eye1_Merged.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/005_Charmeleon/tex/pm0005_00_Eye1_Merged.png",
+      "sha256": "593545d4274d86e666222a6af668f45b5e1b895c729b8ad62bbb4f3040981d86",
+      "bytes": 33177
+    },
+    {
+      "file": "005_Charmeleon/tex/pm0005_00_FireCoreA1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/005_Charmeleon/tex/pm0005_00_FireCoreA1.png",
+      "sha256": "f96639678bcbf86e6155721a3d78b2b401e66f2a9be395fe2e6c7037fcb1bcca",
+      "bytes": 580
+    },
+    {
+      "file": "005_Charmeleon/tex/pm0005_00_FireCoreA1Id.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/005_Charmeleon/tex/pm0005_00_FireCoreA1Id.png",
+      "sha256": "880bef26b9d67f14fb13aad8e5ec12f2b61941421d04b8f6e6df8f5cbd290520",
+      "bytes": 2282
+    },
+    {
+      "file": "005_Charmeleon/tex/pm0005_00_FireCoreA2.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/005_Charmeleon/tex/pm0005_00_FireCoreA2.png",
+      "sha256": "be2eed9595c7fb7049286d0ff526bfdad148c63aa8f0b505c422f0ad4201f6b0",
+      "bytes": 399
+    },
+    {
+      "file": "005_Charmeleon/tex/pm0005_00_FireStenA1.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/005_Charmeleon/tex/pm0005_00_FireStenA1.png",
+      "sha256": "a6a0930410b7d3dbb73ec01162bf2d4ca99de193de7bbb0fe0d5f1816c0ec1cb",
+      "bytes": 11646
+    },
+    {
+      "file": "005_Charmeleon/tex/pm0005_00_FireStenA1Id.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/005_Charmeleon/tex/pm0005_00_FireStenA1Id.png",
+      "sha256": "ef802a4f38ce43a35fd837dc1e4582f08c83570c45ad4849bbe4e3b1bbec5066",
+      "bytes": 2035
+    },
+    {
+      "file": "005_Charmeleon/tex/pm0005_00_FireStenA2.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/005_Charmeleon/tex/pm0005_00_FireStenA2.png",
+      "sha256": "caec7f75410762190d77ed7b477caf0e264b2e38915f457b7a34b80d3a21c4df",
+      "bytes": 5965
+    },
+    {
+      "file": "005_Charmeleon/tex/pm0005_00_FireStenAMask.png",
+      "url": "https://raw.githubusercontent.com/PoGo-Devs/PoGo-3D-Assets/master/Pokemon-Gen1/005_Charmeleon/tex/pm0005_00_FireStenAMask.png",
+      "sha256": "24890b1cc2ff98b8420d5e6f0210b3f2ba6bcbbe7e2b3800e6b2127fdd04deb3",
+      "bytes": 508
+    }
+  ]
+}

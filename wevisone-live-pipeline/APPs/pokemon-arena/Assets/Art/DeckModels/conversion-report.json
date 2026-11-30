@@ -1,0 +1,98 @@
+[
+  {
+    "file": "0115_Kangaskhan.glb",
+    "meshes": 2,
+    "animations": 0,
+    "textures": 5
+  },
+  {
+    "file": "0133_Eevee.glb",
+    "meshes": 4,
+    "animations": 1,
+    "textures": 3
+  },
+  {
+    "file": "0146_Moltres.glb",
+    "meshes": 3,
+    "animations": 2,
+    "textures": 3
+  },
+  {
+    "file": "0196_Espeon.glb",
+    "meshes": 6,
+    "animations": 1,
+    "textures": 3
+  },
+  {
+    "file": "0197_Umbreon.glb",
+    "meshes": 8,
+    "animations": 1,
+    "textures": 3
+  },
+  {
+    "file": "0494_Victini.glb",
+    "meshes": 6,
+    "animations": 1,
+    "textures": 3
+  },
+  {
+    "file": "0587_Emolga.glb",
+    "meshes": 1,
+    "animations": 0,
+    "textures": 3
+  },
+  {
+    "file": "0653_Fennekin.glb",
+    "meshes": 4,
+    "animations": 0,
+    "textures": 4
+  },
+  {
+    "file": "0654_Braixen.glb",
+    "meshes": 7,
+    "animations": 0,
+    "textures": 6
+  },
+  {
+    "file": "0655_Delphox.glb",
+    "meshes": 7,
+    "animations": 0,
+    "textures": 6
+  },
+  {
+    "file": "0717_Yveltal.glb",
+    "meshes": 5,
+    "animations": 0,
+    "textures": 6
+  },
+  {
+    "file": "0807_Zeraora.glb",
+    "meshes": 3,
+    "animations": 0,
+    "textures": 3
+  },
+  {
+    "file": "0848_Toxel.glb",
+    "meshes": 8,
+    "animations": 43,
+    "textures": 3
+  },
+  {
+    "file": "0849_Toxtricity.glb",
+    "meshes": 8,
+    "animations": 5,
+    "textures": 2
+  },
+  {
+    "file": "0888_Zacian.glb",
+    "meshes": 28,
+    "animations": 0,
+    "textures": 2
+  },
+  {
+    "file": "1004_Chi-Yu.glb",
+    "meshes": 5,
+    "animations": 42,
+    "textures": 3
+  }
+]

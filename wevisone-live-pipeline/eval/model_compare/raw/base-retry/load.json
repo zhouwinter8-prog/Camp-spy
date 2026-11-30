@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "wevisone",
+    "revision": "6b44a45873b4bbc7dca383922504430dc60eca23",
+    "weight_prepare_s": 0.0005757808685302734,
+    "cold_load_s": 12.19272518157959,
+    "total_load_s": 12.193301677703857,
+    "memory": {
+      "allocated_bytes": 9739148288,
+      "reserved_bytes": 9774825472,
+      "peak_allocated_bytes": 9739148288,
+      "peak_reserved_bytes": 9774825472,
+      "nvidia_smi_used_mib": "9560"
+    },
+    "transformers": "5.12.1",
+    "torch": "2.11.0+cu130",
+    "weight_bytes": 9711432304,
+    "path": "/weights/wevisone"
+  },
+  {
+    "kind": "lm",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "weight_prepare_s": 11.231036186218262,
+    "cold_load_s": 1.9489989280700684,
+    "total_load_s": 13.180035591125488,
+    "memory": {
+      "allocated_bytes": 8055179264,
+      "reserved_bytes": 8076132352,
+      "peak_allocated_bytes": 8055179264,
+      "peak_reserved_bytes": 8076132352,
+      "nvidia_smi_used_mib": "8000"
+    },
+    "transformers": "5.12.1",
+    "torch": "2.11.0+cu130",
+    "weight_bytes": 8060909267,
+    "path": "/weights/qwen-text"
+  }
+]

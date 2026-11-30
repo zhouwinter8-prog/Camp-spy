@@ -1,0 +1,125 @@
+.detail-page { padding-top: 24rpx; }
+
+.paper {
+  padding: 48rpx 40rpx 56rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 6rpx 48rpx rgba(85, 116, 58, 0.12);
+}
+.empty-card { padding: 48rpx; text-align: center; border-radius: 32rpx; }
+
+.date-line {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #33402a;
+  line-height: 1.3;
+}
+
+.mood-line { margin-top: 24rpx; align-items: center; }
+.mood-emoji-big { font-size: 40rpx; line-height: 1.4; }
+.mood-name { font-size: 30rpx; color: #4a6b32; font-weight: 700; }
+
+.view-title {
+  display: block;
+  margin-top: 24rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #33402a;
+  line-height: 1.5;
+}
+.view-content {
+  display: block;
+  margin-top: 20rpx;
+  font-size: 32rpx;
+  line-height: 56rpx;
+  color: #33402a;
+}
+
+/* 底部操作按钮 */
+.btn-row {
+  display: flex;
+  flex-direction: row;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+.btn-edit, .btn-delete {
+  flex: 1;
+  border-radius: 24rpx;
+  padding: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-edit { background: #4a6b32; }
+.btn-edit text { color: #ffffff; font-size: 32rpx; font-weight: 700; }
+.btn-delete {
+  background: transparent;
+  border: 2rpx solid #c0392b;
+  box-sizing: border-box;
+}
+.btn-delete text { color: #c0392b; font-size: 32rpx; font-weight: 700; }
+.btn-delete.confirming { background: #c0392b; }
+.btn-delete.confirming text { color: #ffffff; }
+
+/* 编辑态（沿用写日记页风格） */
+.title-input {
+  width: 100%;
+  height: 88rpx;
+  margin-top: 24rpx;
+  padding: 0;
+  background: transparent;
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 88rpx;
+  color: #33402a;
+}
+.mood-hint { margin-top: 24rpx; }
+.mood-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 16rpx;
+  width: 100%;
+}
+.mood-pill {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  border-width: 2rpx;
+  border-style: solid;
+  box-sizing: border-box;
+}
+.mood-emoji { font-size: 28rpx; line-height: 1.4; }
+.mood-label { font-size: 28rpx; line-height: 1.4; }
+
+.content-block {
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #e6e3d3;
+  width: 100%;
+}
+.content-input {
+  width: 100%;
+  height: 360rpx;
+  padding: 0;
+  background: transparent;
+  font-size: 32rpx;
+  line-height: 52rpx;
+  color: #33402a;
+}
+.end { justify-content: flex-end; }
+.count-text { margin-top: 16rpx; }
+
+.save-btn { margin-top: 48rpx; font-size: 34rpx; font-weight: 700; }
+.cancel-btn {
+  margin-top: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+}
+.cancel-btn text { color: #8a8f7e; font-size: 30rpx; }

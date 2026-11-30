@@ -1,0 +1,43 @@
+<nav-bar title="趣味心理小测" />
+<!-- 报告页 -->
+<view wx:if="{{done}}" class="page result-page">
+  <text class="result-emoji">🔮</text>
+  <text class="result-title">小棘的趣味解读</text>
+  <text class="muted result-summary">{{resultSummary}}</text>
+
+  <!-- 逐题报告 -->
+  <view class="card report-card">
+    <text class="report-section-title">逐题报告</text>
+    <view wx:for="{{report}}" wx:key="idx" class="report-item">
+      <text class="report-q">{{item.idx}}. {{item.q}}</text>
+      <view class="report-answer">
+        <text class="report-pick">你的选择：{{item.pick}}</text>
+        <text class="report-result">解读：{{item.result}} · {{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <text class="muted tiny disclaimer">像小游戏一样认识自己，仅供趣味探索</text>
+  <view class="result-actions">
+    <view class="btn-ghost action-btn" bindtap="restart"><text>再测一次</text></view>
+    <view class="btn-primary action-btn" bindtap="back"><text>返回</text></view>
+  </view>
+</view>
+
+<!-- 闯关页 -->
+<view wx:else class="page quiz-page">
+  <text class="muted tiny">{{progressText}}</text>
+  <text class="question-text">{{questionText}}</text>
+  <view class="option-list">
+    <view
+      wx:for="{{options}}"
+      wx:key="label"
+      class="card option-card"
+      data-label="{{item.label}}"
+      data-result="{{item.result}}"
+      bindtap="pick"
+    >
+      <text class="option-text">{{item.label}}</text>
+    </view>
+  </view>
+</view>

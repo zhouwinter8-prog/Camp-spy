@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/index/index",
+    "pages/xiaoli/index",
+    "pages/record/index",
+    "pages/all-calendar/index",
+    "pages/adventure/index",
+    "pages/mood-write/index",
+    "pages/diary-detail/index",
+    "pages/explore/breath",
+    "pages/explore/emotion-guess",
+    "pages/explore/personality",
+    "pages/explore/psy-game",
+    "pages/level/index",
+    "pages/badge/index",
+    "pages/profile/index",
+    "pages/edit-profile/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#faf6e6",
+    "navigationBarTitleText": "小棘乐园",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#faf6e6"
+  },
+  "tabBar": {
+    "color": "#8a8f7e",
+    "selectedColor": "#4a6b32",
+    "backgroundColor": "#faf6e6",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/tabbar/house.png",
+        "selectedIconPath": "assets/tabbar/house-active.png"
+      },
+      {
+        "pagePath": "pages/xiaoli/index",
+        "text": "小棘",
+        "iconPath": "assets/tabbar/message-square.png",
+        "selectedIconPath": "assets/tabbar/message-square-active.png"
+      },
+      {
+        "pagePath": "pages/record/index",
+        "text": "日记",
+        "iconPath": "assets/tabbar/book-open.png",
+        "selectedIconPath": "assets/tabbar/book-open-active.png"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

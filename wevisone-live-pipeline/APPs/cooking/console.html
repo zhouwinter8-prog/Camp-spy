@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>灶边 · 一顿饭的副驾驶</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23142d39'/%3E%3Ctext x='7' y='29' font-size='27' fill='%238dffa4'%3E灶%3C/text%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --ink: #142d39;
+      --paper: #eaf0f1;
+      --line: #c5d2d7;
+      --muted: #5a707b;
+      --green: #8dffa4;
+      --glass: #06130c;
+      --amber: #a45716;
+      --white: #f9fcfc;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] { display:none !important; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        15px/1.6 "Microsoft YaHei",
+        "Noto Sans CJK SC",
+        sans-serif;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 5vw;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-size: 25px;
+      margin: 0;
+      letter-spacing: 0.1em;
+    }
+    header small {
+      font:
+        11px ui-monospace,
+        monospace;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .live {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #929fa5;
+      border-radius: 50%;
+    }
+    .dot.online {
+      background: #29824b;
+    }
+    .workspace {
+      max-width: 1380px;
+      margin: auto;
+      padding: 28px 5vw 45px;
+    }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+    .topline p {
+      margin: 0;
+      color: var(--muted);
+    }
+    h2 {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0 0 4px;
+    }
+    .tag {
+      font-size: 12px;
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(310px, 1fr);
+      gap: 24px;
+    }
+    .glass {
+      aspect-ratio: 4/3;
+      background: var(--glass);
+      color: var(--green);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 16px 34px #142d3914;
+      border: 1px solid #203d2b;
+    }
+    .glass-head {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #30573b;
+      padding-bottom: 12px;
+      font-size: 13px;
+    }
+    .glass-head b {
+      letter-spacing: 0.15em;
+    }
+    .glass-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      min-height: 0;
+    }
+    .eyebrow {
+      font-size: 12px;
+      color: #65bb7c;
+      letter-spacing: 0.15em;
+    }
+    .action {
+      font-size: clamp(23px, 2.3vw, 35px);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      margin: 0;
+      font-weight: 500;
+      max-height: 3em;
+      overflow: hidden;
+    }
+    .message {
+      color: #79d891;
+      font-size: 14px;
+      line-height: 1.7;
+      max-height: 3.4em;
+      overflow: hidden;
+    }
+    .timers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin: 15px 0;
+    }
+    .timer {
+      border-top: 1px solid #315b3d;
+      padding: 12px 0;
+      min-width: 0;
+    }
+    .timer small {
+      color: #74ca89;
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .timer strong {
+      font:
+        32px/1.4 ui-monospace,
+        Consolas,
+        monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .glass-foot {
+      border-top: 1px solid #30573b;
+      padding-top: 12px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #7cda94;
+    }
+    .glass.focus .extra {
+      display: none;
+    }
+    .glass.clarification .action {
+      max-height: none;
+    }
+    .glass.tutorial { aspect-ratio:auto; min-height:560px; }
+    .glass.tutorial .glass-head { display:none; }
+    .glass.tutorial .glass-body { justify-content:flex-start; gap:10px; }
+    .glass.tutorial .action { font-size:clamp(22px,2vw,29px); max-height:none; }
+    .glass.tutorial .action { font-weight:700; }
+    #tutorialIngredients.prep-amounts { white-space:pre-line; font-weight:600; font-size:clamp(20px,2vw,24px); }
+    .timers:empty { display:none; }
+    .glass.tutorial.focus .action { font-size:clamp(25px,2.4vw,34px); }
+    .glass.tutorial.focus .kitchen-nav { opacity:.4; }
+    .glass.tutorial #message { display:none; }
+    .task-dock { display:flex; align-items:center; gap:18px; padding-bottom:16px; font-size:13px; }
+    .dock-chip { display:flex; align-items:center; gap:5px; color:#448a55; white-space:nowrap; }
+    .dock-chip.active { color:#8dffa4; }
+    .dock-chip.done { color:#67c67c; }
+    .dock-icon { width:32px; height:24px; background-size:400% 100%; image-rendering:pixelated; }
+    .dock-chip.active .dock-icon { animation:dock-frames .5s steps(3,end) infinite; }
+    #dockAgent { margin-left:auto; color:#70cb86; white-space:nowrap; }
+    .tutorial-viewport { display:grid; grid-template-columns:minmax(0,1fr) 24%; gap:12px; align-items:start; }
+    .tutorial-art { position:relative; aspect-ratio:600/260; container-type:inline-size; }
+    #tutorialFrame { display:block; width:100%; height:100%; object-fit:contain; }
+    .tutorial-overlay { position:absolute; object-fit:fill; pointer-events:none; }
+    .tutorial-atlas { background-repeat:no-repeat; animation-timing-function:steps(1,end); animation-iteration-count:infinite; }
+    .tutorial-food-label { position:absolute; color:#8dffa4; line-height:1.5; white-space:nowrap; pointer-events:none; }
+    .tutorial-shape-caption { transform:translateY(6px); }
+    .tutorial-frozen .tutorial-atlas { animation-play-state:paused !important; }
+    #tutorialQuantity { padding-top:5px; color:#79d891; font-size:13px; line-height:1.6; }
+    .kitchen-nav { color:#65bb7c; font-size:11px; border-left:1px solid #30573b; padding-left:8px; }
+    #kitchenNav { display:block; width:100%; }
+    #tutorialIngredients { padding-top:12px; color:#8dffa4; font-size:20px; line-height:1.5; }
+    #questionText { border-left:2px solid #8dffa4; padding:7px 10px; color:#8dffa4; font-size:15px; line-height:1.65; }
+    .knife { animation:tutorial-chop 1s ease-in-out infinite; }
+    .spatula { animation:tutorial-stir 1.2s ease-in-out infinite; }
+    .pour,.pourSoy { animation:tutorial-pour 1.1s ease-in-out infinite; }
+    .steam { animation:tutorial-steam 1.8s linear infinite; }
+    .plating { animation:tutorial-plate 1.2s ease-in-out 1 forwards; }
+    .tutorial-frozen .tutorial-overlay,.tutorial-frozen .dock-icon { animation-play-state:paused !important; }
+    @keyframes dock-frames { to { background-position-x:100%; } }
+    @keyframes tutorial-chop { 50% { transform:translateY(-8px); } }
+    @keyframes tutorial-stir { 50% { transform:translate(7px,-3px); } }
+    @keyframes tutorial-pour { 50% { transform:translateY(3px); opacity:.8; } }
+    @keyframes tutorial-steam { 50% { transform:translateY(-8px); opacity:.45; } }
+    @keyframes tutorial-plate { 0% { transform:translate(0,0); } 50% { transform:translate(1.6667cqw,-.5cqw); } 100% { transform:translate(3cqw,.1667cqw); } }
+    @keyframes tutorial-scene-enter { from { opacity:0; } to { opacity:1; } }
+    @media(max-width:600px) {
+      .glass.tutorial { min-height:0; }
+      .glass.tutorial .glass-foot { margin-top:14px; }
+      .task-dock { gap:8px; font-size:11px; flex-wrap:wrap; }
+      .dock-icon { width:24px; height:18px; }
+      .tutorial-viewport { grid-template-columns:minmax(0,1fr) 22%; gap:6px; }
+      .kitchen-nav { font-size:9px; padding-left:4px; }
+      #tutorialIngredients { font-size:18px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .tutorial-overlay,.dock-icon { animation:none !important; } }
+    .preview-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 9px;
+    }
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+    .panel h3 {
+      margin: 0 0 7px;
+      font-size: 17px;
+      font-weight: 500;
+    }
+    .panel p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 17px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      margin: 0 0 8px;
+    }
+    textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 108px;
+      border: 1px solid #acbec6;
+      background: #f5f9f9;
+      padding: 12px;
+      font: 15px/1.65 inherit;
+      color: var(--ink);
+      font-family: inherit;
+      border-radius: 3px;
+    }
+    textarea:focus {
+      outline: 2px solid #638b9c;
+      outline-offset: 2px;
+    }
+    button {
+      font: inherit;
+      border: 1px solid #b5c6cd;
+      background: transparent;
+      border-radius: 3px;
+      padding: 8px 12px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e6eef1;
+    }
+    button:focus-visible {
+      outline: 2px solid #315f74;
+      outline-offset: 3px;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .actions {
+      display: flex;
+      gap: 9px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+    .primary {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+      flex: 1;
+    }
+    .primary:hover {
+      background: #234859;
+    }
+    .panel > section { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
+    .panel > section p { overflow-wrap: anywhere; }
+    #proposalCard { border-left: 3px solid var(--amber); padding-left: 14px; }
+    #proposalCard ul, #recipeCard ul, #recipeCard ol { padding-left: 22px; }
+    .recording {
+      background: #923d2b !important;
+      color: white;
+    }
+    .feedback {
+      font-size: 13px;
+      min-height: 44px;
+      color: var(--muted);
+      padding: 10px 0;
+    }
+    .feedback.error {
+      color: #9e3727;
+    }
+    .shortcuts {
+      border-top: 1px solid var(--line);
+      margin-top: 10px;
+      padding-top: 15px;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .shortcuts button {
+      font-size: 12px;
+      padding: 6px 9px;
+    }
+    .secondary-actions {
+      display: flex;
+      gap: 9px;
+      margin-top: 18px;
+    }
+    .secondary-actions button {
+      flex: 1;
+      font-size: 13px;
+    }
+    .lower {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      margin-top: 25px;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 10px;
+      margin-bottom: 4px;
+    }
+    .section-title h3 {
+      font-size: 15px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .section-title span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    ol,
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 11px;
+      padding: 13px 0;
+      border-bottom: 1px solid #d6e0e4;
+      align-items: center;
+    }
+    .step .num {
+      font:
+        12px ui-monospace,
+        monospace;
+      color: #7b909b;
+    }
+    .step b {
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .step small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .step .duration {
+      font:
+        12px ui-monospace,
+        monospace;
+      color: var(--muted);
+    }
+    .step.done b {
+      text-decoration: line-through;
+      color: #82949b;
+    }
+    .step.active .num {
+      color: #267144;
+    }
+    .memory li {
+      padding: 12px 0;
+      border-bottom: 1px solid #d6e0e4;
+      font-size: 13px;
+    }
+    .memory small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .empty {
+      color: var(--muted);
+      padding: 24px 0;
+      font-size: 13px;
+    }
+    footer {
+      margin-top: 26px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .warn {
+      color: var(--amber);
+    }
+    @media (max-width: 900px) {
+      .columns,
+      .lower {
+        grid-template-columns: 1fr;
+      }
+      .glass {
+        max-width: 640px;
+        width: 100%;
+        margin: auto;
+      }
+      .panel {
+        padding: 20px;
+      }
+      .workspace {
+        padding: 22px 5vw;
+      }
+      .topline {
+        align-items: start;
+      }
+      .topline p {
+        font-size: 13px;
+      }
+      .glass {
+        padding: 22px;
+      }
+      .action {
+        font-size: 28px;
+      }
+      .lower {
+        gap: 22px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .glass-body {
+        transition: opacity 0.15s;
+      }
+      button {
+        transition: background 0.15s;
+      }
+    }
+    @media (max-width: 430px) {
+      .glass {
+        padding: 16px;
+      }
+      .glass-head {
+        font-size: 11px;
+      }
+      .timer strong {
+        font-size: 25px;
+      }
+      .action {
+        font-size: 23px;
+      }
+      .message {
+        font-size: 12px;
+      }
+      .glass-foot {
+        font-size: 10px;
+      }
+      .topline {
+        display: block;
+      }
+      .tag {
+        display: inline-block;
+        margin-top: 8px;
+      }
+    }
+  </style>
+  <style>
+    .action,
+    .message {
+      flex-shrink: 0;
+    }
+    textarea {
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    @media (max-width: 900px) {
+      .glass {
+        aspect-ratio: auto;
+        min-height: 430px;
+      }
+      .shortcuts button,
+      .secondary-actions button,
+      .actions button {
+        min-height: 44px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <h1>灶边</h1>
+      <small>COOKING COPILOT</small>
+    </div>
+    <div class="live">
+      <span class="dot" id="connectionDot"></span
+      ><span id="connection">连接中</span>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="topline">
+      <div>
+        <h2>把注意力留在这一锅。</h2>
+        <p>改计划、接着做、记住刚才的步骤。</p>
+      </div>
+      <span class="tag">本地原型 · 示例菜谱</span>
+    </div>
+    <div class="columns">
+      <section aria-label="与眼镜共享状态的控制台预览">
+        <div class="glass" id="glass">
+          <div class="glass-head">
+            <b>灶边 / 今晚</b><span id="mealMeta">等待安排</span>
+          </div>
+          <div id="taskDock" class="task-dock" hidden><div id="dockChips" style="display:contents"></div><span id="dockAgent"></span></div>
+          <div class="glass-body">
+            <div class="eyebrow" id="phase">待命</div>
+            <div id="tutorialCard" hidden>
+              <div class="tutorial-viewport">
+                <div class="tutorial-art">
+                <img id="tutorialFrame" alt="当前做饭步骤特写" />
+                <div id="tutorialOverlays"></div>
+                <style id="tutorialAnimationStyle"></style>
+                </div>
+                <div class="kitchen-nav"><img id="kitchenNav" alt="当前厨房进度导航" /><span id="tutorialProgress"></span></div>
+              </div>
+              <div id="tutorialQuantity" hidden></div>
+              <div id="tutorialIngredients"></div>
+            </div>
+            <h2 class="action" id="currentAction">今晚，做什么？</h2>
+            <div id="questionText" hidden role="status"></div>
+            <div class="message" id="message">
+              先说人数、开饭时间和想做的菜。
+            </div>
+            <div class="timers" id="timers"></div>
+            <div class="message extra" id="nextAction"></div>
+          </div>
+          <div class="glass-foot">
+            <span id="layoutName">总览</span
+            ><span id="memoryHint">完成一步，再确认一步</span>
+          </div>
+        </div>
+        <div class="preview-caption">
+          <span>控制台摘要 · 动态厨房请查看 IrisView 模拟器</span
+          ><span id="revision">—</span>
+        </div>
+      </section>
+      <section class="panel">
+        <h3>告诉我，现在有什么变化</h3>
+        <p>文字和语音都接着同一顿饭继续。识别文字会保留在输入框；建议调整需要你确认。</p>
+        <form id="commandForm">
+          <label for="command">新的安排或纠正</label
+          ><textarea
+            id="command"
+            maxlength="1000"
+            placeholder="今晚两个人，七点开饭，做番茄炒蛋和紫菜蛋花汤"
+          ></textarea
+          >
+          <div class="actions">
+            <button class="primary" id="send" type="submit">更新安排</button
+            ><button id="mic" type="button" disabled>语音准备中</button>
+          </div>
+        </form>
+        <div class="feedback" id="feedback" role="status" aria-live="polite">
+          正在连接本地服务…
+        </div>
+        <section id="transcriptCard" hidden aria-label="保留的语音文字">
+          <h3>刚才听到的文字</h3><p id="transcriptText" style="white-space:pre-wrap"></p>
+          <p id="transcriptStatus"></p><button id="useTranscript" type="button">放入输入框编辑</button>
+          <button id="copyTranscript" type="button">复制文字</button>
+        </section>
+        <section id="proposalCard" hidden aria-label="待确认的安排">
+          <h3>建议这样调整 · 等你确认</h3><p id="proposalSummary"></p><ul id="proposalActions"></ul>
+          <button id="confirmProposal" type="button" class="primary">确认这些调整</button>
+          <button id="cancelProposal" type="button">取消建议</button>
+        </section>
+        <section id="recipeCard" hidden aria-label="菜谱预览">
+          <h3 id="recipeName"></h3><p id="recipeText"></p><ul id="recipeIngredients"></ul><ol id="recipeSteps"></ol>
+          <button id="useRecipe" type="button">用这道菜新建一顿饭</button>
+          <button id="returnToMeal" type="button">回到当前做饭</button>
+        </section>
+        <section aria-label="当前做饭与用量">
+          <h3>当前做饭</h3><p id="currentTask">尚未安排一顿饭。</p>
+          <h3>本餐用量（含调料）</h3><ul id="mealIngredients"></ul>
+          <h3>已确认加入</h3><ul id="confirmedIngredients"></ul>
+        </section>
+        <section aria-label="厨房偏好"><h3>记住的厨房偏好</h3><p id="profileValues">尚未记住偏好。</p>
+          <small>修改请说“记住我通常两个人吃饭”；删除请说“忘记我的人数偏好”。建议需要你确认。</small>
+        </section>
+        <div class="shortcuts">
+          <button data-command="改成三个人，只有一个灶">三个人 · 一个灶</button
+          ><button data-command="只显示当前步骤和计时器">聚焦当前</button
+          ><button data-command="显示总览">查看总览</button
+          ><button data-command="刚才做到哪了">刚才做到哪了</button
+          ><button data-command="计时30秒">30 秒计时</button><button data-command="新建一顿饭">新建一顿饭</button>
+        </div>
+        <div class="secondary-actions">
+          <button data-command="这一步完成了">确认这一步完成</button
+          ><button data-command="撤销上一步">撤销刚才的确认</button>
+        </div>
+        <p id="stepActionHint" aria-live="polite"></p>
+      </section>
+    </div>
+    <div class="lower">
+      <section>
+        <div class="section-title">
+          <h3>这一顿的顺序</h3>
+          <span id="schedule">完成动作后请确认</span>
+        </div>
+        <ol id="steps">
+          <li class="empty">安排一顿饭后，步骤会出现在这里。</li>
+        </ol>
+      </section>
+      <section>
+        <div class="section-title">
+          <h3>刚才，确实发生的事</h3>
+          <span>文字 / 语音 / 系统记录</span>
+        </div>
+        <ul class="memory" id="memory">
+          <li class="empty">有记录才回忆；不确定时会向你确认。</li>
+        </ul>
+      </section>
+    </div>
+    <footer>
+      当前支持番茄炒蛋、紫菜蛋花汤与辣椒炒肉。计时结束代表需要检查，不代表食物已经熟。厨房偏好与建议调整均需明确确认。
+    </footer>
+  </main>
+  <script>
+    "use strict";
+    let state = null,
+      busy = false,
+      recording = null,
+      polling = false;
+    let serviceConnected = false;
+    let inputVersion = 0, savedTranscript = "";
+    const $ = (id) => document.getElementById(id);
+    const names = {
+      idle: "待命",
+      processing: "处理中",
+      confirm: "待确认",
+      done: "已更新",
+      error: "需要处理",
+    };
+    function notice(text, error = false) {
+      $("feedback").textContent = text;
+      $("feedback").classList.toggle("error", error);
+    }
+    function el(tag, text, cls) {
+      const n = document.createElement(tag);
+      n.textContent = text;
+      if (cls) n.className = cls;
+      return n;
+    }
+    $("command").addEventListener("input", () => {
+      inputVersion++;
+      if (savedTranscript) $("transcriptStatus").textContent = "输入框已编辑；原始语音文字仍保留在这里。";
+    });
+    function recoverTranscript(text, capture) {
+      if (typeof text !== "string" || !text.trim()) return;
+      savedTranscript = text;
+      $("transcriptCard").hidden = false;
+      $("transcriptText").textContent = text;
+      const unchanged = capture && inputVersion === capture.inputVersion && $("command").value === capture.inputValue;
+      if (unchanged) { $("command").value = text; inputVersion++; }
+      $("transcriptStatus").textContent = unchanged
+        ? "已放入输入框，可以修改后重新提交。原始文字已保留。"
+        : "保留了你正在编辑的文字。语音文字可复制，或放入输入框继续编辑。";
+    }
+    $("useTranscript").addEventListener("click", () => {
+      const draft = $("command").value;
+      $("command").value = draft && draft !== savedTranscript ? draft + "\n" + savedTranscript : savedTranscript;
+      inputVersion++;
+      $("transcriptStatus").textContent = "语音文字已加入输入框；已有内容保留，可以编辑后提交。";
+      $("command").focus();
+    });
+    $("copyTranscript").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(savedTranscript); $("transcriptStatus").textContent = "语音文字已复制。"; }
+      catch (_) { $("transcriptStatus").textContent = "请选中上面的文字复制。"; }
+    });
+    const preferenceLabels = { burners: "灶台数量", default_servings: "通常用餐人数", disliked_ingredients: "不喜欢的食材", preferred_deadline: "通常开饭时间" };
+    function preferenceText(values) {
+      return Object.entries(values || {}).map(([k, v]) => `${preferenceLabels[k] || k}：${Array.isArray(v) ? v.join("、") || "无" : v}`).join("；") || "尚未记住偏好。";
+    }
+    function actionText(action) {
+      const labels = { "meal.update": "调整这顿饭", "meal.new": "新建一顿饭", "layout.set": "调整显示", "timer.start": "开始计时", "timer.cancel": "取消计时", "step.complete": "确认当前步骤完成", "step.undo": "撤销上一步", "memory.recall": "回忆刚才", "profile.update": "记住厨房偏好", "profile.forget": "忘记厨房偏好" };
+      const details = [];
+      if (action.servings != null) details.push(`${action.servings} 人`);
+      if (action.burners != null) details.push(`${action.burners} 个灶`);
+      if (action.deadline) details.push(`${action.deadline} 开饭`);
+      if (action.dishes) details.push(action.dishes.join("、"));
+      if (action.layout) details.push(action.layout === "focus" ? "专注" : "总览");
+      if (action.seconds) details.push(`${action.seconds} 秒`);
+      if (action.timer_id) details.push(`计时器 ${action.timer_id}`);
+      if (action.changes) details.push(preferenceText(action.changes));
+      if (action.keys) details.push(action.keys.map(k => preferenceLabels[k] || k).join("、"));
+      return (labels[action.op] || "待确认调整") + (details.length ? "：" + details.join(" · ") : "");
+    }
+    function renderExtras(s) {
+      const proposal = s.proposal;
+      $("proposalCard").hidden = !proposal;
+      $("proposalSummary").textContent = proposal?.summary || "";
+      $("proposalActions").replaceChildren(...(proposal?.actions || []).map(a => el("li", actionText(a))));
+      $("confirmProposal").disabled = busy;
+      $("cancelProposal").disabled = busy;
+      $("profileValues").textContent = preferenceText(s.profile?.values);
+      const recipe = s.response?.kind === "recipe" ? s.response.recipe : null;
+      $("recipeCard").hidden = !recipe;
+      $("recipeName").textContent = recipe ? `菜谱预览 · ${recipe.name}` : "";
+      const recipeServings = recipe?.servings ?? recipe?.base_servings;
+      $("recipeText").textContent = recipe ? `${recipeServings != null ? "预览用量 · " + recipeServings + " 人份。" : ""}仅查看菜谱 · 做饭进度未改变。${s.response.text || ""}` : "";
+      $("recipeIngredients").replaceChildren(...(recipe?.ingredients || []).map(x => el("li", `${x.name} ${x.quantity ?? ""}${x.unit || ""}`)));
+      $("recipeSteps").replaceChildren(...(recipe?.steps || []).map(x => el("li", `${x.title} · 约 ${Math.ceil(x.duration_s / 60)} 分钟`)));
+      const dishes = (s.meal?.dishes || []).map(x => typeof x === "string" ? x : x.name || x.title).filter(Boolean);
+      const current = typeof s.current_step === "object" ? s.current_step : (s.steps || []).find(x => x.id === s.current_step);
+      $("currentTask").textContent = dishes.length ? `当前做饭 · ${dishes.join("、")}；当前步骤 · ${current?.title || "步骤已完成"}` : "当前做饭 · 尚未安排一顿饭。";
+      const ingredients = s.ingredients || s.meal?.ingredients || [];
+      $("mealIngredients").replaceChildren(...(ingredients.length
+        ? ingredients.map(x => el("li", `${x.dish ? x.dish + " · " : ""}${x.name} ${x.quantity ?? ""}${x.unit || ""}`))
+        : [el("li", "安排一顿饭后显示本餐用量。", "empty")]));
+      const confirmed = s.ingredient_confirmations || [];
+      $("confirmedIngredients").replaceChildren(...(confirmed.length
+        ? confirmed.map(x => el("li", `${x.dish} · ${x.name} ${x.quantity}${x.unit || ""} · ${{voice:"语音",text:"文字",system:"系统"}[x.source] || x.source || "确认"}`))
+        : [el("li", "尚未确认加入；上方是计划用量。", "empty")]));
+      document.querySelectorAll("[data-command]").forEach(b => {
+        if (["这一步完成了", "撤销上一步"].includes(b.dataset.command)) {
+          b.disabled = busy || Boolean(recipe);
+          b.title = recipe ? "正在预览菜谱，请先回到当前做饭再确认步骤。" : "";
+        }
+      });
+      $("stepActionHint").textContent = recipe ? "正在预览菜谱，完成与撤销按钮暂停使用。请先点“回到当前做饭”，确认当前步骤后再操作。" : "完成与撤销针对上方“当前做饭”的步骤。";
+      $("useRecipe").disabled = busy;
+      $("returnToMeal").disabled = busy;
+      if (s.response?.kind === "recall") $("message").textContent = s.response.text;
+    }
+    $("useRecipe").addEventListener("click", () => {
+      const recipe = state?.response?.recipe;
+      if (recipe) return submit(`用${recipe.name}新建一顿饭`);
+    });
+    $("returnToMeal").addEventListener("click", () => submit("显示总览"));
+    async function decideProposal(decision) {
+      if (busy || !state?.proposal) return;
+      const proposal = state.proposal;
+      busy = true;
+      notice(decision === "confirm" ? "正在确认建议…" : "正在取消建议…");
+      renderExtras(state);
+      try {
+        const s = await api("/proposal", { proposal_id: proposal.id, decision, base_revision: state.revision, request_id: crypto.randomUUID(), source: "text" });
+        render(s); notice(s.message, s.status === "error");
+      } catch (e) { notice(e.message, true); }
+      finally { busy = false; render(state); }
+    }
+    $("confirmProposal").addEventListener("click", () => decideProposal("confirm"));
+    $("cancelProposal").addEventListener("click", () => decideProposal("cancel"));
+    let tutorialManifest = null, tutorialManifestRequest = null, tutorialAssetKey = "", tutorialDockKey = "",tutorialStageKey=null,tutorialPlatingHeld=false,tutorialLayerNodes=[];
+    const tutorialStages = ["prep","cut_pepper","cut_meat","oil","pepper","meat","season","finish","served"];
+    function pepperInventory(quantity, phase, hasHalf = true) {
+      if(!Number.isFinite(quantity) || quantity<0 || !["prep","cut_pepper"].includes(phase)) return null;
+      const cutting=phase==="cut_pepper",demonstrationQuantity=cutting && quantity>=1?1:0;
+      const waiting=cutting && quantity<1?0:quantity-demonstrationQuantity;
+      const wholeCount=Math.min(5,Math.floor(waiting)),halfCount=hasHalf && waiting-Math.floor(waiting)===0.5?1:0;
+      const extraQuantity=Number((waiting-wholeCount-halfCount*.5).toFixed(6));
+      const shown=wholeCount+halfCount*.5,shownText=shown===.5?"半个":shown+"个";
+      const label=cutting && quantity<1
+        ? `青椒${quantity}个 · 仅示范切法，${quantity===.5?"实际取半个":"按计划取量"}`
+        : `${cutting?"示范1个"+(shown?" · 待切"+shownText:""):""}${extraQuantity?(cutting?" · ":"")+"另"+extraQuantity+"个未画出":""}`;
+      return {quantity,demonstrationQuantity,wholeCount,halfCount,extraQuantity,label};
+    }
+    function renderTutorial(s, current) {
+      const served = !current && s.steps?.length && s.steps.every(x => x.status === "done") && s.steps.at(-1).guidance;
+      const stage = served ? "served" : current?.guidance?.stage;
+      const shown = s.response?.kind !== "recipe" && tutorialStages.includes(stage) && (current?.dish || s.steps?.at(-1)?.dish) === "辣椒炒肉";
+      $("tutorialCard").hidden = !shown;
+      $("taskDock").hidden = !shown;
+      $("glass").classList.toggle("tutorial", shown);
+      $("glass").classList.toggle("tutorial-frozen", !shown || !serviceConnected || busy || Boolean(s.proposal) || s.response?.kind === "clarification");
+      const question = shown && s.response?.kind === "clarification";
+      $("questionText").hidden = !question;
+      $("questionText").textContent = question ? String(s.response.text || s.message || "").replace(/^这是询问，还没有确认完成。请(?:先)?核对当前步骤，完成后(?:请)?明确说“(.+?)”。$/u,"核对当前步骤；完成后说“$1”") : "";
+      if(shown && s.response?.kind==="recall") {$("questionText").hidden=false;$("questionText").textContent="已确认记录 · "+s.response.text;}
+      if (!shown) return false;
+      const stageKey=(s.meal_id ?? 0)+":"+stage;
+      if(tutorialStageKey!==stageKey) {tutorialStageKey=stageKey;tutorialPlatingHeld=false;}
+      for(const n of tutorialLayerNodes)if(n.dataset.motion==="plating" && tutorialPlatingHeld)Object.assign(n.style,{animation:"none",transform:"translate(3cqw,.1667cqw)"});
+      const groups = [{key:"cut",label:"备菜",stages:["prep","cut_pepper","cut_meat"]},{key:"fry",label:"下锅",stages:["oil","pepper","meat"]},{key:"season",label:"调味",stages:["season"]},{key:"serve",label:"装盘",stages:["finish"]}];
+      const dockKey=JSON.stringify([stage,(s.steps || []).map(x=>[x.id,x.status])]);
+      if(dockKey!==tutorialDockKey) { tutorialDockKey=dockKey; $("dockChips").replaceChildren(...groups.map(g=>{
+        const relevant=(s.steps || []).filter(x=>g.stages.includes(x.guidance?.stage));
+        const done=relevant.length && relevant.every(x=>x.status==="done");
+        const active=!served && g.stages.includes(stage);
+        const n=el("div","","dock-chip"+(done?" done":active?" active":""));
+        const icon=el("span","","dock-icon");icon.style.backgroundImage=`url('/assets/dock/${g.key}.png')`;
+        if(done)icon.style.backgroundPositionX="100%";
+        n.append(icon,el("span",g.label+(done?" ✓":"")));return n;
+      })); }
+      $("dockAgent").textContent=!serviceConnected?"断连":recording?"录音":busy?"理解":"陪做";
+      const actions={prep:"备齐食材，生熟用具分开",cut_pepper:"青椒切块，放在一旁",cut_meat:"切好肉片，生熟分开",oil:"加入计划用量的食用油",pepper:"青椒炒至起皱，再盛出",meat:"炒散肉片，充分炒熟",season:"加青椒和生抽，翻炒均匀",finish:"检查熟度后装盘",served:"本餐步骤已确认完成"};
+      $("currentAction").textContent = actions[stage] || current?.title;
+      $("phase").textContent = `${(s.meal?.dishes || []).join("、")} · ${s.meal?.servings || 2}人 · ${(s.steps || []).filter(x=>x.status==="done").length}/${s.steps?.length || 0} 已确认`;
+      $("tutorialIngredients").textContent = current?.guidance?.ingredients?.length
+        ? "计划用量 · " + current.guidance.ingredients.map(x => `${x.name} ${x.quantity}${x.unit || ""}`).join("、")
+        : served ? "所有步骤已由你确认" : "先核对本餐食材与用量";
+      $("tutorialIngredients").classList.toggle("prep-amounts",stage==="prep");
+      if(stage==="prep")$("tutorialIngredients").textContent=[["猪肉","青椒"],["食用油","生抽"]].map(names=>names.map(name=>current.guidance.ingredients.find(x=>x.name===name)).filter(Boolean).map(x=>`${x.name}${x.quantity}${x.unit || ""}`).join(" · ")).join("\n");
+      if(!s.proposal && s.response?.kind!=="recall")$("nextAction").textContent="";
+      const inventory=pepperInventory(current?.guidance?.ingredients?.find(x=>x.name==="青椒" && x.unit==="个")?.quantity,stage,Boolean(tutorialManifest?.props?.halfPepper));
+      $("tutorialQuantity").hidden=!(inventory?.label && tutorialManifest?.quantityQueue?.[stage]);
+      $("tutorialQuantity").textContent=inventory?.label || "";
+      const ready=serviceConnected && !busy && !recording && !s.proposal && !["error","processing","confirm"].includes(s.status) && s.response?.kind!=="clarification";
+      if(ready && current?.guidance?.speech_hint) $("memoryHint").textContent=s.capabilities?.asr?.available ? "等待你完成 · 可说："+current.guidance.speech_hint : "等待你确认完成 · 文字可用";
+      if(question && !busy && !recording && serviceConnected && s.status!=="error")$("memoryHint").textContent="";
+      $("tutorialProgress").textContent = "";
+      const nav = {prep:"pepper-prep",cut_pepper:"pepper-prep",cut_meat:"pepper-prep",oil:"pepper-cook",pepper:"pepper-cook",meat:"meat-cook",season:"pepper-finish",finish:"pepper-finish",served:"served"}[stage];
+      $("kitchenNav").src = `/assets/navigation/${nav}.png`;
+      if (!tutorialManifest && !tutorialManifestRequest) {
+        tutorialManifestRequest = fetch("/assets/tutorial/manifest.json").then(r => { if(!r.ok) throw Error("步骤图片未就绪"); return r.json(); })
+          .then(m => { if(!m?.frames || !m?.overlays) throw Error("步骤图片未就绪"); tutorialManifest = m; tutorialManifestRequest = null; if(state) render(state); })
+          .catch(() => { tutorialManifestRequest = null; $("tutorialIngredients").textContent += " · 步骤图片暂未就绪"; });
+      }
+      const assetKey=JSON.stringify([stageKey,inventory?.wholeCount,inventory?.halfCount]);
+      if (tutorialManifest && assetKey !== tutorialAssetKey) {
+        tutorialAssetKey = assetKey;
+        const frameUrl="/assets/tutorial/"+tutorialManifest.frames[stage],frameNode=$("tutorialFrame");
+        if(frameNode.dataset.source!==frameUrl) {frameNode.dataset.source=frameUrl;frameNode.onload=()=>{if(frameNode.dataset.source!==frameUrl)return;frameNode.style.animation="none";void frameNode.offsetWidth;frameNode.style.animation="tutorial-scene-enter 220ms ease-out both";};frameNode.src=frameUrl;}
+        let animationCss="";
+        const layers=(tutorialManifest.phaseOverlays[stage] || []).map(key => {
+          const data = tutorialManifest.overlays[key], n = document.createElement("img"), b = data.bounds;
+          n.src = "/assets/tutorial/" + data.file; n.alt = ""; n.className = "tutorial-overlay " + key;
+          n.dataset.motion=key;
+          if(data.motion?.kind==="cut") {
+            const down=data.motion.downOffsetY/tutorialManifest.width*100;
+            animationCss+=`@keyframes tutorial_cutKnife{0%,13.333333%{transform:translateY(0);}33.333333%,40%{transform:translateY(${down}cqw);}56.666667%,100%{transform:translateY(0);}}`;
+            Object.assign(n.style,{animationName:"tutorial_cutKnife",animationDuration:data.motion.cycleMs+"ms",animationTimingFunction:"ease-in-out",animationIterationCount:"infinite"});
+          }
+          if(key==="plating") {n.addEventListener("animationend",()=>{if(tutorialStageKey===stageKey)tutorialPlatingHeld=true;});if(tutorialPlatingHeld)Object.assign(n.style,{animation:"none",transform:"translate(3cqw,.1667cqw)"});}
+          Object.assign(n.style, {left:b.x/tutorialManifest.width*100+"%",top:b.y/tutorialManifest.height*100+"%",width:b.width/tutorialManifest.width*100+"%",height:b.height/tutorialManifest.height*100+"%"});
+          return n;
+        });
+        for(const key of tutorialManifest.phaseAnimations?.[stage] || []) {
+          const data=tutorialManifest.animations?.[key];if(!data || inventory?.quantity===0)continue;
+          const b=data.bounds,n=el("span","","tutorial-overlay tutorial-atlas"),name="tutorial_"+key.replace(/\W/g,"_");
+          const holds=data.frameDurationsMs || Array(data.frameCount).fill(1000/data.fps),duration=holds.reduce((sum,x)=>sum+x,0);
+          let elapsed=0;const positions=holds.map((hold,i)=>{const at=elapsed/duration*100;elapsed+=hold;return `${at}%{background-position:${i%data.columns/Math.max(1,data.columns-1)*100}% ${Math.floor(i/data.columns)/Math.max(1,data.rows-1)*100}%;}`;});
+          positions.push("100%{background-position:100% 0%;}");animationCss+=`@keyframes ${name}{${positions.join("")}}`;
+          Object.assign(n.style,{left:b.x/tutorialManifest.width*100+"%",top:b.y/tutorialManifest.height*100+"%",width:b.width/tutorialManifest.width*100+"%",height:b.height/tutorialManifest.height*100+"%",backgroundImage:`url('/assets/tutorial/${data.file}')`,backgroundSize:`${data.columns*100}% ${data.rows*100}%`,animationName:name,animationDuration:duration+"ms"});
+          layers.push(n);
+        }
+        const queue=tutorialManifest.quantityQueue?.[stage];
+        if(queue && inventory) [...Array(inventory.wholeCount).fill("wholePepper"),...Array(inventory.halfCount).fill("halfPepper")].forEach((kind,i)=>{
+          const data=tutorialManifest.props?.[kind];if(!data)return;
+          const n=document.createElement("img");n.src="/assets/tutorial/"+data.file;n.alt=kind==="halfPepper"?"另取半个青椒":"待切青椒";n.className="tutorial-overlay quantity-pepper";n.dataset.kind=kind;
+          Object.assign(n.style,{left:(queue.x+i%2*(queue.width-data.displayWidth))/tutorialManifest.width*100+"%",top:(queue.y+Math.floor(i/2)*queue.height/3)/tutorialManifest.height*100+"%",width:data.displayWidth/tutorialManifest.width*100+"%",height:data.displayHeight/tutorialManifest.height*100+"%"});layers.push(n);
+        });
+        for(const data of tutorialManifest.labels?.[stage] || []) {
+          const b=data.bounds,n=el("span",data.text,"tutorial-food-label"+(data.text==="切后形状"?" tutorial-shape-caption":""));if(!b)continue;
+          Object.assign(n.style,{left:b.x/tutorialManifest.width*100+"%",top:b.y/tutorialManifest.height*100+"%",width:b.width/tutorialManifest.width*100+"%",height:`clamp(15px,${(data.fontSize || 22)/tutorialManifest.width*150}cqw,24px)`,fontSize:`clamp(10px,${(data.fontSize || 22)/tutorialManifest.width*100}cqw,16px)`});layers.push(n);
+        }
+        $("tutorialAnimationStyle").textContent=animationCss;
+        tutorialLayerNodes=layers;
+        $("tutorialOverlays").replaceChildren(...layers);
+      }
+      return true;
+    }
+    function formatTime(seconds) {
+      seconds = Math.max(0, Math.ceil(seconds));
+      return (
+        String(Math.floor(seconds / 60)).padStart(2, "0") +
+        ":" +
+        String(seconds % 60).padStart(2, "0")
+      );
+    }
+    function render(s) {
+      if (state && s.revision < state.revision) return;
+      state = s;
+      const meal = s.meal || {};
+      $("mealMeta").textContent =
+        `${meal.servings || 2} 人 · ${meal.burners || 2} 灶 · ${meal.deadline || "19:00"}`;
+      $("phase").textContent = names[s.status] || s.status;
+      $("message").textContent = s.message || "";
+      const current =
+        typeof s.current_step === "object"
+          ? s.current_step
+          : (s.steps || []).find((x) => x.id === s.current_step);
+      $("currentAction").textContent =
+        current?.title ||
+        ((s.steps || []).length ? "查看这一顿的安排" : "今晚，做什么？");
+      const next =
+        typeof s.next_step === "object"
+          ? s.next_step
+          : (s.steps || []).find((x) => x.id === s.next_step);
+      $("nextAction").textContent = next ? "接下来 · " + next.title : "";
+      if (s.response?.kind === "recipe" && s.response.recipe) {
+        $("phase").textContent = "仅查看菜谱 · 做饭进度未改变";
+        $("currentAction").textContent = "预览 · " + s.response.recipe.name;
+        $("nextAction").textContent = "当前做饭进度保留；点击“回到当前做饭”继续。";
+      }
+      if (s.response?.kind === "clarification") {
+        $("phase").textContent = "需要你补充";
+        $("currentAction").textContent = s.response.text || s.message;
+        $("nextAction").textContent = "补充菜名或安排；这次提问不改变当前做饭。";
+      }
+      $("glass").classList.toggle("focus", s.layout === "focus");
+      $("glass").classList.toggle("clarification", s.response?.kind === "clarification");
+      $("layoutName").textContent =
+        s.layout === "focus" ? "专注 · 当前步骤" : "总览 · 全部安排";
+      $("revision").textContent = "更新 " + s.revision;
+      const timers = (s.timers || [])
+        .filter((x) => x.status !== "cancelled")
+        .slice(0, 2);
+      $("timers").replaceChildren();
+      for (let i = 0; i < 2; i++) {
+        const t = timers[i],
+          box = el("div", "", "timer");
+        if(!t)continue;
+        box.append(
+          el("small", t?.label || "未设置计时"),
+          el(
+            "strong",
+            t
+              ? t.status === "elapsed"
+                ? "请检查"
+                : formatTime(t.deadline - (s.server_time || Date.now() / 1000))
+              : "— —",
+          ),
+        );
+        $("timers").append(box);
+      }
+      $("steps").replaceChildren();
+      if (!(s.steps || []).length)
+        $("steps").append(
+          el("li", "安排一顿饭后，步骤会出现在这里。", "empty"),
+        );
+      (s.steps || []).forEach((step, i) => {
+        const li = el("li", "", "step " + step.status),
+          body = el("div", "");
+        body.append(
+          el("b", step.title),
+          el(
+            "small",
+            step.dish +
+              " · " +
+              ({ pending: "等待", active: "进行中", done: "已确认" }[
+                step.status
+              ] || step.status),
+          ),
+        );
+        li.append(
+          el(
+            "span",
+            step.status === "done" ? "✓" : String(i + 1).padStart(2, "0"),
+            "num",
+          ),
+          body,
+          el("span", Math.round(step.duration_s / 60) + " min", "duration"),
+        );
+        $("steps").append(li);
+      });
+      $("memory").replaceChildren();
+      const memory = (s.memory || []).slice(-5).reverse();
+      for (const item of memory) {
+        const li = el("li", item.text);
+        li.append(
+          el(
+            "small",
+            ({ voice: "语音", text: "文字", system: "系统" }[item.source] ||
+              item.source) +
+              " · " +
+              new Date(item.at * 1000).toLocaleTimeString("zh-CN", {
+                hour12: false,
+              }),
+          ),
+        );
+        $("memory").append(li);
+      }
+      if (!memory.length)
+        $("memory").append(
+          el("li", "有记录才回忆；不确定时会向你确认。", "empty"),
+        );
+      $("memoryHint").textContent =
+        (s.steps || []).filter((x) => x.status === "done").length + " 步已确认";
+      $("schedule").textContent = s.schedule
+        ? `预计 ${Math.ceil(s.schedule.duration_s / 60)} 分钟${s.schedule.feasible === false ? " · 时间有冲突" : ""}`
+        : "完成动作后请确认";
+      renderTutorial(s, current);
+      renderExtras(s);
+      const ready = !!s.capabilities?.asr?.available;
+      if (!recording) {
+        $("mic").disabled = !ready || busy;
+        $("mic").textContent = ready ? "开始说话" : "语音未就绪";
+        $("mic").title = ready
+          ? "点击后开始录音，最长 30 秒"
+          : s.capabilities?.asr?.reason || "模型尚未配置";
+      }
+    }
+    async function api(path, body) {
+      const r = await fetch(path, {
+        method: body ? "POST" : "GET",
+        headers: body ? { "Content-Type": "application/json" } : {},
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await r.json();
+      if (!r.ok) { const error = Error(data.error || data.message || "服务处理失败"); error.data = data; throw error; }
+      return data;
+    }
+    async function submit(text) {
+      if (busy || !state) return;
+      busy = true;
+      $("send").disabled = true;
+      render(state);
+      notice("正在理解你的安排，生成建议中…");
+      try {
+        const s = await api("/command", {
+          text,
+          proposal_id: state.proposal?.id || null,
+          source: "text",
+          base_revision: state.revision,
+          request_id: crypto.randomUUID(),
+        });
+        render(s);
+        notice(s.message, s.status === "error");
+      } catch (e) {
+        notice(e.message, true);
+      } finally {
+        busy = false;
+        $("send").disabled = false;
+        render(state);
+      }
+    }
+    $("commandForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      submit($("command").value.trim());
+    });
+    document.querySelectorAll("[data-command]").forEach((b) =>
+      b.addEventListener("click", () => {
+        $("command").value = b.dataset.command;
+        inputVersion++;
+        submit(b.dataset.command);
+      }),
+    );
+    async function poll() {
+      if (polling) return;
+      polling = true;
+      try {
+        const snapshot = await api("/state"); serviceConnected = true;
+        render(snapshot);
+        $("connection").textContent = "本地任务已连接";
+        $("connectionDot").classList.add("online");
+        if ($("feedback").textContent.trim() === "正在连接本地服务…")
+          notice("可以输入新安排，或点击开始说话。");
+      } catch (e) {
+        serviceConnected = false;
+        $("glass").classList.add("tutorial-frozen");
+        $("dockAgent").textContent = "断连";
+        $("connection").textContent = "连接中断 · 请检查启动窗口";
+        $("connectionDot").classList.remove("online");
+      } finally {
+        polling = false;
+      }
+    }
+    function resample(chunks, rate) {
+      const size = chunks.reduce((n, x) => n + x.length, 0),
+        all = new Float32Array(size);
+      let pos = 0;
+      for (const c of chunks) {
+        all.set(c, pos);
+        pos += c.length;
+      }
+      const n = Math.floor((size * 16000) / rate),
+        buffer = new ArrayBuffer(n * 2),
+        view = new DataView(buffer);
+      for (let i = 0; i < n; i++) {
+        const begin = Math.floor((i * rate) / 16000),
+          end = Math.max(begin + 1, Math.floor(((i + 1) * rate) / 16000));
+        let sum = 0;
+        for (let j = begin; j < end && j < all.length; j++) sum += all[j];
+        const value = Math.max(-1, Math.min(1, sum / (end - begin)));
+        view.setInt16(
+          i * 2,
+          Math.round(value * (value < 0 ? 32768 : 32767)),
+          true,
+        );
+      }
+      const bytes = new Uint8Array(buffer);
+      let encoded = "";
+      for (let i = 0; i < bytes.length; i += 8192)
+        encoded += String.fromCharCode(...bytes.subarray(i, i + 8192));
+      return btoa(encoded);
+    }
+    async function stopRecording() {
+      const rec = recording;
+      if (!rec) return;
+      recording = null;
+      clearTimeout(rec.timeout);
+      rec.processor.disconnect();
+      rec.source.disconnect();
+      rec.stream.getTracks().forEach((t) => t.stop());
+      await rec.context.close();
+      $("mic").classList.remove("recording");
+      $("mic").textContent = "识别中…";
+      $("mic").disabled = true;
+      busy = true;
+      notice("正在识别语音…");
+      try {
+        const s = await api("/audio", {
+          pcm_base64: resample(rec.chunks, rec.rate),
+          sample_rate: 16000,
+          base_revision: rec.revision,
+          request_id: rec.id,
+          proposal_id: rec.proposalId,
+        });
+        recoverTranscript(s.transcript, rec);
+        render(s);
+        notice(
+          "听到：" + s.transcript + "。" + s.message,
+          s.status === "error",
+        );
+      } catch (e) {
+        recoverTranscript(e.data?.transcript, rec);
+        notice(e.message + (e.data?.transcript ? " · 识别文字已保留，可编辑后重试。" : ""), true);
+      } finally {
+        busy = false;
+        render(state);
+        poll();
+      }
+    }
+    $("mic").addEventListener("click", async () => {
+      if (recording) {
+        stopRecording();
+        return;
+      }
+      if (busy || !state) return;
+      let stream = null;
+      try {
+        const revision = state.revision, proposalId = state.proposal?.id || null,
+          capturedVersion = inputVersion, capturedValue = $("command").value;
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { channelCount: 1, echoCancellation: true },
+          video: false,
+        });
+        const context = new AudioContext();
+        await context.resume();
+        const source = context.createMediaStreamSource(stream),
+          processor = context.createScriptProcessor(4096, 1, 1);
+        const rec = {
+          stream,
+          context,
+          source,
+          processor,
+          rate: context.sampleRate,
+          chunks: [],
+          revision,
+          proposalId,
+          inputVersion: capturedVersion, inputValue: capturedValue,
+          id: crypto.randomUUID(),
+        };
+        recording = rec;
+        processor.onaudioprocess = (e) => {
+          if (recording === rec)
+            rec.chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+        };
+        source.connect(processor);
+        processor.connect(context.destination);
+        rec.timeout = setTimeout(stopRecording, 30000);
+        $("mic").textContent = "结束并识别";
+        $("mic").classList.add("recording");
+        notice("正在录音，再点一次结束。录音只用于本次本地识别。");
+      } catch (e) {
+        stream?.getTracks().forEach((t) => t.stop());
+        notice("无法打开麦克风：" + e.message, true);
+      }
+    });
+    window.addEventListener("beforeunload", () => {
+      if (recording) recording.stream.getTracks().forEach((t) => t.stop());
+    });
+    poll();
+    setInterval(poll, 350);
+  </script>
+</html>

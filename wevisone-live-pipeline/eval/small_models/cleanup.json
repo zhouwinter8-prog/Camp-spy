@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-11-07T14:04:26.176031+00:00",
+  "remaining_task_containers": [],
+  "volume_deleted": true,
+  "volume_command": {
+    "command": [
+      "modal",
+      "volume",
+      "delete",
+      "irisview-small-models-cache",
+      "--yes"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "stop_actions": [],
+  "note": "仅清理本任务App/Volume，未处理其他App。"
+}

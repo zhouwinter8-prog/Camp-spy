@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/chat/index",
+    "pages/journal/index",
+    "pages/tasks/index",
+    "pages/memory/index",
+    "pages/me/index",
+    "pages/youth/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "小棘 · 陪伴乐园",
+    "navigationBarBackgroundColor": "#F6F1E3",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#EFE9D8"
+  },
+  "tabBar": {
+    "color": "#6B7561",
+    "selectedColor": "#5C7A40",
+    "backgroundColor": "#FFFDF6",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/tabs/home.png",
+        "selectedIconPath": "assets/tabs/home-active.png"
+      },
+      {
+        "pagePath": "pages/chat/index",
+        "text": "小棘",
+        "iconPath": "assets/tabs/chat.png",
+        "selectedIconPath": "assets/tabs/chat-active.png"
+      },
+      {
+        "pagePath": "pages/journal/index",
+        "text": "记录",
+        "iconPath": "assets/tabs/journal.png",
+        "selectedIconPath": "assets/tabs/journal-active.png"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的",
+        "iconPath": "assets/tabs/me.png",
+        "selectedIconPath": "assets/tabs/me-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

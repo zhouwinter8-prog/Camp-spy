@@ -1,0 +1,8 @@
+{
+  "request": "找吉野家吃饭,找一杯奶茶店,然后找到厕所",
+  "source": "/home/ubuntu/wevisone-modal/p0-context/context-20261106-224827/input/guangzhou-context.mp4",
+  "seconds": 40,
+  "input_fps": 2,
+  "input_width": 1920,
+  "draft_truth_targets": ["yoshinoya", "nayuki", "restroom"]
+}

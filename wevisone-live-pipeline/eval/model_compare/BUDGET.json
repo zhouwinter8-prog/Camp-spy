@@ -1,0 +1,29 @@
+{
+  "started_at": 1794055045.4680586,
+  "estimated_gpu_seconds": [
+    600,
+    1100
+  ],
+  "estimated_compute_usd": [
+    0.3,
+    0.6
+  ],
+  "storage_and_build_reserve_usd": 0.2,
+  "estimated_total_usd": [
+    0.5,
+    0.8
+  ],
+  "metering_cap_usd": 1.0,
+  "hard_wall_s": 1500,
+  "conservative_all_resource_rate_per_s": 0.0005,
+  "compute_stop_usd": 0.8,
+  "models_on_local_disk": false,
+  "resources": "one A10G; max1/min0; sequential apps; scaledown10s",
+  "stop_conditions": [
+    "global1500s watchdog",
+    "app charges>=0.80 leaves storage reserve",
+    "inference failure stops this phase",
+    "no second phase until stopped/0 tasks"
+  ],
+  "new_paid_options": false
+}

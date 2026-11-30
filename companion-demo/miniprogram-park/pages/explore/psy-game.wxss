@@ -1,0 +1,92 @@
+.quiz-page { padding-top: 48rpx; }
+
+.question-text {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #33402a;
+  line-height: 1.5;
+  margin-top: 48rpx;
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+  margin-top: 56rpx;
+}
+.option-card {
+  padding: 36rpx 40rpx;
+  border-radius: 32rpx;
+}
+.option-text {
+  font-size: 34rpx;
+  color: #33402a;
+}
+
+.result-page {
+  padding-top: 80rpx;
+  padding-bottom: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.result-emoji {
+  font-size: 96rpx;
+  line-height: 1;
+}
+.result-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #33402a;
+  margin-top: 40rpx;
+  text-align: center;
+}
+.result-summary {
+  display: block;
+  font-size: 30rpx;
+  color: #4a6b32;
+  font-weight: 600;
+  margin-top: 24rpx;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* 逐题报告 */
+.report-card {
+  width: 100%;
+  margin-top: 40rpx;
+  padding: 32rpx 36rpx;
+}
+.report-section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #33402a;
+  margin-bottom: 8rpx;
+}
+.report-item {
+  margin-top: 24rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #f0ead6;
+}
+.report-item:last-child { padding-bottom: 0; border-bottom: none; }
+.report-q {
+  display: block;
+  font-size: 28rpx;
+  color: #33402a;
+  line-height: 1.6;
+}
+.report-answer { margin-top: 10rpx; }
+.report-pick { display: block; font-size: 26rpx; color: #4a6b32; line-height: 1.6; }
+.report-result { display: block; font-size: 24rpx; color: #8a8f7e; line-height: 1.6; }
+
+.disclaimer { margin-top: 32rpx; text-align: center; }
+.result-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 24rpx;
+  margin-top: 48rpx;
+  width: 100%;
+}
+.action-btn { flex: 1; text-align: center; }

@@ -1,0 +1,111 @@
+.guess-page { padding-top: 48rpx; }
+
+.scene-card {
+  margin-top: 28rpx;
+  padding: 40rpx;
+  border-radius: 40rpx;
+}
+.scene-text {
+  font-size: 38rpx;
+  line-height: 1.7;
+  color: #33402a;
+}
+
+.guess-hint {
+  display: block;
+  font-size: 30rpx;
+  color: #6b7361;
+  margin-top: 48rpx;
+}
+
+.option-wrap {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24rpx;
+  margin-top: 28rpx;
+}
+.guess-pill {
+  padding: 20rpx 36rpx;
+  border-radius: 999rpx;
+}
+.guess-pill-normal { background: #f0ead6; }
+.guess-pill-answer { background: #4a6b32; }
+.guess-pill-wrong { background: #cf6b5c; }
+.option-text { font-size: 30rpx; color: #33402a; }
+.guess-pill-answer .option-text,
+.guess-pill-wrong .option-text { color: #fffdf4; }
+
+.result-page {
+  padding-top: 80rpx;
+  padding-bottom: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.result-emoji {
+  font-size: 96rpx;
+  line-height: 1;
+}
+.result-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #33402a;
+  margin-top: 40rpx;
+}
+.result-desc {
+  display: block;
+  font-size: 30rpx;
+  line-height: 1.8;
+  text-align: center;
+  margin-top: 32rpx;
+}
+
+/* 逐题报告 */
+.report-card {
+  width: 100%;
+  margin-top: 40rpx;
+  padding: 32rpx 36rpx;
+}
+.report-section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #33402a;
+  margin-bottom: 8rpx;
+}
+.report-item {
+  margin-top: 24rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #f0ead6;
+}
+.report-item:last-child { padding-bottom: 0; border-bottom: none; }
+.report-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.report-q { font-size: 26rpx; color: #8a8f7e; font-weight: 700; }
+.report-mark { font-size: 26rpx; font-weight: 700; }
+.mark-ok { color: #4a6b32; }
+.mark-bad { color: #c0392b; }
+.report-scene {
+  display: block;
+  font-size: 28rpx;
+  color: #33402a;
+  line-height: 1.6;
+  margin-top: 10rpx;
+}
+.report-answers { margin-top: 10rpx; }
+.report-line { display: block; font-size: 26rpx; color: #6b7361; line-height: 1.7; }
+.report-line-bad { color: #c0392b; }
+
+.result-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 24rpx;
+  margin-top: 48rpx;
+  width: 100%;
+}
+.action-btn { flex: 1; text-align: center; }

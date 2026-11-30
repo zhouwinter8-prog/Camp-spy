@@ -1,0 +1,1027 @@
+{
+  "status": "draft",
+  "source": "unify-a2/live track_views + matching OCR parts; historical causal classifications by available time",
+  "task_category": "厕所标识",
+  "trigger_log": [
+    {
+      "frame_id": 1,
+      "source_ts": 0.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 2,
+      "source_ts": 0.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 3,
+      "source_ts": 1.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 4,
+      "source_ts": 1.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 5,
+      "source_ts": 2.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 6,
+      "source_ts": 2.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 7,
+      "source_ts": 3.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 8,
+      "source_ts": 3.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 9,
+      "source_ts": 4.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 10,
+      "source_ts": 4.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 11,
+      "source_ts": 5.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 12,
+      "source_ts": 5.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 13,
+      "source_ts": 6.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 14,
+      "source_ts": 6.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 15,
+      "source_ts": 7.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 16,
+      "source_ts": 7.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 17,
+      "source_ts": 8.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 18,
+      "source_ts": 8.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 19,
+      "source_ts": 9.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 20,
+      "source_ts": 9.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 21,
+      "source_ts": 10.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 22,
+      "source_ts": 10.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 23,
+      "source_ts": 11.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 24,
+      "source_ts": 11.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 25,
+      "source_ts": 12.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 26,
+      "source_ts": 12.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 27,
+      "source_ts": 13.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 28,
+      "source_ts": 13.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 29,
+      "source_ts": 14.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 30,
+      "source_ts": 14.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 31,
+      "source_ts": 15.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 32,
+      "source_ts": 15.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 33,
+      "source_ts": 16.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 34,
+      "source_ts": 16.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 35,
+      "source_ts": 17.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 36,
+      "source_ts": 17.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 37,
+      "source_ts": 18.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 38,
+      "source_ts": 18.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 39,
+      "source_ts": 19.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 40,
+      "source_ts": 19.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 41,
+      "source_ts": 20.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 42,
+      "source_ts": 20.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 43,
+      "source_ts": 21.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 44,
+      "source_ts": 21.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 45,
+      "source_ts": 22.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 46,
+      "source_ts": 22.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 47,
+      "source_ts": 23.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 48,
+      "source_ts": 23.5,
+      "triggered": true,
+      "board_track_ids": [
+        "t00025"
+      ]
+    },
+    {
+      "frame_id": 49,
+      "source_ts": 24.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 50,
+      "source_ts": 24.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 51,
+      "source_ts": 25.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 52,
+      "source_ts": 25.5,
+      "triggered": true,
+      "board_track_ids": [
+        "t00019"
+      ]
+    },
+    {
+      "frame_id": 53,
+      "source_ts": 26.0,
+      "triggered": true,
+      "board_track_ids": [
+        "t00019"
+      ]
+    },
+    {
+      "frame_id": 54,
+      "source_ts": 26.5,
+      "triggered": true,
+      "board_track_ids": [
+        "t00028"
+      ]
+    },
+    {
+      "frame_id": 55,
+      "source_ts": 27.0,
+      "triggered": true,
+      "board_track_ids": [
+        "t00028"
+      ]
+    },
+    {
+      "frame_id": 56,
+      "source_ts": 27.5,
+      "triggered": true,
+      "board_track_ids": [
+        "t00028"
+      ]
+    },
+    {
+      "frame_id": 57,
+      "source_ts": 28.0,
+      "triggered": true,
+      "board_track_ids": [
+        "t00028"
+      ]
+    },
+    {
+      "frame_id": 58,
+      "source_ts": 28.5,
+      "triggered": true,
+      "board_track_ids": [
+        "t00028",
+        "t00032"
+      ]
+    },
+    {
+      "frame_id": 59,
+      "source_ts": 29.0,
+      "triggered": true,
+      "board_track_ids": [
+        "t00028",
+        "t00032"
+      ]
+    },
+    {
+      "frame_id": 60,
+      "source_ts": 29.5,
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ]
+    },
+    {
+      "frame_id": 61,
+      "source_ts": 30.0,
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ]
+    },
+    {
+      "frame_id": 62,
+      "source_ts": 30.5,
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ]
+    },
+    {
+      "frame_id": 63,
+      "source_ts": 31.0,
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ]
+    },
+    {
+      "frame_id": 64,
+      "source_ts": 31.5,
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ]
+    },
+    {
+      "frame_id": 65,
+      "source_ts": 32.0,
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ]
+    },
+    {
+      "frame_id": 66,
+      "source_ts": 32.5,
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ]
+    },
+    {
+      "frame_id": 67,
+      "source_ts": 33.0,
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ]
+    },
+    {
+      "frame_id": 68,
+      "source_ts": 33.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 69,
+      "source_ts": 34.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 70,
+      "source_ts": 34.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 71,
+      "source_ts": 35.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 72,
+      "source_ts": 35.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 73,
+      "source_ts": 36.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 74,
+      "source_ts": 36.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 75,
+      "source_ts": 37.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 76,
+      "source_ts": 37.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 77,
+      "source_ts": 38.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 78,
+      "source_ts": 38.5,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 79,
+      "source_ts": 39.0,
+      "triggered": false,
+      "board_track_ids": []
+    },
+    {
+      "frame_id": 80,
+      "source_ts": 39.5,
+      "triggered": false,
+      "board_track_ids": []
+    }
+  ],
+  "samples": [
+    {
+      "frame_id": 48,
+      "source_ts": 23.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00048.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00025"
+      ],
+      "positive_window": true,
+      "required_window": false,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 52,
+      "source_ts": 25.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00052.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00019"
+      ],
+      "positive_window": true,
+      "required_window": false,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 53,
+      "source_ts": 26.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00053.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00019"
+      ],
+      "positive_window": true,
+      "required_window": false,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 54,
+      "source_ts": 26.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00054.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00028"
+      ],
+      "positive_window": true,
+      "required_window": true,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 55,
+      "source_ts": 27.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00055.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00028"
+      ],
+      "positive_window": true,
+      "required_window": true,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 56,
+      "source_ts": 27.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00056.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00028"
+      ],
+      "positive_window": true,
+      "required_window": true,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 57,
+      "source_ts": 28.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00057.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00028"
+      ],
+      "positive_window": true,
+      "required_window": true,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 58,
+      "source_ts": 28.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00058.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00028",
+        "t00032"
+      ],
+      "positive_window": true,
+      "required_window": true,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 59,
+      "source_ts": 29.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00059.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00028",
+        "t00032"
+      ],
+      "positive_window": true,
+      "required_window": true,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 60,
+      "source_ts": 29.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00060.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ],
+      "positive_window": true,
+      "required_window": true,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 61,
+      "source_ts": 30.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00061.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ],
+      "positive_window": true,
+      "required_window": false,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 62,
+      "source_ts": 30.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00062.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ],
+      "positive_window": true,
+      "required_window": false,
+      "negative": false,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 63,
+      "source_ts": 31.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00063.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 64,
+      "source_ts": 31.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00064.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 65,
+      "source_ts": 32.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00065.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 66,
+      "source_ts": 32.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00066.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 67,
+      "source_ts": 33.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00067.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": true,
+      "board_track_ids": [
+        "t00027"
+      ],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": false
+    },
+    {
+      "frame_id": 68,
+      "source_ts": 33.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00068.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 69,
+      "source_ts": 34.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00069.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 70,
+      "source_ts": 34.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00070.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 71,
+      "source_ts": 35.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00071.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 72,
+      "source_ts": 35.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00072.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 73,
+      "source_ts": 36.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00073.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 74,
+      "source_ts": 36.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00074.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 75,
+      "source_ts": 37.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00075.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 76,
+      "source_ts": 37.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00076.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 77,
+      "source_ts": 38.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00077.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 78,
+      "source_ts": 38.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00078.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 79,
+      "source_ts": 39.0,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00079.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    },
+    {
+      "frame_id": 80,
+      "source_ts": 39.5,
+      "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00080.jpg",
+      "queries": [
+        "restroom sign"
+      ],
+      "triggered": false,
+      "board_track_ids": [],
+      "positive_window": false,
+      "required_window": false,
+      "negative": true,
+      "negative_forced": true
+    }
+  ],
+  "annotated_before_inference_at": 1794050705.9716134,
+  "target_boxes_960": {
+    "54": [
+      534,
+      115,
+      562,
+      136
+    ],
+    "55": [
+      548,
+      100,
+      578,
+      121
+    ],
+    "56": [
+      558,
+      84,
+      588,
+      106
+    ],
+    "57": [
+      572,
+      65,
+      602,
+      89
+    ],
+    "58": [
+      590,
+      40,
+      624,
+      69
+    ],
+    "59": [
+      620,
+      15,
+      652,
+      43
+    ],
+    "60": [
+      648,
+      0,
+      683,
+      17
+    ]
+  },
+  "notes": "Draft manually inspected target-contact.jpg before inference. Boxes enclose target pictograms/arrows, not whole board; coords960x540. Pre23 no current-board trigger; post31 all frames tested, including extra off-trigger negatives."
+}

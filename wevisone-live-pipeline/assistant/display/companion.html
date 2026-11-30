@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小棘 · 随行助手</title><style>body{max-width:760px;margin:40px auto;padding:0 20px;background:#f7f6f0;color:#26382f;font:16px/1.6 system-ui}button,input{font:inherit;padding:10px;border:1px solid #bbc8bc;border-radius:9px}button{cursor:pointer;background:#e3eee0}input{flex:1;min-width:100px}form{display:flex;gap:8px}article,details{background:white;padding:18px;border-radius:16px;margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#58675c}#reply{white-space:pre-wrap}h1{font-size:26px}</style>
+<h1>小棘 · 随行助手</h1><small>AI 陪伴与有来源的记忆。视觉、任务和陪伴服务状态分别显示。</small>
+<article><div id="status">正在连接…</div><p id="task"></p><p id="reply">今天想聊什么？</p><div id="choices"></div></article>
+<form id="form"><input id="text" maxlength="500" placeholder="和小棘说句话，或下达查找指令" required><button>发送</button></form>
+<label><input type="checkbox" id="chat"> 仅陪伴对话（不执行任务）</label>
+<article id="pose-panel" hidden><strong>人体姿态观察</strong><p id="pose-status"></p>
+<button id="pose-camera" type="button">打开摄像头</button> <input id="pose-file" type="file" accept="video/*"> <button id="pose-stop" type="button">停止采集</button>
+<video id="pose-video" muted playsinline style="width:100%;max-height:240px" hidden></video>
+<img id="pose-preview" alt="人体关键点分析画面，点击人物可重新选择目标" style="width:100%;cursor:crosshair" hidden>
+<p id="pose-question"></p><div id="pose-actions"></div><small>点击分析画面中的人物选择目标。当前判断来自二维画面；停步请求尚未连接机器狗。</small></article>
+<article><strong>待确认的长期记忆</strong><div id="proposals">暂无</div></article>
+<details><summary>记忆查找与来源</summary><form id="search"><input id="query" placeholder="输入记忆关键词"><button>查找</button></form><div id="sources"></div></details>
+<details><summary>视觉来源与任务状态</summary><pre id="evidence"></pre></details>
+<script>
+const $=id=>document.getElementById(id);let current={},busy=false;
+async function api(path,data){const r=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const value=await r.json();if(!r.ok)throw Error(value.error||'请求失败');return value;}
+function button(label,fn,parent){const b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);}
+function render(s){current=s;const c=s.companion||{},a=s.agent||{};$('status').textContent=`${s.mode} · 任务：${a.status||'待命'} · 小棘：${c.status||'未启用'}${c.error?'（服务暂不可用）':''}`;
+ $('task').textContent=!a.companion&&a.reply?'任务状态：'+a.reply:'';
+ $('reply').textContent=(a.options?.length||a.error)?a.reply:(c.request_id===a.request_id&&c.text||a.reply||'我在。');$('choices').replaceChildren();for(const option of a.options||[])button(option,()=>send(option,{source:'navigation',request_id:a.request_id}),$('choices'));
+ $('evidence').textContent=JSON.stringify({tasks:s.tasks,visualSources:c.visualSources||[],taskReply:a.reply},null,2);renderPose(s);}
+async function refresh(){try{render(await api('/state'));}catch(e){$('status').textContent=e.message;}}
+async function proposals(){try{const list=await api('/companion/memory/proposals');$('proposals').replaceChildren();for(const p of list){const line=document.createElement('p');line.textContent=p.evidence||p.content||'';for(const consent of [true,false])button(consent?'记住':'不用记',async()=>{try{await api('/companion/memory/confirm',{id:p.id,consent});await proposals();}catch(e){$('status').textContent=e.message;}},line);$('proposals').append(line);}if(!list.length)$('proposals').textContent='暂无';}catch(e){$('proposals').textContent=e.message;}}
+async function send(text,extra={}){if(busy)return;busy=true;$('status').textContent='正在回应…';try{await api($('chat').checked&&!extra.request_id?'/companion/chat':'/command',{text,...extra});await refresh();await proposals();}catch(e){$('status').textContent=e.message;}finally{busy=false;}}
+$('form').onsubmit=e=>{e.preventDefault();const text=$('text').value;$('text').value='';void send(text);};
+$('search').onsubmit=async e=>{e.preventDefault();try{const found=await api('/companion/memory/search',{query:$('query').value});$('sources').replaceChildren();const pre=document.createElement('pre');pre.textContent=JSON.stringify(found,null,2);$('sources').append(pre);const matches=Array.isArray(found)?found:(found.matches||found.sources||[]);for(const item of matches){const id=item.id||item.source?.id;if(id)button('遗忘这条来源',async()=>{try{await api('/companion/memory/feedback',{id,action:'forget'});$('sources').textContent='已遗忘该来源；原始聊天需单独管理。';}catch(e){$('status').textContent=e.message;}},$('sources'));}}catch(e){$('sources').textContent=e.message;}};
+let poseTimer=null,poseStream=null,poseUrl=null,poseSending=false,poseCaptureGeneration=0;
+function renderPose(s){const p=s.pose||{};$('pose-panel').hidden=!p.enabled;if(!p.enabled)return;const r=p.posture||{},f=r.features||{};const labels={'upright':'画面姿态接近直立','lean-candidate':'正在核对连续侧倾','checkin-pending':'已发起侧倾询问','unobservable':'当前无法可靠判断'};
+ $('pose-status').textContent=p.status==='ready'?`${labels[r.status]||'等待人物'}${f.angle_deg!==undefined?' · 躯干画面偏角 '+f.angle_deg+'°':''}${r.reason?' · '+r.reason:''}`:`姿态服务：${p.status}${p.error?' · '+p.error:''}`;
+ const c=s.posture_checkin;$('pose-question').textContent=c?`小棘：${c.question}${c.posture_recovered?'（画面姿态已恢复）':''}`:'';$('pose-actions').replaceChildren();if(c?.status==='awaiting-user')for(const [label,response]of [['我没事','okay'],['需要帮助','help']])button(label,async()=>{try{await api('/pose/ack',{incident_id:c.incident_id,response});await refresh();}catch(e){$('pose-status').textContent=e.message;}},$('pose-actions'));
+}
+async function posePreview(){if(!current.pose?.enabled)return;try{const p=await api('/pose/preview');$('pose-preview').hidden=!p.png;if(p.png)$('pose-preview').src='data:image/png;base64,'+p.png;}catch{}}
+function stopPose(){poseCaptureGeneration++;clearInterval(poseTimer);poseTimer=null;for(const t of poseStream?.getTracks()||[])t.stop();poseStream=null;$('pose-video').pause();$('pose-video').srcObject=null;if(poseUrl){URL.revokeObjectURL(poseUrl);poseUrl=null;}}
+async function startPose(generation){const session=await api('/pose/reset',{});if(generation!==poseCaptureGeneration)return;const v=$('pose-video');await v.play();v.hidden=false;const canvas=document.createElement('canvas');poseTimer=setInterval(async()=>{if(generation!==poseCaptureGeneration||poseSending||v.paused||!v.videoWidth)return;poseSending=true;try{const scale=Math.min(1,960/v.videoWidth);canvas.width=Math.round(v.videoWidth*scale);canvas.height=Math.round(v.videoHeight*scale);canvas.getContext('2d').drawImage(v,0,0,canvas.width,canvas.height);const ts=v.currentTime;const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.85));if(generation!==poseCaptureGeneration)return;const r=await fetch('/frame',{method:'POST',headers:{'Content-Type':'image/jpeg','X-Source-Time':String(ts),'X-Pose-Revision':String(session.revision)},body:blob});if(!r.ok)throw Error((await r.json()).error||'采集失败');}catch(e){$('pose-status').textContent=e.message;stopPose();}finally{poseSending=false;}},200);}
+$('pose-camera').onclick=async()=>{try{stopPose();const generation=poseCaptureGeneration;const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});if(generation!==poseCaptureGeneration){for(const t of stream.getTracks())t.stop();return;}poseStream=stream;$('pose-video').srcObject=poseStream;await startPose(generation);}catch(e){$('pose-status').textContent=e.message;stopPose();}};
+$('pose-file').onchange=async()=>{const file=$('pose-file').files[0];if(!file)return;try{stopPose();poseUrl=URL.createObjectURL(file);$('pose-video').src=poseUrl;await startPose(poseCaptureGeneration);}catch(e){$('pose-status').textContent=e.message;stopPose();}};
+$('pose-stop').onclick=stopPose;$('pose-video').onended=stopPose;
+$('pose-preview').onclick=async e=>{const rect=e.target.getBoundingClientRect();try{await api('/pose/target',{point:[(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height]});}catch(error){$('pose-status').textContent=error.message;}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPose();});window.addEventListener('pagehide',stopPose);
+void refresh();void proposals();setInterval(()=>{if(!busy)void refresh();},1000);setInterval(()=>{if(!busy)void proposals();},6000);setInterval(()=>void posePreview(),1000);
+</script></html>

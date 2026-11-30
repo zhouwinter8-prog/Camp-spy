@@ -1,0 +1,61 @@
+<view class="page record-page">
+  <!-- 标题 + 进度（条形代替环形） -->
+  <view class="between record-head">
+    <view class="col">
+      <text class="page-title">日记</text>
+      <text class="page-subtitle">本月写满 10 篇，解锁新配饰与新内容包</text>
+    </view>
+    <view class="progress-wrap">
+      <text class="progress-text">{{progressText}}</text>
+      <view class="progress-track"><view class="progress-fill" style="width:{{progressPercent}}%"></view></view>
+      <text class="muted tiny">本月日记</text>
+    </view>
+  </view>
+
+  <!-- 本周心情日历 -->
+  <view class="card calendar-card">
+    <view class="between">
+      <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+        <view class="row gap-sm">
+          <text class="calendar-month">{{yearMonthText}}</text>
+        </view>
+      </picker>
+      <text class="muted tiny">{{monthInfoText}}</text>
+    </view>
+    <text class="muted tiny week-hint">本周心情 · 点日期可查当天日记</text>
+    <view class="week-row">
+      <view
+        wx:for="{{weekCells}}"
+        wx:key="dateKey"
+        class="week-cell {{item.picked ? 'picked' : ''}}"
+        data-datekey="{{item.dateKey}}"
+        bindtap="pickDate"
+      >
+        <text class="week-label {{item.picked ? 'on' : ''}}">{{item.weekdayLabel}}</text>
+        <text class="week-day">{{item.day}}</text>
+        <view class="dot week-dot" style="background-color:{{item.dotColor}}"></view>
+        <text wx:if="{{item.isToday}}" class="tiny today-mark">今</text>
+      </view>
+    </view>
+    <text class="muted small summary">{{selectedSummary}}</text>
+  </view>
+
+  <!-- 选中日期的日记 -->
+  <view class="section-title detail-title">{{selectedDateText}}</view>
+  <view wx:if="{{selectedDiaries.length === 0}}" class="muted small empty-note">这一天还没有写过日记，要不要现在补一篇？</view>
+  <view wx:else>
+    <view wx:for="{{selectedDiaries}}" wx:key="id" class="card diary-item" data-id="{{item.id}}" bindtap="openDiary">
+      <text class="diary-title {{item.hasTitle ? '' : 'no-title'}}">{{item.title}}</text>
+      <view wx:if="{{item.showMood}}" class="row gap-sm diary-mood-line">
+        <text class="diary-emoji">{{item.moodEmoji}}</text>
+        <text class="mood-label">{{item.moodLabel}}</text>
+      </view>
+      <text class="diary-preview">{{item.preview}}</text>
+    </view>
+  </view>
+
+  <view class="primary-block" bindtap="goMoodWrite"><text>写日记</text></view>
+  <view class="ghost-block" bindtap="goAllCalendar"><text class="moss-text">全部日记 ›</text></view>
+
+  <view class="tab-spacer"></view>
+</view>

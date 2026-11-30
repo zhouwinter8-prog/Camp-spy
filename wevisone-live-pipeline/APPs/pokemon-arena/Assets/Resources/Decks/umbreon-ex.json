@@ -1,0 +1,202 @@
+{
+  "id": "umbreon-ex",
+  "name": "Umbreon ex 30th Celebration Battle Deck",
+  "format": "Pokemon TCG",
+  "cards": [
+    {
+      "quantity": "2",
+      "name": "Umbreon ex",
+      "set": "30th Celebration",
+      "number": "092/128",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "3",
+      "name": "Eevee",
+      "set": "30th Celebration",
+      "number": "118/128",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "2",
+      "name": "Toxtricity",
+      "set": "Phantasmal Flames",
+      "number": "068/094",
+      "category": "Pokemon",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "3",
+      "name": "Toxel",
+      "set": "Phantasmal Flames",
+      "number": "067/094",
+      "category": "Pokemon",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "1",
+      "name": "Zeraora",
+      "set": "MEP",
+      "number": "103",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "2",
+      "name": "Zeraora",
+      "set": "30th Celebration",
+      "number": "057/128",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "2",
+      "name": "Chi-Yu",
+      "set": "Pitch Black",
+      "number": "059/084",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "1",
+      "name": "Yveltal",
+      "set": "Mega Evolution",
+      "number": "088/132",
+      "category": "Pokemon",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "1",
+      "name": "Emolga",
+      "set": "Chaos Rising",
+      "number": "030/086",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "4",
+      "name": "Lillie's Determination",
+      "set": "Mega Evolution",
+      "number": "119/132",
+      "category": "Supporter",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "3",
+      "name": "Boss's Orders",
+      "set": "Ascended Heroes",
+      "number": "183/217",
+      "category": "Supporter",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Hilda",
+      "set": "White Flare",
+      "number": "084/086",
+      "category": "Supporter",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Iris's Fighting Spirit",
+      "set": "Journey Together",
+      "number": "149/159",
+      "category": "Supporter",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "1",
+      "name": "Brock's Scouting",
+      "set": "Journey Together",
+      "number": "146/159",
+      "category": "Supporter",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "4",
+      "name": "Poke Pad",
+      "set": "30th Celebration",
+      "number": "126/128",
+      "category": "Item",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "4",
+      "name": "Ultra Ball",
+      "set": "30th Celebration",
+      "number": "128/128",
+      "category": "Item",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Buddy-Buddy Poffin",
+      "set": "Ascended Heroes",
+      "number": "184/217",
+      "category": "Item",
+      "regulation_mark": "H"
+    },
+    {
+      "quantity": "2",
+      "name": "Night Stretcher",
+      "set": "Ascended Heroes",
+      "number": "196/217",
+      "category": "Item",
+      "regulation_mark": "H"
+    },
+    {
+      "quantity": "2",
+      "name": "Pokegear 3.0",
+      "set": "Black Bolt",
+      "number": "084/086",
+      "category": "Item",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Switch",
+      "set": "30th Celebration",
+      "number": "127/128",
+      "category": "Item",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Air Balloon",
+      "set": "Black Bolt",
+      "number": "079/086",
+      "category": "PokemonTool",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "8",
+      "name": "Basic Darkness Energy",
+      "set": "MEE",
+      "number": "007",
+      "category": "BasicEnergy",
+      "regulation_mark": ""
+    },
+    {
+      "quantity": "3",
+      "name": "Basic Lightning Energy",
+      "set": "MEE",
+      "number": "004",
+      "category": "BasicEnergy",
+      "regulation_mark": ""
+    },
+    {
+      "quantity": "2",
+      "name": "Voltaic Lightning Energy",
+      "set": "Pitch Black",
+      "number": "084/084",
+      "category": "SpecialEnergy",
+      "regulation_mark": "J"
+    }
+  ],
+  "totalCards": 60,
+  "source": "https://bulbapedia.bulbagarden.net/",
+  "verifiedDate": "2026-11-07"
+}

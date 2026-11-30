@@ -1,0 +1,12 @@
+{
+  "sha256": "dece63a1c3e9a4b9643c0c6e3aaebb40905e119e48d450d57a48f3f64c39c8c3",
+  "configs": [
+    "variants/android/hud/config.js",
+    "variants/linux/hud/config.js"
+  ],
+  "manifest": "manifest.json",
+  "versionCode": 10,
+  "bridge": 18765,
+  "trustMode": "debug-unsigned",
+  "probe_absent": true
+}

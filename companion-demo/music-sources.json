@@ -1,0 +1,21 @@
+[
+  {
+    "id": "rain", "title": "雨落窗边", "originalTitle": "Rain.ogg", "kind": "真实雨声录音",
+    "tags": ["雨声", "放松", "冥想", "专注"], "description": "雨落下的连续声音，无配乐。", "seconds": 10,
+    "author": "ジダネ", "license": "Public domain (PD-self)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rain.ogg#Licensing",
+    "source": "https://commons.wikimedia.org/wiki/File:Rain.ogg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Rain.ogg",
+    "file": "rain.ogg", "changes": "原文件未修改；播放器可循环播放"
+  },
+  {
+    "id": "ocean", "title": "海岸潮声", "originalTitle": "Oceanwavescrushing.ogg", "kind": "真实海浪录音",
+    "tags": ["海浪", "放松", "冥想", "睡前"], "description": "浪拍岸边碎石的声音，可能有远处船只声。", "seconds": 120,
+    "author": "Luftrum", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg",
+    "originalSource": "https://freesound.org/people/Luftrum/sounds/48412/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg",
+    "sha1": "3a598af423610eefef04c06bed6bcd6be8a28680",
+    "file": "ocean.ogg", "changes": "原文件未修改；播放器可循环播放"
+  }
+]

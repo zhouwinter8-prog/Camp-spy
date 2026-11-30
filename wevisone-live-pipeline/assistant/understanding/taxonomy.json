@@ -1,0 +1,122 @@
+{
+  "奶茶店": {
+    "queries": [],
+    "definition": "现制奶茶或茶饮饮品店",
+    "fulfill_on_sighting": false,
+    "visual_kind": "category"
+  },
+  "茶叶店": {
+    "queries": [],
+    "definition": "出售茶叶茶具的商店",
+    "visual_kind": "category"
+  },
+  "咖啡店": {
+    "queries": [],
+    "definition": "制作或售卖咖啡的店铺",
+    "fulfill_on_sighting": false,
+    "visual_kind": "category"
+  },
+  "药店": {
+    "queries": [],
+    "definition": "出售药品的药房",
+    "visual_kind": "category"
+  },
+  "餐厅": {
+    "queries": [],
+    "definition": "提供饭菜正餐的小吃店或餐馆",
+    "visual_kind": "category"
+  },
+  "出口标识": {
+    "queries": [
+      "exit sign"
+    ],
+    "definition": "指示建筑出口的文字图标箭头",
+    "directional": true,
+    "visual_kind": "icon"
+  },
+  "地铁入口": {
+    "queries": [
+      "subway entrance sign"
+    ],
+    "definition": "地铁车站或入口指引",
+    "directional": true,
+    "visual_kind": "icon"
+  },
+  "自动取款机": {
+    "queries": [
+      "ATM machine"
+    ],
+    "definition": "ATM银行取款设备",
+    "visual_kind": "object"
+  },
+  "充电设施": {
+    "queries": [
+      "charging station"
+    ],
+    "definition": "供电或充电设备",
+    "visual_kind": "object"
+  },
+  "健身房": {
+    "queries": [],
+    "definition": "健身锻炼的场所",
+    "visual_kind": "category"
+  },
+  "美发店": {
+    "queries": [],
+    "definition": "理发美发沙龙",
+    "visual_kind": "category"
+  },
+  "运动场馆": {
+    "queries": [],
+    "definition": "拳馆球馆等运动场所",
+    "visual_kind": "category"
+  },
+  "导向标识": {
+    "queries": [],
+    "definition": "指示地点和行进方向的牌子",
+    "directional": true,
+    "visual_kind": "icon"
+  },
+  "广告牌": {
+    "queries": [],
+    "definition": "宣传商品服务的海报广告",
+    "visual_kind": "category"
+  },
+  "未知": {
+    "queries": [],
+    "definition": "文字含糊或无法可靠判断",
+    "visual_kind": "category"
+  },
+  "玩具店": {
+    "queries": [],
+    "definition": "售卖玩具的店铺",
+    "visual_kind": "category"
+  },
+  "洗手设施": {
+    "queries": [
+      "washbasin"
+    ],
+    "definition": "洗手池洗手台洗手盆，不是卫生间指示",
+    "visual_kind": "object"
+  },
+  "警示标识": {
+    "queries": [],
+    "definition": "提醒危险或小心事项",
+    "visual_kind": "icon"
+  },
+  "提示标识": {
+    "queries": [],
+    "definition": "提醒行为规范，如使用后冲水",
+    "visual_kind": "icon"
+  },
+  "厕所标识": {
+    "queries": [
+      "restroom sign"
+    ],
+    "definition": "洗手间卫生间WC或男女厕所图标，不是洗手池",
+    "sighting_advisory": "这是指引标识，入口和路线尚需确认。",
+    "visual_description": "卫生间/厕所",
+    "display_name": "厕所",
+    "visual_kind": "icon"
+  }
+}

@@ -1,0 +1,40 @@
+<nav-bar title="设置" />
+<view class="page settings-page">
+  <text class="page-title settings-title">小棘设置</text>
+
+  <view class="settings-list">
+    <!-- 昵称：点击展开内联编辑 -->
+    <view class="card setting-card">
+      <view class="between setting-row" bindtap="startEdit">
+        <text class="setting-label">昵称</text>
+        <text class="muted setting-value">{{nickname}}</text>
+      </view>
+      <view wx:if="{{editing}}" class="inline-editor">
+        <input
+          class="inline-input"
+          value="{{draft}}"
+          maxlength="12"
+          placeholder="输入昵称"
+          placeholder-class="inline-placeholder"
+          bindinput="onDraftInput"
+        />
+        <view class="inline-save" bindtap="saveName">
+          <text>保存</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 只读信息行 -->
+    <view class="card setting-card">
+      <view class="between setting-row">
+        <text class="setting-label">关于小棘</text>
+        <text class="muted setting-value">{{aboutValue}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 返回 -->
+  <view class="back-wrap" bindtap="goBack">
+    <text class="back-text">返回</text>
+  </view>
+</view>

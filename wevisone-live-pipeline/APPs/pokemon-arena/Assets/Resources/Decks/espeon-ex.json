@@ -1,0 +1,202 @@
+{
+  "id": "espeon-ex",
+  "name": "Espeon ex 30th Celebration Battle Deck",
+  "format": "Pokemon TCG",
+  "cards": [
+    {
+      "quantity": "2",
+      "name": "Espeon ex",
+      "set": "30th Celebration",
+      "number": "070/128",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "3",
+      "name": "Eevee",
+      "set": "30th Celebration",
+      "number": "117/128",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "2",
+      "name": "Delphox",
+      "set": "Chaos Rising",
+      "number": "013/086",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "2",
+      "name": "Braixen",
+      "set": "Chaos Rising",
+      "number": "012/086",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "3",
+      "name": "Fennekin",
+      "set": "Chaos Rising",
+      "number": "011/086",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "1",
+      "name": "Kangaskhan",
+      "set": "30th Celebration",
+      "number": "114/128",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "1",
+      "name": "Victini",
+      "set": "MEP",
+      "number": "102",
+      "category": "Pokemon",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "1",
+      "name": "Zacian",
+      "set": "Phantasmal Flames",
+      "number": "045/094",
+      "category": "Pokemon",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "1",
+      "name": "Moltres",
+      "set": "Phantasmal Flames",
+      "number": "014/094",
+      "category": "Pokemon",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "4",
+      "name": "Lillie's Determination",
+      "set": "Mega Evolution",
+      "number": "119/132",
+      "category": "Supporter",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "3",
+      "name": "Boss's Orders",
+      "set": "Ascended Heroes",
+      "number": "183/217",
+      "category": "Supporter",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Dawn",
+      "set": "Phantasmal Flames",
+      "number": "087/094",
+      "category": "Supporter",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Iris's Fighting Spirit",
+      "set": "Journey Together",
+      "number": "149/159",
+      "category": "Supporter",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Rosa's Encouragement",
+      "set": "Perfect Order",
+      "number": "084/088",
+      "category": "Supporter",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "4",
+      "name": "Poke Pad",
+      "set": "30th Celebration",
+      "number": "126/128",
+      "category": "Item",
+      "regulation_mark": "J"
+    },
+    {
+      "quantity": "3",
+      "name": "Ultra Ball",
+      "set": "30th Celebration",
+      "number": "128/128",
+      "category": "Item",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Buddy-Buddy Poffin",
+      "set": "Ascended Heroes",
+      "number": "184/217",
+      "category": "Item",
+      "regulation_mark": "H"
+    },
+    {
+      "quantity": "2",
+      "name": "Night Stretcher",
+      "set": "Ascended Heroes",
+      "number": "196/217",
+      "category": "Item",
+      "regulation_mark": "H"
+    },
+    {
+      "quantity": "2",
+      "name": "Pokegear 3.0",
+      "set": "Black Bolt",
+      "number": "084/086",
+      "category": "Item",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Rare Candy",
+      "set": "Mega Evolution",
+      "number": "125/132",
+      "category": "Item",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Switch",
+      "set": "30th Celebration",
+      "number": "127/128",
+      "category": "Item",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "2",
+      "name": "Air Balloon",
+      "set": "Black Bolt",
+      "number": "079/086",
+      "category": "PokemonTool",
+      "regulation_mark": "I"
+    },
+    {
+      "quantity": "8",
+      "name": "Basic Fire Energy",
+      "set": "MEE",
+      "number": "002",
+      "category": "BasicEnergy",
+      "regulation_mark": ""
+    },
+    {
+      "quantity": "4",
+      "name": "Basic Psychic Energy",
+      "set": "MEE",
+      "number": "005",
+      "category": "BasicEnergy",
+      "regulation_mark": ""
+    }
+  ],
+  "totalCards": 60,
+  "source": "https://bulbapedia.bulbagarden.net/",
+  "verifiedDate": "2026-11-07"
+}

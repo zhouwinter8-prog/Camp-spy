@@ -1,0 +1,59 @@
+runtime/
+__pycache__/
+*.pyc
+assistant/display/glasses/dist/
+*.fuiapp
+
+# glasses dev outputs
+assistant/display/glasses/shots/
+assistant/display/glasses/.sim-state/
+assistant/display/glasses/..sim-state.lock
+
+# Model comparison local execution logs
+eval/model_compare/*.log
+eval/model_compare/raw/**/*.log
+# HUD local verification logs
+assistant/display/glasses/dev/*.log
+# Local small-model raw measurements and duplicate delivery
+eval/small_models/*.jpg
+eval/small_models/*.log
+eval/small_models/delivery/
+eval/small_models/*result*.json
+eval/small_models/checkpoint*.json
+eval/small_models/billing*.json
+eval/small_models/apps_after.json
+eval/small_models/delivery_receipt.json
+# Local agent and merged-model experiment artifacts
+eval/agent/**/*.json
+eval/agent/**/*.jsonl
+eval/agent/**/*.log
+eval/agent/**/*.lock
+eval/agent/**/*.jpg
+eval/agent/**/*.png
+eval/agent/**/*.pkl
+eval/agent/**/*.mp4
+eval/asr/**/*.json
+eval/asr/**/*.jsonl
+eval/asr/**/*.log
+eval/asr/**/*.lock
+eval/asr/**/*.jpg
+eval/asr/**/*.png
+eval/asr/**/*.pkl
+eval/asr/**/*.mp4
+eval/voice/**/*.json
+eval/voice/**/*.jsonl
+eval/voice/**/*.log
+eval/voice/**/*.lock
+eval/voice/**/*.jpg
+eval/voice/**/*.png
+eval/voice/**/*.pkl
+eval/voice/**/*.mp4
+eval/merge/**/*.json
+eval/merge/**/*.jsonl
+eval/merge/**/*.log
+eval/merge/**/*.lock
+eval/merge/**/*.jpg
+eval/merge/**/*.png
+eval/merge/**/*.pkl
+eval/merge/**/*.mp4
+!eval/agent/cases.json

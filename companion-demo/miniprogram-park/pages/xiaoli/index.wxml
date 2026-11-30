@@ -1,0 +1,114 @@
+<view class="page xiaoli-page">
+  <!-- 顶部标题栏 -->
+  <view class="between xiaoli-head">
+    <view class="head-placeholder"></view>
+    <text class="head-title">小棘</text>
+    <view class="head-setting" bindtap="goSettings"><text>设置</text></view>
+  </view>
+
+<view style="padding:12rpx 28rpx;font-size:22rpx;color:#4a6b32;">{{busy ? "正在回复…" : ""}}<text style="color:#b34132;"> {{error}}</text><text bindtap="goLogin"> · 登录／更新授权</text></view>
+  <!-- 消息列表 / 空态 -->
+  <scroll-view class="chat-scroll" scroll-y scroll-into-view="{{scrollTarget}}">
+    <view wx:if="{{empty}}" class="empty-wrap">
+      <view class="empty-ring">
+        <image class="empty-avatar" src="{{avatar}}" mode="aspectFit"/>
+      </view>
+      <text class="empty-title">嗨，我是小棘</text>
+      <view class="guide-wrap">
+        <view wx:for="{{guideLines}}" wx:key="text" class="guide-line">
+          <text wx:if="{{item.bullet}}">· {{item.text}}</text>
+          <text wx:else>{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="msg-list">
+      <view wx:for="{{messages}}" wx:key="id" class="msg-row {{item.isUser ? 'user' : 'agent'}}">
+        <view class="msg-bubble {{item.isUser ? 'user' : 'agent'}}">
+          <!-- 文本 -->
+          <block wx:if="{{item.type === 'text'}}">
+            <text class="msg-text {{item.isUser ? 'user' : 'agent'}}">{{item.text}}</text>
+            <view wx:if="{{item.action}}" class="msg-action" data-path="{{item.actionPath}}" bindtap="onAction">
+              <text class="msg-action-text">{{item.actionLabel}}</text>
+            </view>
+          </block>
+          <!-- 图片 -->
+          <image
+            wx:elif="{{item.type === 'image'}}"
+            class="msg-image"
+            src="{{item.imagePath}}"
+            mode="widthFix"
+            data-path="{{item.imagePath}}"
+            bindtap="onPreviewImage"
+          />
+          <!-- 文件 -->
+          <view wx:elif="{{item.type === 'file'}}" class="msg-file" data-path="{{item.filePath}}" bindtap="onOpenFile">
+            <text class="msg-file-icon">📎</text>
+            <view class="msg-file-info">
+              <text class="msg-file-name">{{item.fileName}}</text>
+              <text class="msg-file-size">{{item.fileSize}}</text>
+            </view>
+          </view>
+          <!-- 语音 -->
+          <view
+            wx:elif="{{item.type === 'voice'}}"
+            class="msg-voice {{playingVoiceId === item.id ? 'playing' : ''}}"
+            data-id="{{item.id}}"
+            data-path="{{item.voicePath}}"
+            bindtap="onPlayVoice"
+          >
+            <text class="msg-voice-icon">{{playingVoiceId === item.id ? '❚❚' : '▶'}}</text>
+            <view class="voice-wave">
+              <view class="wave-bar"></view><view class="wave-bar"></view><view class="wave-bar"></view>
+              <view class="wave-bar"></view><view class="wave-bar"></view>
+            </view>
+            <text class="msg-voice-dur">{{item.voiceDuration}}″</text>
+          </view>
+        </view>
+      </view>
+      <!-- 双锚点交替，保证滚动到底 -->
+      <view id="msg-bottom-a" class="msg-anchor"></view>
+      <view id="msg-bottom-b" class="msg-anchor"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷指令胶囊 -->
+  <scroll-view class="quick-scroll" scroll-x>
+    <view class="quick-inner">
+      <view wx:for="{{quickPrompts}}" wx:key="*this" class="quick-pill" data-prompt="{{item}}" bindtap="onQuick">
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <view class="input-bar">
+    <view class="input-plus" bindtap="onPlus"><text>＋</text></view>
+    <view class="input-box">
+      <input
+        class="input-field"
+        value="{{input}}"
+        bindinput="onInput"
+        bindconfirm="onConfirm"
+        maxlength="1000"
+        confirm-type="send"
+        placeholder="请问需要什么帮助？"
+        placeholder-class="input-ph"
+      />
+      <!-- 微信原生风格麦克风（CSS 绘制，按住说话） -->
+      <view
+        class="input-voice {{recording ? 'recording' : ''}}"
+        bindtouchstart="onVoiceStart"
+        bindtouchend="onVoiceEnd"
+        bindtouchcancel="onVoiceEnd"
+      >
+        <image
+          class="mic-img"
+          src="{{recording ? '/images/mic-icon-red.png' : '/images/mic-icon.png'}}"
+          mode="aspectFit"
+        />
+      </view>
+    </view>
+    <view wx:if="{{input.length > 0}}" class="send-btn" bindtap="onSend"><text>发送</text></view>
+  </view>
+</view>

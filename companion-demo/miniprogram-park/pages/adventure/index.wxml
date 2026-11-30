@@ -1,0 +1,40 @@
+<nav-bar title="闯关" />
+<view class="page adventure-page">
+  <text class="page-title page-title-lg">闯关</text>
+
+  <view wx:for="{{zones}}" wx:key="key" class="zone-block">
+    <!-- 主题区横幅 -->
+    <view class="zone-banner" style="background-color:{{item.toneBg}}">
+      <text class="zone-title">🗺️ {{item.title}}</text>
+      <text class="zone-subtitle">{{item.subtitle}}</text>
+    </view>
+
+    <!-- 关卡卡片网格：每行 2-3 个 -->
+    <view class="level-grid">
+      <view
+        wx:for="{{item.levels}}"
+        wx:for-item="level"
+        wx:key="key"
+        class="level-card"
+        style="border-color:{{level.borderColor}}"
+        data-zone="{{item.key}}"
+        data-level="{{level.key}}"
+        bindtap="goLevel"
+      >
+        <text class="level-icon">{{level.icon}}</text>
+        <text class="level-name">{{level.name}}</text>
+        <view class="dots">
+          <view
+            wx:for="{{level.dots}}"
+            wx:for-item="dot"
+            wx:key="key"
+            class="dot level-dot"
+            style="background-color:{{dot.color}}"
+          ></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tab-spacer"></view>
+</view>

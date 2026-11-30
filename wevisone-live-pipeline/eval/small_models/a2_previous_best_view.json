@@ -1,0 +1,1854 @@
+[
+  {
+    "id": 32,
+    "track_id": "t00001",
+    "text": "乐刻",
+    "view": [
+      7.0,
+      "[878.0, 39.0, 959.0, 94.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00015.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "乐刻"
+      ],
+      "ocr_raw": "<ref>乐刻</ref><box><255><188><886><635></box>",
+      "classification": {
+        "text": "乐刻",
+        "category": "健身房",
+        "confidence": 0.9998690485954285,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "健身房",
+        "menu": [
+          "美发店",
+          "不确定",
+          "厕所标识",
+          "药店",
+          "玩具店",
+          "导向标识",
+          "咖啡店",
+          "运动场馆",
+          "茶叶店",
+          "自动取款机",
+          "广告牌",
+          "健身房",
+          "洗手设施",
+          "提示标识",
+          "地铁入口",
+          "充电设施",
+          "出口标识",
+          "奶茶店",
+          "餐厅",
+          "警示标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "健身房",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 57,
+    "track_id": "t00004",
+    "text": "现熬鲜鱼汤 汤浓味更鲜",
+    "view": [
+      2.0,
+      "[25.0, 198.0, 77.0, 233.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00005.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "现熬鲜鱼汤",
+        "汤浓味更鲜"
+      ],
+      "ocr_raw": "<ref>现熬鲜鱼汤</ref><box><217><193><812><417></box>, <ref>汤浓味更鲜</ref><box><218><394><823><634></box>",
+      "classification": {
+        "text": "现熬鲜鱼汤 汤浓味更鲜",
+        "category": "餐厅",
+        "confidence": 0.9999995231628418,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "餐厅",
+        "menu": [
+          "厕所标识",
+          "健身房",
+          "美发店",
+          "警示标识",
+          "咖啡店",
+          "玩具店",
+          "药店",
+          "导向标识",
+          "提示标识",
+          "地铁入口",
+          "广告牌",
+          "出口标识",
+          "餐厅",
+          "奶茶店",
+          "充电设施",
+          "自动取款机",
+          "运动场馆",
+          "不确定",
+          "茶叶店",
+          "洗手设施"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 58,
+    "track_id": "t00002",
+    "text": "粉面饭",
+    "view": [
+      0.5,
+      "[0, 90.0, 85.0, 139.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00002.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "粉面饭"
+      ],
+      "ocr_raw": "<ref>粉面饭</ref><box><40><179><738><625></box>",
+      "classification": {
+        "text": "粉面饭",
+        "category": "餐厅",
+        "confidence": 0.9999997019767761,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "餐厅",
+        "menu": [
+          "茶叶店",
+          "地铁入口",
+          "出口标识",
+          "自动取款机",
+          "玩具店",
+          "警示标识",
+          "餐厅",
+          "奶茶店",
+          "洗手设施",
+          "运动场馆",
+          "咖啡店",
+          "厕所标识",
+          "不确定",
+          "充电设施",
+          "广告牌",
+          "美发店",
+          "提示标识",
+          "药店",
+          "健身房",
+          "导向标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 88,
+    "track_id": "t00005",
+    "text": "漾沙龙 YOUNG",
+    "view": [
+      6.0,
+      "[0, 18.0, 80.0, 83.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00013.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "漾沙龙",
+        "YOUNG"
+      ],
+      "ocr_raw": "<ref>漾沙龙</ref><box><276><226><738><570></box>, <ref>YOUNG</ref><box><310><506><517><639></box>",
+      "classification": {
+        "text": "漾沙龙 young",
+        "category": "美发店",
+        "confidence": 1.0,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "美发店",
+        "menu": [
+          "导向标识",
+          "广告牌",
+          "茶叶店",
+          "奶茶店",
+          "药店",
+          "厕所标识",
+          "充电设施",
+          "健身房",
+          "餐厅",
+          "咖啡店",
+          "自动取款机",
+          "运动场馆",
+          "洗手设施",
+          "警示标识",
+          "不确定",
+          "出口标识",
+          "地铁入口",
+          "提示标识",
+          "玩具店",
+          "美发店"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "美发店",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 89,
+    "track_id": "t00003",
+    "text": "拾椒 SHIJIAO 川小馆",
+    "view": [
+      10.0,
+      "[8.0, 15.0, 224.0, 118.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00021.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "拾椒",
+        "SHIJIAO",
+        "川小馆"
+      ],
+      "ocr_raw": "<ref>拾椒</ref><box><260><188><738><654></box>, <ref>SHIJIAO</ref><box><193><678><872><762></box>, <ref>川小馆</ref><box><191><764><854><883></box>",
+      "classification": {
+        "text": "拾椒 shijiao 川小馆",
+        "category": "餐厅",
+        "confidence": 0.9999946355819702,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "餐厅",
+        "menu": [
+          "餐厅",
+          "运动场馆",
+          "警示标识",
+          "药店",
+          "广告牌",
+          "玩具店",
+          "茶叶店",
+          "充电设施",
+          "厕所标识",
+          "自动取款机",
+          "咖啡店",
+          "导向标识",
+          "提示标识",
+          "出口标识",
+          "洗手设施",
+          "不确定",
+          "地铁入口",
+          "奶茶店",
+          "美发店",
+          "健身房"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 101,
+    "track_id": "t00007",
+    "text": "漁王",
+    "view": [
+      2.5,
+      "[17.0, 267.0, 35.0, 278.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00006.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "漁王"
+      ],
+      "ocr_raw": "<ref>漁王</ref><box><260><219><777><529></box>",
+      "classification": {
+        "text": "漁王",
+        "category": "未知",
+        "confidence": 0.9961612820625305,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "不确定",
+          "美发店",
+          "导向标识",
+          "厕所标识",
+          "警示标识",
+          "餐厅",
+          "药店",
+          "咖啡店",
+          "玩具店",
+          "运动场馆",
+          "健身房",
+          "奶茶店",
+          "洗手设施",
+          "提示标识",
+          "地铁入口",
+          "充电设施",
+          "自动取款机",
+          "茶叶店",
+          "广告牌",
+          "出口标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 172,
+    "track_id": "t00009",
+    "text": "吉野家",
+    "view": [
+      18.5,
+      "[0, 0, 187.0, 169.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00038.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "吉野家"
+      ],
+      "ocr_raw": "<ref>吉野家</ref><box><203><285><750><642></box>",
+      "classification": {
+        "text": "吉野家",
+        "category": "奶茶店",
+        "confidence": 0.9939315319061279,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "奶茶店",
+        "menu": [
+          "美发店",
+          "自动取款机",
+          "不确定",
+          "导向标识",
+          "厕所标识",
+          "充电设施",
+          "咖啡店",
+          "茶叶店",
+          "餐厅",
+          "健身房",
+          "广告牌",
+          "出口标识",
+          "玩具店",
+          "洗手设施",
+          "提示标识",
+          "药店",
+          "奶茶店",
+          "地铁入口",
+          "运动场馆",
+          "警示标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 198,
+    "track_id": "t00010",
+    "text": "拾椒",
+    "view": [
+      13.0,
+      "[10.0, 262.0, 51.0, 283.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00027.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "拾椒"
+      ],
+      "ocr_raw": "<ref>拾椒</ref><box><167><252><762><555></box>",
+      "classification": {
+        "text": "拾椒",
+        "category": "奶茶店",
+        "confidence": 0.9999996423721313,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "奶茶店",
+        "menu": [
+          "洗手设施",
+          "餐厅",
+          "不确定",
+          "出口标识",
+          "运动场馆",
+          "地铁入口",
+          "美发店",
+          "充电设施",
+          "自动取款机",
+          "奶茶店",
+          "导向标识",
+          "提示标识",
+          "警示标识",
+          "咖啡店",
+          "药店",
+          "广告牌",
+          "玩具店",
+          "厕所标识",
+          "健身房",
+          "茶叶店"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": true
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 226,
+    "track_id": "t00011",
+    "text": "EUXIA",
+    "view": [
+      16.0,
+      "[857.0, 176.0, 933.0, 202.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00033.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "EUXIA"
+      ],
+      "ocr_raw": "<ref>EUXIA</ref><box><177><219><854><586></box>",
+      "classification": {
+        "text": "euxia",
+        "category": "未知",
+        "confidence": 1.0,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "奶茶店",
+          "不确定",
+          "玩具店",
+          "餐厅",
+          "警示标识",
+          "充电设施",
+          "出口标识",
+          "药店",
+          "茶叶店",
+          "洗手设施",
+          "运动场馆",
+          "厕所标识",
+          "健身房",
+          "地铁入口",
+          "广告牌",
+          "自动取款机",
+          "美发店",
+          "导向标识",
+          "提示标识",
+          "咖啡店"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "未知",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 228,
+    "track_id": "t00012",
+    "text": "乐刻健身",
+    "view": [
+      11.5,
+      "[900.0, 253.0, 945.0, 274.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00024.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "乐刻健身"
+      ],
+      "ocr_raw": "<ref>乐刻健身</ref><box><333><267><795><596></box>",
+      "classification": {
+        "text": "乐刻健身",
+        "category": "健身房",
+        "confidence": 0.9999822974205017,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "健身房",
+        "menu": [
+          "玩具店",
+          "美发店",
+          "健身房",
+          "广告牌",
+          "出口标识",
+          "厕所标识",
+          "洗手设施",
+          "茶叶店",
+          "自动取款机",
+          "提示标识",
+          "不确定",
+          "餐厅",
+          "咖啡店",
+          "导向标识",
+          "药店",
+          "充电设施",
+          "警示标识",
+          "奶茶店",
+          "运动场馆",
+          "地铁入口"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "健身房",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 248,
+    "track_id": "t00011",
+    "text": "LUXIAN",
+    "view": [
+      16.0,
+      "[857.0, 176.0, 933.0, 202.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00033.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "LUXIAN"
+      ],
+      "ocr_raw": "<ref>LUXIAN</ref><box><175><273><614><607></box>",
+      "classification": {
+        "text": "luxian",
+        "category": "未知",
+        "confidence": 0.9999997019767761,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "导向标识",
+          "洗手设施",
+          "警示标识",
+          "自动取款机",
+          "厕所标识",
+          "餐厅",
+          "提示标识",
+          "地铁入口",
+          "出口标识",
+          "充电设施",
+          "奶茶店",
+          "健身房",
+          "运动场馆",
+          "咖啡店",
+          "不确定",
+          "茶叶店",
+          "美发店",
+          "药店",
+          "玩具店",
+          "广告牌"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "未知",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 268,
+    "track_id": "t00013",
+    "text": "百年醇茶世家 1736",
+    "view": [
+      17.5,
+      "[745.0, 76.0, 941.0, 217.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00036.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "百年醇茶世家",
+        "1736"
+      ],
+      "ocr_raw": "<ref>百年醇茶世家</ref><box><188><229><785><594></box>, <ref>1736</ref><box><326><547><450><660></box>",
+      "classification": {
+        "text": "百年醇茶世家 1736",
+        "category": "茶叶店",
+        "confidence": 1.0,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "茶叶店",
+        "menu": [
+          "导向标识",
+          "自动取款机",
+          "咖啡店",
+          "地铁入口",
+          "提示标识",
+          "运动场馆",
+          "广告牌",
+          "奶茶店",
+          "茶叶店",
+          "餐厅",
+          "洗手设施",
+          "不确定",
+          "美发店",
+          "健身房",
+          "厕所标识",
+          "玩具店",
+          "出口标识",
+          "充电设施",
+          "药店",
+          "警示标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "茶叶店",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 299,
+    "track_id": "t00014",
+    "text": "植物纤维",
+    "view": [
+      14.5,
+      "[24.0, 2.0, 118.0, 65.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00030.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "植物纤维"
+      ],
+      "ocr_raw": "<ref>植物纤维</ref><box><148><0><791><588></box>",
+      "classification": {
+        "text": "植物纤维",
+        "category": "未知",
+        "confidence": 0.9511259198188782,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "餐厅",
+          "奶茶店",
+          "出口标识",
+          "运动场馆",
+          "提示标识",
+          "洗手设施",
+          "厕所标识",
+          "咖啡店",
+          "健身房",
+          "地铁入口",
+          "茶叶店",
+          "玩具店",
+          "警示标识",
+          "自动取款机",
+          "美发店",
+          "药店",
+          "充电设施",
+          "广告牌",
+          "不确定",
+          "导向标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "未知",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 301,
+    "track_id": "t00015",
+    "text": "吉鼎家",
+    "view": [
+      16.5,
+      "[36.0, 66.0, 200.0, 275.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00034.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "吉鼎家"
+      ],
+      "ocr_raw": "<ref>吉鼎家</ref><box><125><165><787><646></box>",
+      "classification": {
+        "text": "吉鼎家",
+        "category": "未知",
+        "confidence": 0.9991045594215393,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "警示标识",
+          "奶茶店",
+          "自动取款机",
+          "餐厅",
+          "厕所标识",
+          "广告牌",
+          "不确定",
+          "茶叶店",
+          "运动场馆",
+          "提示标识",
+          "洗手设施",
+          "充电设施",
+          "地铁入口",
+          "玩具店",
+          "美发店",
+          "出口标识",
+          "咖啡店",
+          "健身房",
+          "药店",
+          "导向标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 322,
+    "track_id": "t00015",
+    "text": "吉野家",
+    "view": [
+      16.5,
+      "[36.0, 66.0, 200.0, 275.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00034.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "吉野家"
+      ],
+      "ocr_raw": "<ref>吉野家</ref><box><513><146><814><381>,<145><322><348><649></box>",
+      "classification": {
+        "text": "吉野家",
+        "category": "奶茶店",
+        "confidence": 0.9939315319061279,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "奶茶店",
+        "menu": [
+          "美发店",
+          "自动取款机",
+          "不确定",
+          "导向标识",
+          "厕所标识",
+          "充电设施",
+          "咖啡店",
+          "茶叶店",
+          "餐厅",
+          "健身房",
+          "广告牌",
+          "出口标识",
+          "玩具店",
+          "洗手设施",
+          "提示标识",
+          "药店",
+          "奶茶店",
+          "地铁入口",
+          "运动场馆",
+          "警示标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": true
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 391,
+    "track_id": "t00017",
+    "text": "百年秘制汤 做好肉更香",
+    "view": [
+      23.5,
+      "[0, 0, 204.0, 190.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00048.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "百年秘制汤",
+        "做好肉更香"
+      ],
+      "ocr_raw": "<ref>百年秘制汤</ref><box><238><194><767><438></box>, <ref>做好肉更香</ref><box><389><396><911><685></box>",
+      "classification": {
+        "text": "百年秘制汤 做好肉更香",
+        "category": "餐厅",
+        "confidence": 0.8816341757774353,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "餐厅",
+        "menu": [
+          "运动场馆",
+          "导向标识",
+          "美发店",
+          "厕所标识",
+          "广告牌",
+          "警示标识",
+          "奶茶店",
+          "洗手设施",
+          "出口标识",
+          "咖啡店",
+          "药店",
+          "地铁入口",
+          "玩具店",
+          "不确定",
+          "健身房",
+          "充电设施",
+          "茶叶店",
+          "自动取款机",
+          "餐厅",
+          "提示标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 425,
+    "track_id": "t00020",
+    "text": "高端中国茶 全国销量领先",
+    "view": [
+      22.0,
+      "[913.0, 192.0, 950.0, 210.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00045.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "高端中国茶",
+        "全国销量领先"
+      ],
+      "ocr_raw": "<ref>高端中国茶</ref><box><188><227><790><543></box>, <ref>全国销量领先</ref><box><190><470><794><753></box>",
+      "classification": {
+        "text": "高端中国茶 全国销量领先",
+        "category": "茶叶店",
+        "confidence": 1.0,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "茶叶店",
+        "menu": [
+          "咖啡店",
+          "自动取款机",
+          "奶茶店",
+          "警示标识",
+          "药店",
+          "广告牌",
+          "地铁入口",
+          "运动场馆",
+          "导向标识",
+          "洗手设施",
+          "出口标识",
+          "美发店",
+          "健身房",
+          "厕所标识",
+          "餐厅",
+          "提示标识",
+          "不确定",
+          "茶叶店",
+          "充电设施",
+          "玩具店"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "茶叶店",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 426,
+    "track_id": "t00021",
+    "text": "招牌牛肉饭",
+    "view": [
+      22.5,
+      "[6.0, 357.0, 95.0, 421.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00046.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "招牌牛肉饭"
+      ],
+      "ocr_raw": "<ref>招牌牛肉饭</ref><box><231><209><761><625></box>",
+      "classification": {
+        "text": "招牌牛肉饭",
+        "category": "餐厅",
+        "confidence": 0.9999997615814209,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "餐厅",
+        "menu": [
+          "提示标识",
+          "奶茶店",
+          "运动场馆",
+          "茶叶店",
+          "地铁入口",
+          "导向标识",
+          "洗手设施",
+          "药店",
+          "自动取款机",
+          "警示标识",
+          "餐厅",
+          "美发店",
+          "不确定",
+          "充电设施",
+          "咖啡店",
+          "厕所标识",
+          "健身房",
+          "广告牌",
+          "玩具店",
+          "出口标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 448,
+    "track_id": "t00024",
+    "text": "小女家常味·现",
+    "view": [
+      24.0,
+      "[815.0, 207.0, 940.0, 228.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00049.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "小女家常味·现"
+      ],
+      "ocr_raw": "<ref>小女家常味·现</ref><box><127><166><979><665></box>",
+      "classification": {
+        "text": "小女家常味·现",
+        "category": "奶茶店",
+        "confidence": 0.995288610458374,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "奶茶店",
+        "menu": [
+          "警示标识",
+          "咖啡店",
+          "药店",
+          "导向标识",
+          "健身房",
+          "提示标识",
+          "厕所标识",
+          "运动场馆",
+          "洗手设施",
+          "玩具店",
+          "出口标识",
+          "茶叶店",
+          "美发店",
+          "奶茶店",
+          "自动取款机",
+          "充电设施",
+          "不确定",
+          "餐厅",
+          "地铁入口",
+          "广告牌"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 486,
+    "track_id": "t00025",
+    "text": "中区 P4 P3",
+    "view": [
+      23.5,
+      "[418.0, 160.0, 506.0, 177.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00048.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "中区",
+        "P4",
+        "P3"
+      ],
+      "ocr_raw": "<ref>中区</ref><box><143><351><195><460></box>, <ref>P4</ref><box><496><400><520><462></box>, <ref>P3</ref><box><521><402><548><463></box>",
+      "classification": {
+        "text": "中区 p4 p3",
+        "category": "未知",
+        "confidence": 0.9995217323303223,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "美发店",
+          "地铁入口",
+          "茶叶店",
+          "导向标识",
+          "警示标识",
+          "广告牌",
+          "出口标识",
+          "不确定",
+          "洗手设施",
+          "奶茶店",
+          "咖啡店",
+          "提示标识",
+          "自动取款机",
+          "玩具店",
+          "健身房",
+          "运动场馆",
+          "厕所标识",
+          "餐厅",
+          "充电设施",
+          "药店"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": "t00022",
+      "prompt": "detect all the word in the box format",
+      "icon_entities": [
+        {
+          "confirmable": false,
+          "canonical_name": "",
+          "category": "未知",
+          "status": "uncertain",
+          "confidence": 0.0,
+          "reflection": false,
+          "direction": "未知",
+          "evidence": {
+            "ocr_labels": [
+              "这是什么标识？请用一句话说明图标和方向。看不清请说明。"
+            ],
+            "ocr_raw": "<ref>这是什么标识？请用一句话说明图标和方向。看不清请说明。</ref><box><0><0><1000><1000></box>",
+            "classification": {
+              "text": "这是什么标识?请用一句话说明图标和方向。看不清请说明。",
+              "category": "未知",
+              "confidence": 0.999998927116394,
+              "model": "Qwen/Qwen3-4B-Instruct-2507",
+              "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+              "raw_label": "不确定",
+              "menu": [
+                "美发店",
+                "警示标识",
+                "厕所标识",
+                "玩具店",
+                "健身房",
+                "广告牌",
+                "运动场馆",
+                "不确定",
+                "出口标识",
+                "充电设施",
+                "提示标识",
+                "洗手设施",
+                "自动取款机",
+                "咖啡店",
+                "药店",
+                "奶茶店",
+                "地铁入口",
+                "导向标识",
+                "茶叶店",
+                "餐厅"
+              ],
+              "method": "single generation; independently shuffled menu",
+              "cached": false
+            },
+            "role": "board_icon",
+            "board_id": "t00022",
+            "prompt": "这是什么标识？请用一句话说明图标和方向。看不清请说明。"
+          },
+          "reason": "visual transcription + separate text classifier; no VLM shop-category question"
+        }
+      ]
+    },
+    "human_label": "导向标识",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 488,
+    "track_id": "t00025",
+    "text": "这是什么标识？请用一句话说明图标和方向。看不清请说明。",
+    "view": [
+      23.5,
+      "[418.0, 160.0, 506.0, 177.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00048.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "这是什么标识？请用一句话说明图标和方向。看不清请说明。"
+      ],
+      "ocr_raw": "<ref>这是什么标识？请用一句话说明图标和方向。看不清请说明。</ref><box><0><0><1000><1000></box>",
+      "classification": {
+        "text": "这是什么标识?请用一句话说明图标和方向。看不清请说明。",
+        "category": "未知",
+        "confidence": 0.999998927116394,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "美发店",
+          "警示标识",
+          "厕所标识",
+          "玩具店",
+          "健身房",
+          "广告牌",
+          "运动场馆",
+          "不确定",
+          "出口标识",
+          "充电设施",
+          "提示标识",
+          "洗手设施",
+          "自动取款机",
+          "咖啡店",
+          "药店",
+          "奶茶店",
+          "地铁入口",
+          "导向标识",
+          "茶叶店",
+          "餐厅"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "board_icon",
+      "board_id": "t00022",
+      "prompt": "这是什么标识？请用一句话说明图标和方向。看不清请说明。"
+    },
+    "human_label": "未知",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 529,
+    "track_id": "t00028",
+    "text": "中区",
+    "view": [
+      29.0,
+      "[316.0, 4.0, 655.0, 45.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00059.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "中区"
+      ],
+      "ocr_raw": "<ref>中区</ref><box><0><219><1000><670></box>",
+      "classification": {
+        "text": "中区",
+        "category": "导向标识",
+        "confidence": 0.9998846054077148,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "导向标识",
+        "menu": [
+          "自动取款机",
+          "充电设施",
+          "健身房",
+          "不确定",
+          "警示标识",
+          "运动场馆",
+          "咖啡店",
+          "厕所标识",
+          "玩具店",
+          "奶茶店",
+          "洗手设施",
+          "药店",
+          "地铁入口",
+          "茶叶店",
+          "导向标识",
+          "出口标识",
+          "广告牌",
+          "美发店",
+          "餐厅",
+          "提示标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "导向标识",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 530,
+    "track_id": "t00019",
+    "text": "中医 花城汇北区 P4 P2 高德置地 置广场 巴厘-波西沙",
+    "view": [
+      26.0,
+      "[471.0, 126.0, 545.0, 140.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00053.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "中医",
+        "花城汇北区",
+        "P4",
+        "P2",
+        "高德置地",
+        "置广场",
+        "巴厘-波西沙"
+      ],
+      "ocr_raw": "<ref>中医</ref><box><146><367><213><488></box>, <ref>花城汇北区</ref><box><479><415><573><496></box>, <ref>P4</ref><box><604><442><634><512></box>, <ref>P2</ref><box><644><444><676><514></box>, <ref>高德置地</ref><box><268><428><348><515></box>, <ref>置广场</ref><box><347><438><402><523></box>, <ref>巴厘-波西沙</ref><box><480><494><577><575></box>, <ref>启儿中心",
+      "classification": {
+        "text": "中医 花城汇北区 p4 p2 高德置地 置广场 巴厘-波西沙",
+        "category": "未知",
+        "confidence": 0.9999984502792358,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "地铁入口",
+          "出口标识",
+          "运动场馆",
+          "导向标识",
+          "玩具店",
+          "药店",
+          "洗手设施",
+          "咖啡店",
+          "健身房",
+          "充电设施",
+          "不确定",
+          "美发店",
+          "自动取款机",
+          "警示标识",
+          "广告牌",
+          "奶茶店",
+          "厕所标识",
+          "茶叶店",
+          "提示标识",
+          "餐厅"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": "t00022",
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "导向标识",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 559,
+    "track_id": "t00030",
+    "text": "99",
+    "view": [
+      27.5,
+      "[25.0, 240.0, 48.0, 273.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00056.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "99"
+      ],
+      "ocr_raw": "<ref>99</ref><box><260><208><738><596></box>",
+      "classification": {
+        "text": "99",
+        "category": "未知",
+        "confidence": 1.0,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "咖啡店",
+          "茶叶店",
+          "广告牌",
+          "运动场馆",
+          "导向标识",
+          "出口标识",
+          "不确定",
+          "玩具店",
+          "健身房",
+          "餐厅",
+          "地铁入口",
+          "充电设施",
+          "奶茶店",
+          "厕所标识",
+          "警示标识",
+          "提示标识",
+          "美发店",
+          "自动取款机",
+          "洗手设施",
+          "药店"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "未知",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 560,
+    "track_id": "t00027",
+    "text": "小安当家 出口",
+    "view": [
+      30.5,
+      "[832.0, 171.0, 945.0, 225.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00062.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "小安当家",
+        "出口"
+      ],
+      "ocr_raw": "<ref>小安当家</ref><box><167><219><839><610></box>, <ref>出口</ref><box><220><778><375><958></box>",
+      "classification": {
+        "text": "小安当家 出口",
+        "category": "出口标识",
+        "confidence": 1.0,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "出口标识",
+        "menu": [
+          "美发店",
+          "健身房",
+          "不确定",
+          "地铁入口",
+          "厕所标识",
+          "咖啡店",
+          "餐厅",
+          "奶茶店",
+          "广告牌",
+          "药店",
+          "警示标识",
+          "出口标识",
+          "运动场馆",
+          "导向标识",
+          "自动取款机",
+          "洗手设施",
+          "充电设施",
+          "玩具店",
+          "提示标识",
+          "茶叶店"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 588,
+    "track_id": "t00032",
+    "text": "出口",
+    "view": [
+      29.0,
+      "[804.0, 219.0, 822.0, 230.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00059.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "出口"
+      ],
+      "ocr_raw": "<ref>出口</ref><box><0><0><1000><1000></box>",
+      "classification": {
+        "text": "出口",
+        "category": "出口标识",
+        "confidence": 1.0,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "出口标识",
+        "menu": [
+          "洗手设施",
+          "咖啡店",
+          "健身房",
+          "茶叶店",
+          "运动场馆",
+          "不确定",
+          "广告牌",
+          "自动取款机",
+          "药店",
+          "提示标识",
+          "导向标识",
+          "美发店",
+          "充电设施",
+          "警示标识",
+          "餐厅",
+          "出口标识",
+          "奶茶店",
+          "厕所标识",
+          "地铁入口",
+          "玩具店"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": "t00032",
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "出口标识",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 591,
+    "track_id": "t00031",
+    "text": "奈雪 的茶",
+    "view": [
+      30.0,
+      "[17.0, 35.0, 112.0, 121.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00061.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "奈雪",
+        "的茶"
+      ],
+      "ocr_raw": "<ref>奈雪</ref><box><188><172><832><409></box>, <ref>的茶</ref><box><191><393><827><621></box>",
+      "classification": {
+        "text": "奈雪 的茶",
+        "category": "奶茶店",
+        "confidence": 0.9999997615814209,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "奶茶店",
+        "menu": [
+          "奶茶店",
+          "警示标识",
+          "自动取款机",
+          "餐厅",
+          "茶叶店",
+          "运动场馆",
+          "玩具店",
+          "出口标识",
+          "咖啡店",
+          "导向标识",
+          "广告牌",
+          "不确定",
+          "洗手设施",
+          "充电设施",
+          "健身房",
+          "地铁入口",
+          "美发店",
+          "提示标识",
+          "厕所标识",
+          "药店"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "奶茶店",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 628,
+    "track_id": "t00034",
+    "text": "小女当家",
+    "view": [
+      33.0,
+      "[683.0, 259.0, 721.0, 271.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00067.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "小女当家"
+      ],
+      "ocr_raw": "<ref>小女当家</ref><box><375><294><906><551></box>",
+      "classification": {
+        "text": "小女当家",
+        "category": "未知",
+        "confidence": 0.9999985694885254,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "运动场馆",
+          "导向标识",
+          "美发店",
+          "餐厅",
+          "奶茶店",
+          "厕所标识",
+          "药店",
+          "不确定",
+          "出口标识",
+          "咖啡店",
+          "广告牌",
+          "提示标识",
+          "充电设施",
+          "健身房",
+          "警示标识",
+          "地铁入口",
+          "茶叶店",
+          "洗手设施",
+          "玩具店",
+          "自动取款机"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": true
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 646,
+    "track_id": "t00035",
+    "text": "小文当家",
+    "view": [
+      33.5,
+      "[693.0, 255.0, 737.0, 273.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00068.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "小文当家"
+      ],
+      "ocr_raw": "<ref>小文当家</ref><box><370><295><847><523></box>",
+      "classification": {
+        "text": "小文当家",
+        "category": "未知",
+        "confidence": 0.999997615814209,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "美发店",
+          "充电设施",
+          "咖啡店",
+          "出口标识",
+          "玩具店",
+          "提示标识",
+          "警示标识",
+          "自动取款机",
+          "广告牌",
+          "厕所标识",
+          "茶叶店",
+          "地铁入口",
+          "洗手设施",
+          "奶茶店",
+          "不确定",
+          "运动场馆",
+          "餐厅",
+          "健身房",
+          "药店",
+          "导向标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 663,
+    "track_id": "t00036",
+    "text": "较远未来",
+    "view": [
+      37.0,
+      "[832.0, 161.0, 959.0, 222.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00075.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "较远未来"
+      ],
+      "ocr_raw": "<ref>较远未来</ref><box><163><354><430><639></box>",
+      "classification": {
+        "text": "较远未来",
+        "category": "未知",
+        "confidence": 1.0,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "玩具店",
+          "导向标识",
+          "健身房",
+          "厕所标识",
+          "茶叶店",
+          "药店",
+          "餐厅",
+          "运动场馆",
+          "奶茶店",
+          "出口标识",
+          "广告牌",
+          "美发店",
+          "咖啡店",
+          "洗手设施",
+          "不确定",
+          "警示标识",
+          "地铁入口",
+          "自动取款机",
+          "充电设施",
+          "提示标识"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "未知",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 683,
+    "track_id": "t00037",
+    "text": "辣椒 泰拳",
+    "view": [
+      39.0,
+      "[817.0, 222.0, 848.0, 252.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00079.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "辣椒",
+        "泰拳"
+      ],
+      "ocr_raw": "<ref>辣椒</ref><box><207><0><777><234></box>, <ref>泰拳</ref><box><193><266><785><557></box>",
+      "classification": {
+        "text": "辣椒 泰拳",
+        "category": "未知",
+        "confidence": 0.9909553527832031,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "茶叶店",
+          "药店",
+          "餐厅",
+          "咖啡店",
+          "出口标识",
+          "洗手设施",
+          "导向标识",
+          "运动场馆",
+          "地铁入口",
+          "玩具店",
+          "警示标识",
+          "健身房",
+          "奶茶店",
+          "提示标识",
+          "厕所标识",
+          "充电设施",
+          "自动取款机",
+          "广告牌",
+          "美发店",
+          "不确定"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "运动场馆",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 701,
+    "track_id": "t00036",
+    "text": "小艾家家乐·现炒更好吃",
+    "view": [
+      37.0,
+      "[832.0, 161.0, 959.0, 222.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00075.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "小艾家家乐·现炒更好吃"
+      ],
+      "ocr_raw": "<ref>小艾家家乐·现炒更好吃</ref><box><215><209><956><609></box>",
+      "classification": {
+        "text": "小艾家家乐·现炒更好吃",
+        "category": "奶茶店",
+        "confidence": 1.0,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "奶茶店",
+        "menu": [
+          "药店",
+          "地铁入口",
+          "提示标识",
+          "出口标识",
+          "导向标识",
+          "充电设施",
+          "咖啡店",
+          "不确定",
+          "玩具店",
+          "洗手设施",
+          "广告牌",
+          "健身房",
+          "运动场馆",
+          "奶茶店",
+          "美发店",
+          "茶叶店",
+          "厕所标识",
+          "自动取款机",
+          "警示标识",
+          "餐厅"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": false
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "餐厅",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  },
+  {
+    "id": 702,
+    "track_id": "t00037",
+    "text": "辣椒 泰拳",
+    "view": [
+      39.0,
+      "[817.0, 222.0, 848.0, 252.0]",
+      "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00079.jpg"
+    ],
+    "evidence": {
+      "ocr_labels": [
+        "辣椒",
+        "泰拳"
+      ],
+      "ocr_raw": "<ref>辣椒</ref><box><223><193><779><389></box>, <ref>泰拳</ref><box><222><424><780><617></box>",
+      "classification": {
+        "text": "辣椒 泰拳",
+        "category": "未知",
+        "confidence": 0.9909553527832031,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "raw_label": "不确定",
+        "menu": [
+          "茶叶店",
+          "药店",
+          "餐厅",
+          "咖啡店",
+          "出口标识",
+          "洗手设施",
+          "导向标识",
+          "运动场馆",
+          "地铁入口",
+          "玩具店",
+          "警示标识",
+          "健身房",
+          "奶茶店",
+          "提示标识",
+          "厕所标识",
+          "充电设施",
+          "自动取款机",
+          "广告牌",
+          "美发店",
+          "不确定"
+        ],
+        "method": "single generation; independently shuffled menu",
+        "cached": true
+      },
+      "role": "ocr",
+      "board_id": null,
+      "prompt": "detect all the word in the box format",
+      "icon_entities": []
+    },
+    "human_label": "运动场馆",
+    "label_note": "按文字可判断类别；模糊错字结合对应店招上下文，待 Claude 复核"
+  }
+]

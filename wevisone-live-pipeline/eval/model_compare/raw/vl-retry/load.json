@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "vl",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "weight_prepare_s": 35.9399151802063,
+    "cold_load_s": 6.102795124053955,
+    "total_load_s": 42.04271173477173,
+    "memory": {
+      "allocated_bytes": 8875651072,
+      "reserved_bytes": 8879341568,
+      "peak_allocated_bytes": 8875651072,
+      "peak_reserved_bytes": 8879341568,
+      "nvidia_smi_used_mib": "8705"
+    },
+    "transformers": "4.57.3",
+    "torch": "2.11.0+cu130",
+    "weight_bytes": 8887285379,
+    "path": "/weights/qwen-vl"
+  }
+]

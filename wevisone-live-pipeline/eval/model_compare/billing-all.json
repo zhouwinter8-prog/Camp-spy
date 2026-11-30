@@ -1,0 +1,543 @@
+{
+  "at": "2026-11-07T12:52:45.986600+00:00",
+  "app_ids": [
+    "ap-zPGLPcRhDkgnxGYQZooE5y",
+    "ap-5F5ah7CcTnMPj0SLMjxqZc",
+    "ap-bE8W3AOSF7lQAc6qRFPSIh",
+    "ap-yYS0LixZN1RhkP3r6NZbkI"
+  ],
+  "volume_id": "vo-kXrfNkUzrrU7ESwzzN8dMy",
+  "matched_rows": [
+    {
+      "object_id": "ap-5F5ah7CcTnMPj0SLMjxqZc",
+      "description": "irisview-model-compare",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.06692540",
+      "cost_by_resource": {
+        "CPU": "0.00517747",
+        "A10G": "0.05377754",
+        "Network Egress": "0.00171264",
+        "Memory": "0.00625775"
+      }
+    },
+    {
+      "object_id": "ap-bE8W3AOSF7lQAc6qRFPSIh",
+      "description": "irisview-model-compare",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00028406",
+      "cost_by_resource": {
+        "CPU": "0.00027506",
+        "Network Egress": "0.00000066",
+        "Memory": "0.00000833"
+      }
+    },
+    {
+      "object_id": "ap-yYS0LixZN1RhkP3r6NZbkI",
+      "description": "irisview-model-compare",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.01430424",
+      "cost_by_resource": {
+        "CPU": "0.00103215",
+        "A10G": "0.01188718",
+        "Memory": "0.00138490"
+      }
+    },
+    {
+      "object_id": "ap-zPGLPcRhDkgnxGYQZooE5y",
+      "description": "irisview-model-compare",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.09170824",
+      "cost_by_resource": {
+        "CPU": "0.00657757",
+        "A10G": "0.07625413",
+        "Memory": "0.00887654"
+      }
+    }
+  ],
+  "workspace_rows": [
+    {
+      "object_id": "ap-5F5ah7CcTnMPj0SLMjxqZc",
+      "description": "irisview-model-compare",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.06692540",
+      "cost_by_resource": {
+        "CPU": "0.00517747",
+        "A10G": "0.05377754",
+        "Network Egress": "0.00171264",
+        "Memory": "0.00625775"
+      }
+    },
+    {
+      "object_id": "ap-6UTk4SkqkvfpO3vlVUwz3s",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.04286571",
+      "cost_by_resource": {
+        "CPU": "0.00553302",
+        "A10G": "0.03305118",
+        "Memory": "0.00428151"
+      }
+    },
+    {
+      "object_id": "ap-8CKWx0YJbhBII378PtGB3i",
+      "description": "irisview-small-models",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00951629",
+      "cost_by_resource": {
+        "CPU": "0.00567628",
+        "Memory": "0.00384000"
+      }
+    },
+    {
+      "object_id": "ap-8sfyVlLJrTPedOlDt4evm6",
+      "description": "irisview-role-benchmark",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00746056",
+      "cost_by_resource": {
+        "CPU": "0.00053362",
+        "A10G": "0.00620491",
+        "Memory": "0.00072203"
+      }
+    },
+    {
+      "object_id": "ap-A9gEdEkfYnOWOCfDR5cDnH",
+      "description": "irisview-small-models",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00595671",
+      "cost_by_resource": {
+        "CPU": "0.00195178",
+        "Network Egress": "0.00297049",
+        "Memory": "0.00103443"
+      }
+    },
+    {
+      "object_id": "ap-AN2aNosU32w49eXe8lZyYn",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00036867",
+      "cost_by_resource": {
+        "CPU": "0.00031534",
+        "Memory": "0.00005333"
+      }
+    },
+    {
+      "object_id": "ap-ASwFSLNuJLNGFu7rL5qdpe",
+      "description": "irisview-role-benchmark",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00824912",
+      "cost_by_resource": {
+        "CPU": "0.00216338",
+        "A10G": "0.00488876",
+        "Network Egress": "0.00058644",
+        "Memory": "0.00061054"
+      }
+    },
+    {
+      "object_id": "ap-AXGGu1mWos3QIv4TRJhxES",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.03021792",
+      "cost_by_resource": {
+        "CPU": "0.00223360",
+        "A10G": "0.02505544",
+        "Memory": "0.00292888"
+      }
+    },
+    {
+      "object_id": "ap-BRYRqwOlg8KRCCK992MZsQ",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.01083605",
+      "cost_by_resource": {
+        "CPU": "0.00078409",
+        "A10G": "0.00900271",
+        "Memory": "0.00104925"
+      }
+    },
+    {
+      "object_id": "ap-BY2mF9dU0Jg1uXtbHNP6bD",
+      "description": "irisview-small-models",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00210497",
+      "cost_by_resource": {
+        "CPU": "0.00201915",
+        "Network Egress": "0.00003201",
+        "Memory": "0.00005380"
+      }
+    },
+    {
+      "object_id": "ap-CW9yudDBNgVxLTXtHXfgX4",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.07623790",
+      "cost_by_resource": {
+        "CPU": "0.01057906",
+        "A10G": "0.05809034",
+        "Memory": "0.00756850"
+      }
+    },
+    {
+      "object_id": "ap-DuyLvc7ZS6r6AoyGow3Nrm",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.01183111",
+      "cost_by_resource": {
+        "CPU": "0.00086429",
+        "A10G": "0.00982072",
+        "Memory": "0.00114611"
+      }
+    },
+    {
+      "object_id": "ap-FYNamrlPygQuUVLIskddda",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.06960457",
+      "cost_by_resource": {
+        "CPU": "0.01114977",
+        "A10G": "0.05133338",
+        "Network Egress": "0.00059151",
+        "Memory": "0.00652992"
+      }
+    },
+    {
+      "object_id": "ap-GWdb1bIGSanzVGOxhkD7En",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.01143120",
+      "cost_by_resource": {
+        "CPU": "0.00149188",
+        "A10G": "0.00879183",
+        "Memory": "0.00114749"
+      }
+    },
+    {
+      "object_id": "ap-IFPGaEqimhhyFEOFOiKc81",
+      "description": "irisview-small-models",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.02291514",
+      "cost_by_resource": {
+        "CPU": "0.01366990",
+        "Network Egress": "0.00000080",
+        "Memory": "0.00924445"
+      }
+    },
+    {
+      "object_id": "ap-JuED6FHl1wV6zItV3JEVtJ",
+      "description": "irisview-asr",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00116746",
+      "cost_by_resource": {
+        "CPU": "0.00099857",
+        "Memory": "0.00016889"
+      }
+    },
+    {
+      "object_id": "ap-JvZJmj4QeGNaC6lAlMY6ds",
+      "description": "irisview-asr",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00132671",
+      "cost_by_resource": {
+        "CPU": "0.00120430",
+        "Network Egress": "0.00002466",
+        "Memory": "0.00009775"
+      }
+    },
+    {
+      "object_id": "ap-KzClbNU9V6oluPwigPWisi",
+      "description": "irisview-role-benchmark",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00608778",
+      "cost_by_resource": {
+        "CPU": "0.00144176",
+        "A10G": "0.00372084",
+        "Network Egress": "0.00042888",
+        "Memory": "0.00049630"
+      }
+    },
+    {
+      "object_id": "ap-MFbFRmfdAJYO1gQOBKaUNU",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.02755780",
+      "cost_by_resource": {
+        "CPU": "0.00198012",
+        "A10G": "0.02291010",
+        "Memory": "0.00266757"
+      }
+    },
+    {
+      "object_id": "ap-Pa6oyinhMfH3ExwE5AL6X4",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00957520",
+      "cost_by_resource": {
+        "CPU": "0.00070293",
+        "A10G": "0.00794448",
+        "Memory": "0.00092778"
+      }
+    },
+    {
+      "object_id": "ap-QoWp1Dq5gUBUpFOedpQ6ml",
+      "description": "irisview-single-frame-diagnostic",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00073465",
+      "cost_by_resource": {
+        "CPU": "0.00005255",
+        "A10G": "0.00061101",
+        "Memory": "0.00007110"
+      }
+    },
+    {
+      "object_id": "ap-RLGMBwtR7vzEpPevtfhE3I",
+      "description": "sign-task3-cpu",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00000000",
+      "cost_by_resource": {
+        "CPU": "0.00000000",
+        "Memory": "0.00000000"
+      }
+    },
+    {
+      "object_id": "ap-RVIzlHn8bOpXWceL4PHW4h",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.01618727",
+      "cost_by_resource": {
+        "CPU": "0.00116684",
+        "A10G": "0.01345329",
+        "Memory": "0.00156714"
+      }
+    },
+    {
+      "object_id": "ap-SgdKpN48grXr4Sbeu7m3yp",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.03023728",
+      "cost_by_resource": {
+        "CPU": "0.00398407",
+        "A10G": "0.02322211",
+        "Memory": "0.00303110"
+      }
+    },
+    {
+      "object_id": "ap-SlNHXOGpBsNV9kD8nm2Ekf",
+      "description": "irisview-small-models",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00429303",
+      "cost_by_resource": {
+        "CPU": "0.00343969",
+        "Memory": "0.00085333"
+      }
+    },
+    {
+      "object_id": "ap-TLt1uxUgY6MWsR7la1L3K2",
+      "description": "irisview-single-frame-diagnostic",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.01319579",
+      "cost_by_resource": {
+        "CPU": "0.00094384",
+        "A10G": "0.01097487",
+        "Memory": "0.00127708"
+      }
+    },
+    {
+      "object_id": "ap-TcOXf2KtkC5FJONbuPGtqV",
+      "description": "irisview-asr",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00141255",
+      "cost_by_resource": {
+        "CPU": "0.00122116",
+        "Network Egress": "0.00000695",
+        "Memory": "0.00018445"
+      }
+    },
+    {
+      "object_id": "ap-Y3ol6Z8q8ZdGwsoU0NQXiV",
+      "description": "irisview-role-benchmark",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.01496402",
+      "cost_by_resource": {
+        "CPU": "0.00622871",
+        "A10G": "0.00611108",
+        "Network Egress": "0.00187469",
+        "Memory": "0.00074955"
+      }
+    },
+    {
+      "object_id": "ap-ZjAhVzE86e1n4Qg7Q67rc9",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00001153",
+      "cost_by_resource": {
+        "CPU": "0.00000986",
+        "Memory": "0.00000167"
+      }
+    },
+    {
+      "object_id": "ap-bE8W3AOSF7lQAc6qRFPSIh",
+      "description": "irisview-model-compare",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00028406",
+      "cost_by_resource": {
+        "CPU": "0.00027506",
+        "Network Egress": "0.00000066",
+        "Memory": "0.00000833"
+      }
+    },
+    {
+      "object_id": "ap-cjNhISWhsDOTp9z7m2qoKK",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.04071987",
+      "cost_by_resource": {
+        "CPU": "0.00560952",
+        "A10G": "0.03100474",
+        "Memory": "0.00410560"
+      }
+    },
+    {
+      "object_id": "ap-eissES1Mup0MIbOF5RmRtn",
+      "description": "irisview-asr",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00075524",
+      "cost_by_resource": {
+        "CPU": "0.00062066",
+        "Network Egress": "0.00004235",
+        "Memory": "0.00009223"
+      }
+    },
+    {
+      "object_id": "ap-lpnlTri8mMy6zaKafdUpGK",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.03943896",
+      "cost_by_resource": {
+        "CPU": "0.00504411",
+        "A10G": "0.03045142",
+        "Memory": "0.00394344"
+      }
+    },
+    {
+      "object_id": "ap-npIDerk6xIWcOabf3xqS50",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00732729",
+      "cost_by_resource": {
+        "CPU": "0.00054215",
+        "A10G": "0.00607491",
+        "Memory": "0.00071023"
+      }
+    },
+    {
+      "object_id": "ap-pjuCefCD1ZPxAaaihCxutY",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.04114724",
+      "cost_by_resource": {
+        "CPU": "0.00536186",
+        "A10G": "0.03167311",
+        "Memory": "0.00411226"
+      }
+    },
+    {
+      "object_id": "ap-qCg1VEZ9MdIkFupdZPNtvN",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.02624824",
+      "cost_by_resource": {
+        "CPU": "0.00279249",
+        "A10G": "0.02085957",
+        "Memory": "0.00259619"
+      }
+    },
+    {
+      "object_id": "ap-qvioi1JOkj1tpAcv4Nou7W",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.03127283",
+      "cost_by_resource": {
+        "CPU": "0.00431603",
+        "A10G": "0.02383346",
+        "Memory": "0.00312335"
+      }
+    },
+    {
+      "object_id": "ap-yYS0LixZN1RhkP3r6NZbkI",
+      "description": "irisview-model-compare",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.01430424",
+      "cost_by_resource": {
+        "CPU": "0.00103215",
+        "A10G": "0.01188718",
+        "Memory": "0.00138490"
+      }
+    },
+    {
+      "object_id": "ap-ymqqvTTJtDSUPiuHKXh2MX",
+      "description": "irisview-live-inference",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.00525202",
+      "cost_by_resource": {
+        "CPU": "0.00445872",
+        "Network Egress": "0.00058386",
+        "Memory": "0.00020944"
+      }
+    },
+    {
+      "object_id": "ap-zPGLPcRhDkgnxGYQZooE5y",
+      "description": "irisview-model-compare",
+      "environment_name": "main",
+      "interval": "2026-11-07T00:00:00Z",
+      "cost": "0.09170824",
+      "cost_by_resource": {
+        "CPU": "0.00657757",
+        "A10G": "0.07625413",
+        "Memory": "0.00887654"
+      }
+    }
+  ],
+  "matched_cost_usd": 0.17322194
+}

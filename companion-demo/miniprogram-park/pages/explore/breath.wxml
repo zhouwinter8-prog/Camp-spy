@@ -1,0 +1,16 @@
+<nav-bar title="呼吸练习" />
+<view class="page breath-page">
+  <text class="page-title breath-title">3-4 呼吸练习</text>
+  <text class="page-subtitle">三秒进，四秒出</text>
+
+  <view class="breath-stage">
+    <view class="breath-circle">
+      <text class="breath-word">{{phaseText}}</text>
+    </view>
+  </view>
+
+  <text class="muted breath-progress">已完成 {{rounds}} 轮 · 满 3 轮获得徽章</text>
+  <view class="btn-ghost quit-pill" bindtap="quit">
+    <text>先练到这里</text>
+  </view>
+</view>

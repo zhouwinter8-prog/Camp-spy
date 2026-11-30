@@ -1,0 +1,90 @@
+<nav-bar title="全部日记" />
+<view class="page cal-page">
+  <!-- 标题 -->
+  <view class="between cal-head">
+    <view class="col">
+      <text class="page-title">全部日记</text>
+      <text class="page-subtitle">{{subtitleText}}</text>
+    </view>
+    <view class="today-btn" bindtap="goToday"><text>今天</text></view>
+  </view>
+
+  <!-- 整月日历卡 -->
+  <view class="card cal-card">
+    <view class="between">
+      <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+        <view class="row gap-sm">
+          <text class="calendar-month">{{yearMonthText}}</text>
+          <text class="month-pick-arrow">›</text>
+        </view>
+      </picker>
+      <text class="muted tiny">{{monthInfoText}}</text>
+    </view>
+
+    <view class="between month-nav">
+      <view class="nav-btn" data-delta="-1" bindtap="shiftMonth"><text>‹</text></view>
+      <text class="muted tiny">{{middleHintText}}</text>
+      <view class="nav-btn" data-delta="1" bindtap="shiftMonth"><text>›</text></view>
+    </view>
+
+    <view class="week-head">
+      <view wx:for="{{weekdays}}" wx:key="*this" class="week-head-cell">
+        <text class="muted tiny">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="day-grid">
+      <view wx:for="{{cells}}" wx:key="key" class="day-cell" data-datekey="{{item.dateKey}}" bindtap="pickDate">
+        <view wx:if="{{item.day}}" class="day-inner" style="{{item.innerStyle}}">
+          <text class="day-num {{item.textClass}}">{{item.day}}</text>
+        </view>
+        <view wx:if="{{item.moodDotColor}}" class="dot cell-dot" style="background-color:{{item.moodDotColor}}"></view>
+        <view wx:if="{{item.showTodayDot}}" class="dot cell-dot today-dot"></view>
+      </view>
+    </view>
+
+    <text class="muted tiny cal-hint">{{calendarHintText}}</text>
+  </view>
+
+  <!-- 选中日期的日记详情 -->
+  <view class="cal-detail">
+    <view class="between">
+      <text class="section-title detail-title">{{selectedDateText}}</text>
+      <view class="manage-btn {{managing ? 'on' : ''}}" bindtap="onManageToggle"><text>{{manageText}}</text></view>
+    </view>
+
+    <view wx:if="{{selectedDiaries.length === 0}}" class="muted small empty-note">这一天还没有写过日记，要不要现在补一篇？</view>
+    <view wx:else>
+      <view
+        wx:for="{{selectedDiaries}}"
+        wx:key="id"
+        class="card diary-row {{managing ? 'tappable' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onRowTap"
+      >
+        <view wx:if="{{managing}}" class="check-box" style="{{item.checkStyle}}">
+          <text wx:if="{{item.checked}}" class="check-mark">✓</text>
+        </view>
+        <view class="grow diary-body">
+          <text class="diary-title {{item.hasTitle ? '' : 'no-title'}}">{{item.title}}</text>
+          <view wx:if="{{item.showMood}}" class="row gap-sm diary-mood-line">
+            <text class="diary-emoji">{{item.moodEmoji}}</text>
+            <text class="mood-label">{{item.moodLabel}}</text>
+          </view>
+          <text class="diary-preview">{{item.preview}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理态操作条 / 普通态写日记 -->
+  <view wx:if="{{managing}}" class="manage-bar">
+    <view class="bar-btn select-all" bindtap="onSelectAll"><text>{{selectAllText}}</text></view>
+    <view class="bar-btn delete-btn {{confirmDelete ? 'confirming' : ''}}" style="{{deleteBtnStyle}}" bindtap="onDelete">
+      <text style="{{deleteTextStyle}}">{{confirmDelete ? '再点一次删除' : deleteText}}</text>
+    </view>
+  </view>
+  <view wx:else class="primary-block" bindtap="goMoodWrite"><text>写日记</text></view>
+
+  <view class="tab-spacer"></view>
+</view>

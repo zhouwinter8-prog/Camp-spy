@@ -1,0 +1,28 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "xiaoj-park-cloud",
+  "description": "小棘乐园 - 原生小程序",
+  "appid": "wx07c9f76ff74896f7",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "compileHotReLoad": false,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      },
+      {
+        "type": "folder",
+        "value": ".git"
+      }
+    ],
+    "include": []
+  }
+}

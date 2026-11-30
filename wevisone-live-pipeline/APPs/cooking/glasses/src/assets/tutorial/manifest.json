@@ -1,0 +1,377 @@
+{
+  "width": 600,
+  "height": 260,
+  "textureWidth": 384,
+  "textureHeight": 166,
+  "format": "RGBA PNG, only G and alpha channels contain nonzero values",
+  "frames": {
+    "prep": "prep.png",
+    "cut_pepper": "cut_pepper.png",
+    "cut_meat": "cut_meat.png",
+    "oil": "oil.png",
+    "pepper": "pepper.png",
+    "meat": "meat.png",
+    "season": "season.png",
+    "finish": "finish.png",
+    "served": "served.png"
+  },
+  "overlays": {
+    "knife": {
+      "file": "knife.png",
+      "width": 55,
+      "height": 72,
+      "bounds": {
+        "x": 196.875,
+        "y": 78.3133,
+        "width": 85.9375,
+        "height": 112.7711
+      }
+    },
+    "spatula": {
+      "file": "spatula.png",
+      "width": 76,
+      "height": 71,
+      "bounds": {
+        "x": 237.5,
+        "y": 73.6145,
+        "width": 118.75,
+        "height": 111.2048
+      }
+    },
+    "pour": {
+      "file": "pour.png",
+      "width": 138,
+      "height": 76,
+      "bounds": {
+        "x": 82.8125,
+        "y": 12.5301,
+        "width": 215.625,
+        "height": 119.0361
+      }
+    },
+    "pourSoy": {
+      "file": "pourSoy.png",
+      "width": 55,
+      "height": 55,
+      "bounds": {
+        "x": 235.9375,
+        "y": 75.1807,
+        "width": 85.9375,
+        "height": 86.1446
+      }
+    },
+    "steam": {
+      "file": "steam.png",
+      "width": 59,
+      "height": 42,
+      "bounds": {
+        "x": 290.625,
+        "y": 53.253,
+        "width": 92.1875,
+        "height": 65.7831
+      }
+    },
+    "plating": {
+      "file": "plating.png",
+      "width": 96,
+      "height": 38,
+      "bounds": {
+        "x": 195.3125,
+        "y": 62.6506,
+        "width": 150.0,
+        "height": 59.5181
+      }
+    },
+    "cutKnife": {
+      "file": "cutKnife.png",
+      "width": 78,
+      "height": 27,
+      "bounds": {
+        "x": 204.6875,
+        "y": 73.6145,
+        "width": 121.875,
+        "height": 42.2892
+      },
+      "motion": {
+        "kind": "cut",
+        "downOffsetY": 28.7388,
+        "cycleMs": 1500
+      }
+    }
+  },
+  "phaseOverlays": {
+    "prep": [],
+    "cut_pepper": [
+      "cutKnife"
+    ],
+    "cut_meat": [
+      "knife"
+    ],
+    "oil": [
+      "pour"
+    ],
+    "pepper": [
+      "spatula",
+      "steam"
+    ],
+    "meat": [
+      "spatula",
+      "steam"
+    ],
+    "season": [
+      "pourSoy"
+    ],
+    "finish": [
+      "plating"
+    ],
+    "served": []
+  },
+  "animations": {
+    "cut_pepper": {
+      "file": "cut_pepper-motion.png",
+      "frameWidth": 100,
+      "frameHeight": 80,
+      "columns": 3,
+      "rows": 1,
+      "frameCount": 3,
+      "fps": 3,
+      "frameDurationsMs": [
+        500,
+        350,
+        650
+      ],
+      "bounds": {
+        "x": 171.875,
+        "y": 46.9879,
+        "width": 156.25,
+        "height": 125.3012
+      }
+    }
+  },
+  "phaseAnimations": {
+    "cut_pepper": [
+      "cut_pepper"
+    ]
+  },
+  "props": {
+    "wholePepper": {
+      "file": "whole-pepper.png",
+      "width": 24,
+      "height": 40,
+      "displayWidth": 32,
+      "displayHeight": 53.3333
+    },
+    "halfPepper": {
+      "file": "half-pepper.png",
+      "width": 24,
+      "height": 40,
+      "displayWidth": 32,
+      "displayHeight": 53.3333
+    }
+  },
+  "quantityQueue": {
+    "prep": {
+      "x": 80,
+      "y": 52,
+      "width": 80,
+      "height": 180
+    },
+    "cut_pepper": {
+      "x": 80,
+      "y": 52,
+      "width": 80,
+      "height": 180
+    }
+  },
+  "labels": {
+    "prep": [
+      {
+        "text": "\u9752\u6912",
+        "bounds": {
+          "x": 80,
+          "y": 16,
+          "width": 80,
+          "height": 24
+        },
+        "fontSize": 22
+      },
+      {
+        "text": "\u732a\u8089",
+        "bounds": {
+          "x": 270,
+          "y": 20,
+          "width": 80,
+          "height": 24
+        },
+        "fontSize": 22
+      },
+      {
+        "text": "\u98df\u7528\u6cb9",
+        "bounds": {
+          "x": 393,
+          "y": 122,
+          "width": 90,
+          "height": 24
+        },
+        "fontSize": 22
+      },
+      {
+        "text": "\u751f\u62bd",
+        "bounds": {
+          "x": 477,
+          "y": 122,
+          "width": 80,
+          "height": 24
+        },
+        "fontSize": 22
+      }
+    ],
+    "cut_pepper": [
+      {
+        "text": "\u9752\u6912",
+        "bounds": {
+          "x": 80,
+          "y": 16,
+          "width": 80,
+          "height": 24
+        },
+        "fontSize": 22
+      },
+      {
+        "text": "\u9752\u6912\u5757",
+        "bounds": {
+          "x": 350,
+          "y": 166,
+          "width": 170,
+          "height": 24
+        },
+        "fontSize": 22
+      },
+      {
+        "text": "\u5207\u540e\u5f62\u72b6",
+        "bounds": {
+          "x": 350,
+          "y": 192,
+          "width": 170,
+          "height": 24
+        },
+        "fontSize": 22
+      }
+    ],
+    "cut_meat": [
+      {
+        "text": "\u732a\u8089",
+        "bounds": {
+          "x": 270,
+          "y": 18,
+          "width": 90,
+          "height": 24
+        },
+        "fontSize": 22
+      }
+    ],
+    "oil": [
+      {
+        "text": "\u98df\u7528\u6cb9",
+        "bounds": {
+          "x": 85,
+          "y": 138,
+          "width": 112,
+          "height": 24
+        },
+        "fontSize": 22
+      }
+    ],
+    "pepper": [
+      {
+        "text": "\u9752\u6912",
+        "bounds": {
+          "x": 280,
+          "y": 18,
+          "width": 90,
+          "height": 24
+        },
+        "fontSize": 22
+      }
+    ],
+    "meat": [
+      {
+        "text": "\u732a\u8089",
+        "bounds": {
+          "x": 280,
+          "y": 18,
+          "width": 90,
+          "height": 24
+        },
+        "fontSize": 22
+      },
+      {
+        "text": "\u9752\u6912",
+        "bounds": {
+          "x": 70,
+          "y": 106,
+          "width": 90,
+          "height": 24
+        },
+        "fontSize": 22
+      }
+    ],
+    "season": [
+      {
+        "text": "\u751f\u62bd",
+        "bounds": {
+          "x": 70,
+          "y": 118,
+          "width": 90,
+          "height": 24
+        },
+        "fontSize": 22
+      },
+      {
+        "text": "\u9752\u6912",
+        "bounds": {
+          "x": 245,
+          "y": 18,
+          "width": 90,
+          "height": 24
+        },
+        "fontSize": 22
+      },
+      {
+        "text": "\u732a\u8089",
+        "bounds": {
+          "x": 360,
+          "y": 18,
+          "width": 90,
+          "height": 24
+        },
+        "fontSize": 22
+      }
+    ],
+    "finish": [
+      {
+        "text": "\u9752\u6912",
+        "bounds": {
+          "x": 245,
+          "y": 18,
+          "width": 90,
+          "height": 24
+        },
+        "fontSize": 22
+      },
+      {
+        "text": "\u732a\u8089",
+        "bounds": {
+          "x": 360,
+          "y": 18,
+          "width": 90,
+          "height": 24
+        },
+        "fontSize": 22
+      }
+    ],
+    "served": []
+  },
+  "source": "cooking/art/build_tutorial.py",
+  "description": "Original green miniature close-ups. Animations are illustrative; the meal state and explicit confirmation govern progress."
+}

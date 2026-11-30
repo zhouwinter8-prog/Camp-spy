@@ -1,0 +1,64 @@
+{
+  "2": {
+    "960": {
+      "main": 80,
+      "mall": 6,
+      "airport": 13
+    },
+    "1920": {
+      "main": 80,
+      "mall": 6,
+      "airport": 13
+    },
+    "tiles2x2": {
+      "main": 80,
+      "mall": 6,
+      "airport": 13
+    },
+    "tiles3x2": {
+      "main": 80,
+      "mall": 6,
+      "airport": 13
+    },
+    "full": 99,
+    "ocr_board": 99,
+    "full_native": 99,
+    "ocr_proposal": "37主视频帧生成84条候选检测记录；19反例帧均无候选；未生成候选的主帧不存检测记录。全部80主帧OCR已测。",
+    "classification": 33,
+    "clip": 33,
+    "clip_simple": 33,
+    "simple_accuracy": 6
+  },
+  "4": {
+    "960": {
+      "main": 80,
+      "mall": 6,
+      "airport": 13
+    },
+    "1920": {
+      "main": 80,
+      "mall": 6,
+      "airport": 13
+    },
+    "tiles2x2": {
+      "main": 80,
+      "mall": 6,
+      "airport": 13
+    },
+    "tiles3x2": {
+      "main": 80,
+      "mall": 6,
+      "airport": 13
+    },
+    "full": 99,
+    "ocr_board": 99,
+    "full_native": 99,
+    "ocr_proposal": "37主视频帧生成84条候选检测记录；19反例帧均无候选；未生成候选的主帧不存检测记录。全部80主帧OCR已测。",
+    "classification": 33,
+    "clip": 33,
+    "clip_simple": 33,
+    "simple_accuracy": 6
+  },
+  "local_bytes_before_delivery": 28043509,
+  "git_status": "仅 ?? eval/small_models/；git diff --stat为空；未commit"
+}

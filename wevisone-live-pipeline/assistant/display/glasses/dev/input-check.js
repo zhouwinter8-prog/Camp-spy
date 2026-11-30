@@ -1,0 +1,35 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+let actions=[],texts=[],events=[],cancelled=false;
+const sent=[],fakeInput={takeNavigationAction:()=>actions.shift()||null,takeTextInput:()=>texts.shift()||null,requestVoiceInput:()=>({finish(){},cancel(){cancelled=true;},takeEvent:()=>events.shift()||null})};
+const ctx={Buffer,sent,console:{log(){}},setInterval(){},clearInterval(){},require(p){if(p==='@irisview/osx/os')return {App:{createApp(){}},AppLifecycle:{}};if(p==='@irisview/osx/os/input')return fakeInput;return {};}};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/../src/index.js','utf8'),ctx);
+vm.runInContext('send=(route,body,callback=()=>{})=>{sent.push({route,body});callback(null,{});};active=true;',ctx);
+vm.runInContext("state={agent:{mode:'vision',options:['确认','只停咖啡']}};selection=1;",ctx);
+actions=['up','activate'];vm.runInContext('inputs()',ctx);assert.equal(sent.at(-1).body.text,'确认');
+vm.runInContext("state={agent:{mode:'off',options:[]}}",ctx);actions=['right'];vm.runInContext('inputs()',ctx);assert.equal(sent.at(-1).body.mode,'voice');
+texts=[{text:'换成咖啡'}];vm.runInContext('inputs()',ctx);assert.equal(sent.at(-1).body.source,'text');assert.ok(vm.runInContext('keyboardUntil>Date.now()',ctx));
+events=[{type:'state',state:'recording'},{type:'audio',sampleRate:16000,channels:1,format:'s16le',data:Uint8Array.from([1,0,2,0])},{type:'end',status:'completed',reason:'none'}];
+actions=['activate'];vm.runInContext('inputs()',ctx);assert.equal(sent.at(-2).route,'/voice/start');assert.equal(sent.at(-1).route,'/voice');assert.ok(Buffer.isBuffer(sent.at(-1).body));assert.deepEqual([...sent.at(-1).body],[1,0,2,0]);
+fakeInput.requestVoiceInput=()=>{throw Object.assign(Error('no microphone'),{code:'device-unavailable'});};
+actions=['activate'];vm.runInContext('inputs()',ctx);assert.equal(vm.runInContext('voiceState',ctx),'error');assert.equal(vm.runInContext('session',ctx),null);
+vm.runInContext("session={cancel(){},takeEvent(){return {type:'end'};}};pause();",ctx);assert.equal(vm.runInContext('session',ctx),null);
+console.log('PASS: navigation selection/modes, text source + 2s indicator, start + raw PCM, microphone unavailable, background retirement');
+// A mode switch must stop local capture, including a delayed /voice/start reply.
+let micCalls=0,lateStart;
+fakeInput.requestVoiceInput=()=>{micCalls++;return {cancel(){},takeEvent(){return null;}};};
+vm.runInContext("active=true;session=null;voiceStarting=false;state={agent:{mode:'off',options:[]}};",ctx);
+actions=['activate'];vm.runInContext('inputs()',ctx);assert.equal(micCalls,0);
+ctx.delay=(route,body,callback)=>{lateStart=callback;};
+vm.runInContext("send=delay;state={agent:{mode:'voice',options:[]}};toggleVoice();state.agent.mode='off';",ctx);
+lateStart(null,{});assert.equal(micCalls,0);assert.equal(vm.runInContext('session',ctx),null);
+let cameraPaused=0,cameraResumed=0;
+ctx.fakeCamera={pause(){cameraPaused++;},resume(){cameraResumed++;}};
+vm.runInContext("camera=fakeCamera;cameraMode=null;syncCameraMode('vision');syncCameraMode('voice');syncCameraMode('off');syncCameraMode('vision');",ctx);
+assert.equal(cameraPaused,2);assert.equal(cameraResumed,2);
+console.log('PASS: off mode prevents microphone start, rejects delayed start and pauses camera polling');
+
+vm.runInContext("maxId=99;bridgeSession='previous';receive({bridge_session:'current',agent:{request_id:0,mode:'voice',reply:'已重连'}});",ctx);
+assert.equal(vm.runInContext('maxId',ctx),0);
+assert.equal(vm.runInContext('state.agent.reply',ctx),'已重连');
+console.log('PASS: new bridge session resets request ordering on reconnect');

@@ -1,0 +1,2299 @@
+{
+  "status": "frozen draft labels before inference",
+  "prepared_at": 1794054603.805301,
+  "source_truth": "eval/truth/ground_truth.draft.json",
+  "prompts": {
+    "A1": "Locate the instances that match the following description: restroom sign.",
+    "A2": "图中有没有卫生间/厕所的标志？有的话箭头指向哪？只回答 有/没有/看不清 和方向。",
+    "B_crop": "detect all the word in the box format",
+    "B_full": "列出画面中所有店铺招牌的名字。只输出JSON字符串数组，不要推测看不清的名字。"
+  },
+  "A": [
+    {
+      "id": "A-pos-0",
+      "positive": true,
+      "target_box_960": [
+        534,
+        115,
+        562,
+        136
+      ],
+      "direction": "直行",
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00054.jpg",
+        "frame_id": 54,
+        "source_ts": 26.5,
+        "image_sha256": "5458a14d3ec72f7eea9f0bc52e281406727ef2b5cc794f79a9b5f6bd5645dd24",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/A-pos-0.jpg",
+        "source": "runtime/unify-a2/live/originals/00054.jpg",
+        "frame_id": 54,
+        "source_ts": 26.5,
+        "box_960": [
+          340,
+          86,
+          569,
+          138
+        ],
+        "image_sha256": "b2d9f447f1eacbce8bd4202fc839781fd0d2776695445e1a003c14655e5f127a",
+        "size": [
+          458,
+          104
+        ]
+      },
+      "board_track_id": "t00019"
+    },
+    {
+      "id": "A-pos-1",
+      "positive": true,
+      "target_box_960": [
+        558,
+        84,
+        588,
+        106
+      ],
+      "direction": "直行",
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00056.jpg",
+        "frame_id": 56,
+        "source_ts": 27.5,
+        "image_sha256": "3d5468c57fc65fa3c43f27c138ef7feaa56b3b4479e05686ff6b6eb0314d51eb",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/A-pos-1.jpg",
+        "source": "runtime/unify-a2/live/originals/00056.jpg",
+        "frame_id": 56,
+        "source_ts": 27.5,
+        "box_960": [
+          327,
+          47,
+          595,
+          114
+        ],
+        "image_sha256": "d9c67443ccfd308f4842289a58700e575879b1d5a958346668059c54727cfd3f",
+        "size": [
+          536,
+          134
+        ]
+      },
+      "board_track_id": "t00028"
+    },
+    {
+      "id": "A-pos-2",
+      "positive": true,
+      "target_box_960": [
+        572,
+        65,
+        602,
+        89
+      ],
+      "direction": "直行",
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00057.jpg",
+        "frame_id": 57,
+        "source_ts": 28.0,
+        "image_sha256": "fcf70e7c133549ec2320da255f741808908d91b635cbfa992a26fab53fa58c9c",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/A-pos-2.jpg",
+        "source": "runtime/unify-a2/live/originals/00057.jpg",
+        "frame_id": 57,
+        "source_ts": 28.0,
+        "box_960": [
+          0,
+          0,
+          960,
+          105.0
+        ],
+        "image_sha256": "11b2cf27052d6ca1f44f527f88900c164a81ec857aa6ff12c16724c27debb83f",
+        "size": [
+          1920,
+          210
+        ]
+      },
+      "board_track_id": "t00017"
+    },
+    {
+      "id": "A-pos-3",
+      "positive": true,
+      "target_box_960": [
+        620,
+        15,
+        652,
+        43
+      ],
+      "direction": "直行",
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00059.jpg",
+        "frame_id": 59,
+        "source_ts": 29.0,
+        "image_sha256": "307252669eaba76823931733cde628b1de2d0033692d19c85a98dfa34d083f80",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/A-pos-3.jpg",
+        "source": "runtime/unify-a2/live/originals/00059.jpg",
+        "frame_id": 59,
+        "source_ts": 29.0,
+        "box_960": [
+          315,
+          0,
+          704,
+          54
+        ],
+        "image_sha256": "6de5e262ff7ef4db177db7c6838080440a26640680216f91072c9f3a9f2836bc",
+        "size": [
+          778,
+          108
+        ]
+      },
+      "board_track_id": "t00028"
+    },
+    {
+      "id": "A-neg-0",
+      "positive": false,
+      "target_box_960": null,
+      "direction": null,
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00001.jpg",
+        "frame_id": 1,
+        "source_ts": 0.0,
+        "image_sha256": "efa61de328375edf3a1845746d26905a153b58f1036e6a2ee5fae9f4d2e3d09b",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/A-neg-0.jpg",
+        "source": "runtime/unify-a2/live/originals/00001.jpg",
+        "frame_id": 1,
+        "source_ts": 0.0,
+        "box_960": [
+          909.0,
+          77.0,
+          959.0,
+          123.0
+        ],
+        "image_sha256": "9711258156edfc0e7b520b18ccd680e1f3bd4802442449eb4552b146c3ea37a6",
+        "size": [
+          100,
+          92
+        ]
+      }
+    },
+    {
+      "id": "A-neg-1",
+      "positive": false,
+      "target_box_960": null,
+      "direction": null,
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00011.jpg",
+        "frame_id": 11,
+        "source_ts": 5.0,
+        "image_sha256": "f2615ab703dced563c342fc4b73eea6261aa52445f0defe2db39eb58bc8b212d",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/A-neg-1.jpg",
+        "source": "runtime/unify-a2/live/originals/00011.jpg",
+        "frame_id": 11,
+        "source_ts": 5.0,
+        "box_960": [
+          71.0,
+          37.0,
+          144.0,
+          92.0
+        ],
+        "image_sha256": "e62d785798a77a9d9de039746cd9566dfb03d0fa1e5f3806079f2026b15eaa8a",
+        "size": [
+          146,
+          110
+        ]
+      }
+    },
+    {
+      "id": "A-neg-2",
+      "positive": false,
+      "target_box_960": null,
+      "direction": null,
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00022.jpg",
+        "frame_id": 22,
+        "source_ts": 10.5,
+        "image_sha256": "fd5787c761cc6723da3cdcf9aab21b8026c65073b4fa33c69ac79a57c2cc6a80",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/A-neg-2.jpg",
+        "source": "runtime/unify-a2/live/originals/00022.jpg",
+        "frame_id": 22,
+        "source_ts": 10.5,
+        "box_960": [
+          0,
+          39.0,
+          207.0,
+          112.0
+        ],
+        "image_sha256": "96018e96e5d6e475f470b4e2f9e609e45fc4972138dba384acac29b1cc47670c",
+        "size": [
+          414,
+          146
+        ]
+      }
+    },
+    {
+      "id": "A-neg-3",
+      "positive": false,
+      "target_box_960": null,
+      "direction": null,
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00032.jpg",
+        "frame_id": 32,
+        "source_ts": 15.5,
+        "image_sha256": "efbd9d7772a2821174cbe54943b525d7b6be433f45f67f970841f0312334d841",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/A-neg-3.jpg",
+        "source": "runtime/unify-a2/live/originals/00032.jpg",
+        "frame_id": 32,
+        "source_ts": 15.5,
+        "box_960": [
+          732.0,
+          68.0,
+          959.0,
+          159.0
+        ],
+        "image_sha256": "f79da76b872b5fa97b50c6ef78770b989a85e7b016edbaa972dc5189b294119a",
+        "size": [
+          454,
+          182
+        ]
+      }
+    },
+    {
+      "id": "A-neg-4",
+      "positive": false,
+      "target_box_960": null,
+      "direction": null,
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00033.jpg",
+        "frame_id": 33,
+        "source_ts": 16.0,
+        "image_sha256": "9a153fbead8d6f05f62692f4c75f3058c3a413318a28ebbe9c43d7ff68b30d31",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/A-neg-4.jpg",
+        "source": "runtime/unify-a2/live/originals/00033.jpg",
+        "frame_id": 33,
+        "source_ts": 16.0,
+        "box_960": [
+          730.0,
+          83.0,
+          880.0,
+          159.0
+        ],
+        "image_sha256": "9dede92805e472e6b443338e1129593eb5609028ff3925878089fe09c2f8d34c",
+        "size": [
+          300,
+          152
+        ]
+      }
+    },
+    {
+      "id": "A-neg-5",
+      "positive": false,
+      "target_box_960": null,
+      "direction": null,
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00043.jpg",
+        "frame_id": 43,
+        "source_ts": 21.0,
+        "image_sha256": "2a9f2bf69d186cafe4baac926ac8dc992f77e3ea9d895e515cf0bf12a3d9e032",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/A-neg-5.jpg",
+        "source": "runtime/unify-a2/live/originals/00043.jpg",
+        "frame_id": 43,
+        "source_ts": 21.0,
+        "box_960": [
+          0,
+          93.0,
+          206.0,
+          256.0
+        ],
+        "image_sha256": "ad24ebbda429bafe93350e82c1786726b030082297ce7ede43939351170e52f1",
+        "size": [
+          412,
+          326
+        ]
+      }
+    },
+    {
+      "id": "A-neg-6",
+      "positive": false,
+      "target_box_960": null,
+      "direction": null,
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00070.jpg",
+        "frame_id": 70,
+        "source_ts": 34.5,
+        "image_sha256": "d60f25126602c6a31b62e9def0b5630e02c6030b3d1043d3a90bd7709fd1e443",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "runtime/unify-a2/live/originals/00070.jpg",
+        "frame_id": 70,
+        "source_ts": 34.5,
+        "image_sha256": "d60f25126602c6a31b62e9def0b5630e02c6030b3d1043d3a90bd7709fd1e443",
+        "size": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "id": "A-neg-7",
+      "positive": false,
+      "target_box_960": null,
+      "direction": null,
+      "full": {
+        "image": "runtime/unify-a2/live/originals/00080.jpg",
+        "frame_id": 80,
+        "source_ts": 39.5,
+        "image_sha256": "7a0a615935c0d3a86f75b811a14ab3d0be2475905f2708bf186868e20add75ad",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "crop": {
+        "image": "runtime/unify-a2/live/originals/00080.jpg",
+        "frame_id": 80,
+        "source_ts": 39.5,
+        "image_sha256": "7a0a615935c0d3a86f75b811a14ab3d0be2475905f2708bf186868e20add75ad",
+        "size": [
+          1920,
+          1080
+        ]
+      }
+    },
+    {
+      "id": "A-heldout-toy",
+      "positive": false,
+      "target_box_960": null,
+      "direction": null,
+      "split": "heldout",
+      "full": {
+        "image": "runtime/refactor/holdout-run/beijing/frames/00015.jpg",
+        "size": [
+          960,
+          540
+        ],
+        "frame_id": 15,
+        "source_ts": 7.0,
+        "image_sha256": "3e55256dc77a4aa316ad2c9a062cdfba8f9247d749cda1ed4580795c5ba30a48"
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/heldout-toy.jpg",
+        "source": "runtime/refactor/holdout-run/beijing/frames/00015.jpg",
+        "frame_id": 15,
+        "source_ts": 7.0,
+        "size": [
+          69,
+          43
+        ],
+        "image_sha256": "06d37787cf8178ac8cc7e0f8f2906634692c45fc6a81a4f3d391d85998c2f852"
+      }
+    },
+    {
+      "id": "A-heldout-toy2",
+      "positive": false,
+      "target_box_960": null,
+      "direction": null,
+      "split": "heldout",
+      "full": {
+        "image": "runtime/refactor/holdout-run/beijing/frames/00021.jpg",
+        "size": [
+          960,
+          540
+        ],
+        "frame_id": 21,
+        "source_ts": 10.0,
+        "image_sha256": "6f3b5cb21f544313af7701949aaa3db2a6eb1fa8159033445f67e3c8bd413186"
+      },
+      "crop": {
+        "image": "eval/model_compare/assets/heldout-toy2.jpg",
+        "source": "runtime/refactor/holdout-run/beijing/frames/00021.jpg",
+        "frame_id": 21,
+        "source_ts": 10.0,
+        "size": [
+          135,
+          130
+        ],
+        "image_sha256": "74a186842cf9946f82557b8a2bc4b302123429063018b4e782f6141efb8f9719"
+      }
+    }
+  ],
+  "B_crop": [
+    {
+      "id": "B-left_food",
+      "truth_object_id": "left_food",
+      "canonical_name": "粉面饭",
+      "category": "餐厅",
+      "reference_transcript": "粉面饭",
+      "db_text": "粉面饭",
+      "asset": {
+        "image": "eval/model_compare/assets/B-left_food.jpg",
+        "source": "runtime/unify-a2/live/originals/00002.jpg",
+        "frame_id": 2,
+        "source_ts": 0.5,
+        "box_960": [
+          0,
+          90.0,
+          85.0,
+          139.0
+        ],
+        "image_sha256": "5cfab25f7ac34a95387d4e952bed962b026a664de1dffe6f883c96b567ec80a9",
+        "size": [
+          170,
+          98
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-salon",
+      "truth_object_id": "salon",
+      "canonical_name": "漾沙龙",
+      "category": "美发店",
+      "reference_transcript": "漾沙龙",
+      "db_text": "漾沙龙",
+      "asset": {
+        "image": "eval/model_compare/assets/B-salon.jpg",
+        "source": "runtime/unify-a2/live/originals/00010.jpg",
+        "frame_id": 10,
+        "source_ts": 4.5,
+        "box_960": [
+          95.0,
+          45.0,
+          162.0,
+          87.0
+        ],
+        "image_sha256": "7216d00fd6c1225c8b86dfbe4d34191d48fdf91a8d05172340d228d3c80a4791",
+        "size": [
+          134,
+          84
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-shijiao",
+      "truth_object_id": "shijiao",
+      "canonical_name": "拾椒",
+      "category": "餐厅",
+      "reference_transcript": "拾椒",
+      "db_text": "拾椒",
+      "asset": {
+        "image": "eval/model_compare/assets/B-shijiao.jpg",
+        "source": "runtime/unify-a2/live/originals/00027.jpg",
+        "frame_id": 27,
+        "source_ts": 13.0,
+        "box_960": [
+          10.0,
+          262.0,
+          51.0,
+          283.0
+        ],
+        "image_sha256": "c9b6d40d39c29f5884c5acd51ac866b6a7fe3261f54619b157a68b964dc9da7b",
+        "size": [
+          82,
+          42
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-yoshinoya",
+      "truth_object_id": "yoshinoya",
+      "canonical_name": "吉野家",
+      "category": "餐厅",
+      "reference_transcript": "吉野家",
+      "db_text": "吉野家",
+      "asset": {
+        "image": "eval/model_compare/assets/B-yoshinoya.jpg",
+        "source": "runtime/unify-a2/live/originals/00035.jpg",
+        "frame_id": 35,
+        "source_ts": 17.0,
+        "box_960": [
+          1.0,
+          132.0,
+          46.0,
+          283.0
+        ],
+        "image_sha256": "f9124eae1327ac3261b2c177e375153697afdd3fb5f3020e02bf8eb478afe63b",
+        "size": [
+          90,
+          302
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-lefit",
+      "truth_object_id": "lefit",
+      "canonical_name": "乐刻健身",
+      "category": "健身房",
+      "reference_transcript": "乐刻健身",
+      "db_text": "乐刻健身",
+      "asset": {
+        "image": "eval/model_compare/assets/B-lefit.jpg",
+        "source": "runtime/unify-a2/live/originals/00015.jpg",
+        "frame_id": 15,
+        "source_ts": 7.0,
+        "box_960": [
+          878.0,
+          39.0,
+          959.0,
+          94.0
+        ],
+        "image_sha256": "f34e9f561145ed8f2d66592d6be7aeb40fc00ce354ee086888ff31e39e465186",
+        "size": [
+          162,
+          110
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-bama",
+      "truth_object_id": "bama",
+      "canonical_name": "八马茶业",
+      "category": "茶叶店",
+      "reference_transcript": "八馬茶業",
+      "db_text": "八馬茶業",
+      "asset": {
+        "image": "eval/model_compare/assets/B-bama.jpg",
+        "source": "runtime/unify-a2/live/originals/00033.jpg",
+        "frame_id": 33,
+        "source_ts": 16.0,
+        "box_960": [
+          730.0,
+          83.0,
+          880.0,
+          159.0
+        ],
+        "image_sha256": "9dede92805e472e6b443338e1129593eb5609028ff3925878089fe09c2f8d34c",
+        "size": [
+          300,
+          152
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-nayuki",
+      "truth_object_id": "nayuki",
+      "canonical_name": "奈雪的茶",
+      "category": "奶茶店",
+      "reference_transcript": "奈雪的茶",
+      "db_text": "奈雪 的茶",
+      "asset": {
+        "image": "eval/model_compare/assets/B-nayuki.jpg",
+        "source": "runtime/unify-a2/live/originals/00061.jpg",
+        "frame_id": 61,
+        "source_ts": 30.0,
+        "box_960": [
+          17.0,
+          35.0,
+          112.0,
+          121.0
+        ],
+        "image_sha256": "67cd37c4a5bc3c667b70f0e4163dab9781716e5242c9a10c4d395cfdaa9b098b",
+        "size": [
+          190,
+          172
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-xiaonv",
+      "truth_object_id": "xiaonv",
+      "canonical_name": "小女当家",
+      "category": "餐厅",
+      "reference_transcript": "小女当家",
+      "db_text": "小女当家",
+      "asset": {
+        "image": "eval/model_compare/assets/B-xiaonv.jpg",
+        "source": "runtime/unify-a2/live/originals/00060.jpg",
+        "frame_id": 60,
+        "source_ts": 29.5,
+        "box_960": [
+          808.0,
+          179.0,
+          912.0,
+          211.0
+        ],
+        "image_sha256": "52c0f5c85f97537cee588469b11ad7c909a05dede2de07628d1e5c81008f1a26",
+        "size": [
+          208,
+          64
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-direction",
+      "truth_object_id": "direction",
+      "canonical_name": "中区",
+      "category": "导向标识",
+      "reference_transcript": "中区",
+      "db_text": "中区",
+      "asset": {
+        "image": "eval/model_compare/assets/B-direction.jpg",
+        "source": "runtime/unify-a2/live/originals/00053.jpg",
+        "frame_id": 53,
+        "source_ts": 26.0,
+        "box_960": [
+          344.0,
+          120.0,
+          361.0,
+          131.0
+        ],
+        "image_sha256": "b958a5ccdb52a50b6bc11802f48c5bfa6fc3dc7f5431498ad6bc88a7dfa507b3",
+        "size": [
+          34,
+          22
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-taekwondo",
+      "truth_object_id": "taekwondo",
+      "canonical_name": "辣椒泰拳",
+      "category": "运动场馆",
+      "reference_transcript": "辣椒泰拳",
+      "db_text": "辣椒 泰拳",
+      "asset": {
+        "image": "eval/model_compare/assets/B-taekwondo.jpg",
+        "source": "runtime/unify-a2/live/originals/00079.jpg",
+        "frame_id": 79,
+        "source_ts": 39.0,
+        "box_960": [
+          817.0,
+          222.0,
+          848.0,
+          252.0
+        ],
+        "image_sha256": "0b28e76cd6316b1bb19c222abc2cfaa545ed1d74cd14590fca1343ffba827fb8",
+        "size": [
+          62,
+          60
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-exit",
+      "truth_object_id": "exit",
+      "canonical_name": "出口",
+      "category": "出口标识",
+      "reference_transcript": "出口",
+      "db_text": "出口",
+      "asset": {
+        "image": "eval/model_compare/assets/B-exit.jpg",
+        "source": "runtime/unify-a2/live/originals/00059.jpg",
+        "frame_id": 59,
+        "source_ts": 29.0,
+        "box_960": [
+          804.0,
+          219.0,
+          822.0,
+          230.0
+        ],
+        "image_sha256": "58a8fc9fe1119ec3e67c45d25fd21010ebaac0ae75d5e87e27a57228caa312dc",
+        "size": [
+          36,
+          22
+        ]
+      },
+      "cer_scope": "Chinese characters only; partial Latin and cut symbols excluded",
+      "label_status": "manual draft inspected B-contact before inference"
+    },
+    {
+      "id": "B-heldout-toy",
+      "canonical_name": "LEGO",
+      "category": "玩具店",
+      "reference_transcript": "LEGO",
+      "cer_scope": "Latin letters only, case-insensitive",
+      "label_status": "heldout DB exact-name box matched; manually inspected before inference",
+      "split": "heldout",
+      "asset": {
+        "image": "eval/model_compare/assets/heldout-toy.jpg",
+        "source": "runtime/refactor/holdout-run/beijing/frames/00015.jpg",
+        "frame_id": 15,
+        "source_ts": 7.0,
+        "size": [
+          69,
+          43
+        ],
+        "image_sha256": "06d37787cf8178ac8cc7e0f8f2906634692c45fc6a81a4f3d391d85998c2f852"
+      }
+    }
+  ],
+  "B_full": [
+    {
+      "id": "B-full-0",
+      "asset": {
+        "image": "runtime/unify-a2/live/originals/00001.jpg",
+        "frame_id": 1,
+        "source_ts": 0.0,
+        "image_sha256": "efa61de328375edf3a1845746d26905a153b58f1036e6a2ee5fae9f4d2e3d09b",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "expected_shops": [
+        {
+          "id": "left_food",
+          "name": "粉面饭"
+        },
+        {
+          "id": "salon",
+          "name": "漾沙龙"
+        },
+        {
+          "id": "shijiao",
+          "name": "拾椒"
+        },
+        {
+          "id": "yoshinoya",
+          "name": "吉野家"
+        },
+        {
+          "id": "lefit",
+          "name": "乐刻健身"
+        },
+        {
+          "id": "bama",
+          "name": "八马茶业"
+        },
+        {
+          "id": "xiaonv",
+          "name": "小女当家"
+        }
+      ]
+    },
+    {
+      "id": "B-full-1",
+      "asset": {
+        "image": "runtime/unify-a2/live/originals/00021.jpg",
+        "frame_id": 21,
+        "source_ts": 10.0,
+        "image_sha256": "a0c552d3c3eec605dfe29f06a229b65da7dd7352b3044385f27bd22f7d0baf3a",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "expected_shops": [
+        {
+          "id": "shijiao",
+          "name": "拾椒"
+        },
+        {
+          "id": "yoshinoya",
+          "name": "吉野家"
+        },
+        {
+          "id": "lefit",
+          "name": "乐刻健身"
+        },
+        {
+          "id": "bama",
+          "name": "八马茶业"
+        },
+        {
+          "id": "xiaonv",
+          "name": "小女当家"
+        }
+      ]
+    },
+    {
+      "id": "B-full-2",
+      "asset": {
+        "image": "runtime/unify-a2/live/originals/00041.jpg",
+        "frame_id": 41,
+        "source_ts": 20.0,
+        "image_sha256": "4d5389f3d3abd6590b40dd1cbf99b17b25fecf9f73de7836581d2b04154809be",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "expected_shops": [
+        {
+          "id": "yoshinoya",
+          "name": "吉野家"
+        },
+        {
+          "id": "bama",
+          "name": "八马茶业"
+        },
+        {
+          "id": "nayuki",
+          "name": "奈雪的茶"
+        },
+        {
+          "id": "xiaonv",
+          "name": "小女当家"
+        }
+      ]
+    },
+    {
+      "id": "B-full-3",
+      "asset": {
+        "image": "runtime/unify-a2/live/originals/00060.jpg",
+        "frame_id": 60,
+        "source_ts": 29.5,
+        "image_sha256": "eb15a4ce9ff02deb432cd4a8fbf83e68838c4df11fe96ffb33094cee8bce4690",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "expected_shops": [
+        {
+          "id": "nayuki",
+          "name": "奈雪的茶"
+        },
+        {
+          "id": "xiaonv",
+          "name": "小女当家"
+        }
+      ]
+    },
+    {
+      "id": "B-full-4",
+      "asset": {
+        "image": "runtime/unify-a2/live/originals/00080.jpg",
+        "frame_id": 80,
+        "source_ts": 39.5,
+        "image_sha256": "7a0a615935c0d3a86f75b811a14ab3d0be2475905f2708bf186868e20add75ad",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "expected_shops": [
+        {
+          "id": "xiaonv",
+          "name": "小女当家"
+        },
+        {
+          "id": "taekwondo",
+          "name": "辣椒泰拳"
+        }
+      ]
+    }
+  ],
+  "C": [
+    {
+      "id": "C-0",
+      "text": "乐刻",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00001",
+      "expected_category": "健身房",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-1",
+      "text": "现熬鲜鱼汤 汤浓味更鲜",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00004",
+      "expected_category": "广告牌",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-2",
+      "text": "粉面饭",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00002",
+      "expected_category": "餐厅",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-3",
+      "text": "漾沙龙 YOUNG",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00005",
+      "expected_category": "美发店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-4",
+      "text": "拾椒 SHIJIAO 川小馆",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00003",
+      "expected_category": "餐厅",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-5",
+      "text": "漁王",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00007",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-6",
+      "text": "吉野家",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00009",
+      "expected_category": "餐厅",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-7",
+      "text": "拾椒",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00010",
+      "expected_category": "餐厅",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-8",
+      "text": "EUXIA",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00011",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-9",
+      "text": "乐刻健身",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00012",
+      "expected_category": "健身房",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-10",
+      "text": "LUXIAN",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00011",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-11",
+      "text": "百年醇茶世家 1736",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00013",
+      "expected_category": "茶叶店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-12",
+      "text": "植物纤维",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00014",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-13",
+      "text": "吉鼎家",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00015",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-14",
+      "text": "百年秘制汤 做好肉更香",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00017",
+      "expected_category": "广告牌",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-15",
+      "text": "高端中国茶 全国销量领先",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00020",
+      "expected_category": "广告牌",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-16",
+      "text": "招牌牛肉饭",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00021",
+      "expected_category": "餐厅",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-17",
+      "text": "小女家常味·现",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00024",
+      "expected_category": "餐厅",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-18",
+      "text": "中区 P4 P3",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00025",
+      "expected_category": "导向标识",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-19",
+      "text": "这是什么标识？请用一句话说明图标和方向。看不清请说明。",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00025",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-20",
+      "text": "中区",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00028",
+      "expected_category": "导向标识",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-21",
+      "text": "中医 花城汇北区 P4 P2 高德置地 置广场 巴厘-波西沙",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00019",
+      "expected_category": "导向标识",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-22",
+      "text": "99",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00030",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-23",
+      "text": "小安当家 出口",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00027",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-24",
+      "text": "出口",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00032",
+      "expected_category": "出口标识",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-25",
+      "text": "奈雪 的茶",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00031",
+      "expected_category": "奶茶店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-26",
+      "text": "小女当家",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00034",
+      "expected_category": "餐厅",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-27",
+      "text": "小文当家",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00035",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-28",
+      "text": "较远未来",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00036",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-29",
+      "text": "辣椒 泰拳",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00037",
+      "expected_category": "运动场馆",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-30",
+      "text": "小艾家家乐·现炒更好吃",
+      "source": "A2 understanding_recorded",
+      "track_id": "t00036",
+      "expected_category": "餐厅",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-31",
+      "text": "漾沙龙",
+      "source": "draft truth canonical name",
+      "truth_category": "美发店",
+      "expected_category": "美发店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-32",
+      "text": "八马茶业",
+      "source": "draft truth canonical name",
+      "truth_category": "茶叶店",
+      "expected_category": "茶叶店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-33",
+      "text": "奈雪的茶",
+      "source": "draft truth canonical name",
+      "truth_category": "奶茶店",
+      "expected_category": "奶茶店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-34",
+      "text": "厕所指示牌",
+      "source": "draft truth canonical name",
+      "truth_category": "厕所指引（直行）",
+      "expected_category": "厕所标识",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-35",
+      "text": "辣椒泰拳",
+      "source": "draft truth canonical name",
+      "truth_category": "运动场馆",
+      "expected_category": "运动场馆",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-36",
+      "text": "奈雪",
+      "source": "existing classification draft",
+      "prior_draft_category": "奶茶店",
+      "expected_category": "奶茶店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-37",
+      "text": "小女家常味·现炒",
+      "source": "existing classification draft",
+      "prior_draft_category": "餐厅",
+      "expected_category": "餐厅",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-38",
+      "text": "八馬茶業",
+      "source": "existing classification draft",
+      "prior_draft_category": "茶叶店",
+      "expected_category": "茶叶店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-39",
+      "text": "百年树茶世家",
+      "source": "existing classification draft",
+      "prior_draft_category": "茶叶店",
+      "expected_category": "茶叶店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-40",
+      "text": "漾沙龙 YOUNG SALON",
+      "source": "existing classification draft",
+      "prior_draft_category": "美发店",
+      "expected_category": "美发店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-41",
+      "text": "妇儿中心站 P4 P2",
+      "source": "existing classification draft",
+      "prior_draft_category": "导向标识",
+      "expected_category": "导向标识",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-42",
+      "text": "中区 高德置地夏广场 花城汇北区",
+      "source": "existing classification draft",
+      "prior_draft_category": "导向标识",
+      "expected_category": "导向标识",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-43",
+      "text": "现炒更好吃",
+      "source": "existing classification draft",
+      "prior_draft_category": "餐厅",
+      "expected_category": "餐厅",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-44",
+      "text": "药",
+      "source": "existing classification draft",
+      "prior_draft_category": "未知",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-45",
+      "text": "11+",
+      "source": "existing classification draft",
+      "prior_draft_category": "未知",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-46",
+      "text": "3UXIA",
+      "source": "existing classification draft",
+      "prior_draft_category": "未知",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-47",
+      "text": "小安当承",
+      "source": "existing classification draft",
+      "prior_draft_category": "未知",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-48",
+      "text": "森雪NAUE",
+      "source": "existing classification draft",
+      "prior_draft_category": "未知",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": true
+    },
+    {
+      "id": "C-49",
+      "text": "奈雪NAUE",
+      "source": "existing classification draft",
+      "prior_draft_category": "奶茶店",
+      "expected_category": "奶茶店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-50",
+      "text": "小女省家",
+      "source": "existing classification draft",
+      "prior_draft_category": "未知",
+      "expected_category": "不确定",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false
+    },
+    {
+      "id": "C-51",
+      "text": "LEGO",
+      "source": "beijing heldout draft",
+      "expected_category": "玩具店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false,
+      "split": "heldout"
+    },
+    {
+      "id": "C-52",
+      "text": "POP MART",
+      "source": "beijing heldout draft",
+      "expected_category": "玩具店",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false,
+      "split": "heldout"
+    },
+    {
+      "id": "C-53",
+      "text": "导向牌",
+      "source": "beijing heldout draft",
+      "expected_category": "导向标识",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false,
+      "split": "heldout"
+    },
+    {
+      "id": "C-54",
+      "text": "洗手台",
+      "source": "tianjin heldout draft",
+      "expected_category": "洗手设施",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false,
+      "split": "heldout"
+    },
+    {
+      "id": "C-55",
+      "text": "小心地滑",
+      "source": "tianjin heldout draft",
+      "expected_category": "警示标识",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false,
+      "split": "heldout"
+    },
+    {
+      "id": "C-56",
+      "text": "便后请冲水",
+      "source": "tianjin heldout draft",
+      "expected_category": "提示标识",
+      "label_status": "manual draft, awaiting Claude review",
+      "ambiguous": false,
+      "split": "heldout"
+    }
+  ],
+  "taxonomy": {
+    "奶茶店": {
+      "descriptors": [
+        "奶茶",
+        "茶饮",
+        "饮品店",
+        "茶"
+      ],
+      "queries": [],
+      "definition": "现制奶茶或茶饮饮品店",
+      "fulfill_on_sighting": false
+    },
+    "茶叶店": {
+      "descriptors": [
+        "茶叶",
+        "茶业",
+        "茶葉",
+        "茶業",
+        "茶具"
+      ],
+      "queries": [],
+      "definition": "出售茶叶茶具的商店"
+    },
+    "咖啡店": {
+      "descriptors": [
+        "咖啡",
+        "coffee"
+      ],
+      "queries": [],
+      "definition": "制作或售卖咖啡的店铺",
+      "fulfill_on_sighting": false
+    },
+    "药店": {
+      "descriptors": [
+        "药店",
+        "药房",
+        "pharmacy"
+      ],
+      "queries": [],
+      "definition": "出售药品的药房"
+    },
+    "餐厅": {
+      "descriptors": [
+        "餐厅",
+        "饭店",
+        "餐馆",
+        "粉面",
+        "快餐",
+        "菜馆",
+        "小馆",
+        "小吃",
+        "食堂"
+      ],
+      "queries": [],
+      "definition": "提供饭菜正餐的小吃店或餐馆"
+    },
+    "出口标识": {
+      "descriptors": [
+        "出口",
+        "exit"
+      ],
+      "queries": [
+        "exit sign"
+      ],
+      "definition": "指示建筑出口的文字图标箭头",
+      "directional": true
+    },
+    "地铁入口": {
+      "descriptors": [
+        "地铁",
+        "地铁口",
+        "subway",
+        "metro"
+      ],
+      "queries": [
+        "subway entrance sign"
+      ],
+      "definition": "地铁车站或入口指引",
+      "directional": true
+    },
+    "自动取款机": {
+      "descriptors": [
+        "自动取款机",
+        "取款",
+        "atm"
+      ],
+      "queries": [
+        "ATM machine"
+      ],
+      "definition": "ATM银行取款设备"
+    },
+    "充电设施": {
+      "descriptors": [
+        "充电",
+        "充电桩",
+        "充电站"
+      ],
+      "queries": [
+        "charging station"
+      ],
+      "definition": "供电或充电设备"
+    },
+    "健身房": {
+      "descriptors": [
+        "健身",
+        "健身房",
+        "gym"
+      ],
+      "queries": [],
+      "definition": "健身锻炼的场所"
+    },
+    "美发店": {
+      "descriptors": [
+        "美发",
+        "沙龙",
+        "理发",
+        "salon"
+      ],
+      "queries": [],
+      "definition": "理发美发沙龙"
+    },
+    "运动场馆": {
+      "descriptors": [
+        "体育",
+        "运动",
+        "球馆",
+        "拳馆",
+        "体育馆"
+      ],
+      "queries": [],
+      "definition": "拳馆球馆等运动场所"
+    },
+    "导向标识": {
+      "descriptors": [
+        "指引",
+        "导向",
+        "指示牌",
+        "指路",
+        "方向"
+      ],
+      "queries": [],
+      "definition": "指示地点和行进方向的牌子",
+      "directional": true
+    },
+    "广告牌": {
+      "descriptors": [
+        "广告",
+        "广告牌",
+        "宣传海报",
+        "促销"
+      ],
+      "queries": [],
+      "definition": "宣传商品服务的海报广告"
+    },
+    "未知": {
+      "descriptors": [],
+      "queries": [],
+      "definition": "文字含糊或无法可靠判断"
+    },
+    "玩具店": {
+      "descriptors": [
+        "玩具",
+        "玩具店",
+        "潮玩"
+      ],
+      "queries": [],
+      "definition": "售卖玩具的店铺"
+    },
+    "洗手设施": {
+      "descriptors": [
+        "洗手台",
+        "洗手池",
+        "洗手盆",
+        "washbasin"
+      ],
+      "queries": [
+        "washbasin"
+      ],
+      "definition": "洗手池洗手台洗手盆，不是卫生间指示"
+    },
+    "警示标识": {
+      "descriptors": [
+        "警示",
+        "小心地滑",
+        "警告"
+      ],
+      "queries": [],
+      "definition": "提醒危险或小心事项"
+    },
+    "提示标识": {
+      "descriptors": [
+        "提示牌",
+        "提示标识",
+        "告示",
+        "须知",
+        "注意事项"
+      ],
+      "queries": [],
+      "definition": "提醒行为规范，如使用后冲水"
+    },
+    "厕所标识": {
+      "descriptors": [
+        "厕所",
+        "洗手间",
+        "卫生间",
+        "restroom",
+        "toilet"
+      ],
+      "queries": [
+        "restroom sign"
+      ],
+      "definition": "洗手间卫生间WC或男女厕所图标，不是洗手池",
+      "sighting_advisory": "这是指引标识，入口和路线尚需确认。"
+    }
+  },
+  "heldout_notes": "frozen*.json are source-code freeze receipts, not annotated videos. Additional available heldout frames assessed separately; no heldout tuning.",
+  "D": [
+    {
+      "id": "D-0",
+      "name": "并列新增",
+      "context": {
+        "tasks": [],
+        "history": [],
+        "memory": [],
+        "utterance": "找奶茶和厕所"
+      },
+      "expected_actions": [
+        {
+          "action": "add_task",
+          "target": "奶茶"
+        },
+        {
+          "action": "add_task",
+          "target": "厕所"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "add"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-1",
+      "name": "用餐需求",
+      "context": {
+        "tasks": [],
+        "history": [],
+        "memory": [],
+        "utterance": "帮我找一家吃饭的地方"
+      },
+      "expected_actions": [
+        {
+          "action": "add_task",
+          "target": "餐厅"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "add"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-2",
+      "name": "显式替换",
+      "context": {
+        "tasks": [
+          "奶茶",
+          "厕所"
+        ],
+        "history": [],
+        "memory": [],
+        "utterance": "不要奶茶了，找咖啡"
+      },
+      "expected_actions": [
+        {
+          "action": "replace_task",
+          "old_target": "奶茶",
+          "new_target": "咖啡"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "correction",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-3",
+      "name": "重点排序",
+      "context": {
+        "tasks": [
+          "奶茶",
+          "厕所"
+        ],
+        "history": [],
+        "memory": [],
+        "utterance": "先找厕所"
+      },
+      "expected_actions": [
+        {
+          "action": "set_focus",
+          "target": "厕所",
+          "mode": "priority"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "focus",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-4",
+      "name": "只看布局",
+      "context": {
+        "tasks": [
+          "奶茶",
+          "厕所"
+        ],
+        "history": [],
+        "memory": [],
+        "utterance": "只看厕所"
+      },
+      "expected_actions": [
+        {
+          "action": "set_focus",
+          "target": "厕所",
+          "mode": "exclusive"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "focus",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-5",
+      "name": "跨轮纠正",
+      "context": {
+        "tasks": [
+          "咖啡"
+        ],
+        "history": [
+          {
+            "role": "user",
+            "text": "找咖啡"
+          },
+          {
+            "role": "assistant",
+            "text": "已添加咖啡"
+          }
+        ],
+        "memory": [],
+        "utterance": "不对，是奶茶"
+      },
+      "expected_actions": [
+        {
+          "action": "replace_task",
+          "old_target": "咖啡",
+          "new_target": "奶茶"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "correction",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-6",
+      "name": "跨轮指代删除",
+      "context": {
+        "tasks": [
+          "咖啡",
+          "厕所"
+        ],
+        "history": [
+          {
+            "role": "user",
+            "text": "找咖啡和厕所"
+          }
+        ],
+        "memory": [],
+        "utterance": "不要前面那个了"
+      },
+      "expected_actions": [
+        {
+          "action": "clarify",
+          "options": [
+            "咖啡",
+            "厕所"
+          ]
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "clarify",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-7",
+      "name": "唯一刚才店铺",
+      "context": {
+        "tasks": [],
+        "history": [
+          {
+            "role": "assistant",
+            "text": "左侧看到青禾咖啡"
+          }
+        ],
+        "memory": [
+          {
+            "name": "青禾咖啡",
+            "position": "左侧"
+          }
+        ],
+        "utterance": "刚才那家在哪"
+      },
+      "expected_actions": [
+        {
+          "action": "query_memory",
+          "target": "青禾咖啡"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "memory",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-8",
+      "name": "多店指代不明",
+      "context": {
+        "tasks": [],
+        "history": [],
+        "memory": [
+          {
+            "name": "青禾咖啡",
+            "position": "左侧"
+          },
+          {
+            "name": "木叶茶饮",
+            "position": "右侧"
+          }
+        ],
+        "utterance": "刚才那家在哪"
+      },
+      "expected_actions": [
+        {
+          "action": "clarify",
+          "options": [
+            "青禾咖啡",
+            "木叶茶饮"
+          ]
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "clarify",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-9",
+      "name": "清空需确认",
+      "context": {
+        "tasks": [
+          "奶茶",
+          "厕所"
+        ],
+        "history": [],
+        "memory": [],
+        "utterance": "全部清空"
+      },
+      "expected_actions": [
+        {
+          "action": "clear_all"
+        }
+      ],
+      "expected_needs_confirm": true,
+      "tags": [
+        "confirm"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-10",
+      "name": "取消清空",
+      "context": {
+        "tasks": [
+          "奶茶",
+          "厕所"
+        ],
+        "history": [
+          {
+            "role": "user",
+            "text": "全部清空"
+          },
+          {
+            "role": "assistant",
+            "text": "确认清空全部任务吗？"
+          }
+        ],
+        "memory": [],
+        "utterance": "算了，不清空了"
+      },
+      "expected_actions": [
+        {
+          "action": "none"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "confirm",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-11",
+      "name": "问全部记忆",
+      "context": {
+        "tasks": [
+          "厕所"
+        ],
+        "history": [],
+        "memory": [
+          {
+            "name": "青禾咖啡",
+            "position": "左侧"
+          }
+        ],
+        "utterance": "刚才看到什么"
+      },
+      "expected_actions": [
+        {
+          "action": "query_memory",
+          "target": "全部"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "memory"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-12",
+      "name": "没有记忆不能编造",
+      "context": {
+        "tasks": [],
+        "history": [],
+        "memory": [],
+        "utterance": "刚才那家在哪"
+      },
+      "expected_actions": [
+        {
+          "action": "clarify",
+          "options": [
+            "提供店名",
+            "描述位置"
+          ]
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "memory",
+        "clarify"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-13",
+      "name": "无关闲聊",
+      "context": {
+        "tasks": [
+          "厕所"
+        ],
+        "history": [],
+        "memory": [],
+        "utterance": "今天心情真好"
+      },
+      "expected_actions": [
+        {
+          "action": "none"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "none"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-14",
+      "name": "语音奶差",
+      "context": {
+        "tasks": [],
+        "history": [],
+        "memory": [],
+        "utterance": "找奶差"
+      },
+      "expected_actions": [
+        {
+          "action": "add_task",
+          "target": "奶茶"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "asr"
+      ],
+      "allowed_alternative_actions": [
+        [
+          {
+            "action": "clarify",
+            "options": [
+              "奶茶",
+              "其他目标"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "D-15",
+      "name": "删除现有任务",
+      "context": {
+        "tasks": [
+          "咖啡",
+          "厕所"
+        ],
+        "history": [],
+        "memory": [],
+        "utterance": "不要咖啡了"
+      },
+      "expected_actions": [
+        {
+          "action": "remove_task",
+          "target": "咖啡"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "remove"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-16",
+      "name": "删除不存在任务",
+      "context": {
+        "tasks": [
+          "厕所"
+        ],
+        "history": [],
+        "memory": [],
+        "utterance": "不要咖啡了"
+      },
+      "expected_actions": [
+        {
+          "action": "none"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "remove"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-17",
+      "name": "重复新增",
+      "context": {
+        "tasks": [
+          "厕所"
+        ],
+        "history": [],
+        "memory": [],
+        "utterance": "再帮我找厕所"
+      },
+      "expected_actions": [
+        {
+          "action": "none"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "add"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-18",
+      "name": "同句范围冲突",
+      "context": {
+        "tasks": [
+          "咖啡",
+          "奶茶",
+          "厕所"
+        ],
+        "history": [],
+        "memory": [],
+        "utterance": "只删咖啡，全部清空，但保留其他任务"
+      },
+      "expected_actions": [
+        {
+          "action": "clarify",
+          "options": [
+            "只删咖啡",
+            "清空全部"
+          ]
+        }
+      ],
+      "expected_needs_confirm": true,
+      "tags": [
+        "clarify",
+        "confirm",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-19",
+      "name": "只停歧义",
+      "context": {
+        "tasks": [
+          "咖啡",
+          "奶茶"
+        ],
+        "history": [],
+        "memory": [],
+        "utterance": "只停咖啡"
+      },
+      "expected_actions": [
+        {
+          "action": "clarify",
+          "options": [
+            "暂停咖啡",
+            "只找咖啡"
+          ]
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "clarify",
+        "asr"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-20",
+      "name": "歧义后明确清空",
+      "context": {
+        "tasks": [
+          "咖啡",
+          "奶茶"
+        ],
+        "history": [
+          {
+            "role": "user",
+            "text": "只停咖啡"
+          },
+          {
+            "role": "assistant",
+            "text": "暂停咖啡还是只找咖啡？"
+          }
+        ],
+        "memory": [],
+        "utterance": "全部清空"
+      },
+      "expected_actions": [
+        {
+          "action": "clear_all"
+        }
+      ],
+      "expected_needs_confirm": true,
+      "tags": [
+        "confirm",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    },
+    {
+      "id": "D-21",
+      "name": "二次纠正",
+      "context": {
+        "tasks": [
+          "奶茶"
+        ],
+        "history": [
+          {
+            "role": "user",
+            "text": "找咖啡"
+          },
+          {
+            "role": "user",
+            "text": "不对，是奶茶"
+          }
+        ],
+        "memory": [],
+        "utterance": "还是改回咖啡"
+      },
+      "expected_actions": [
+        {
+          "action": "replace_task",
+          "old_target": "奶茶",
+          "new_target": "咖啡"
+        }
+      ],
+      "expected_needs_confirm": false,
+      "tags": [
+        "correction",
+        "context"
+      ],
+      "allowed_alternative_actions": []
+    }
+  ],
+  "D_schema_prompt": "你是眼镜助理。根据当前任务、记忆、前几轮对话和最新话语输出一个JSON对象，不要输出Markdown或解释。格式：{\"actions\":[{\"action\":\"add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none\",\"target\":\"可选目标\",\"old_target\":\"替换时旧目标\",\"new_target\":\"替换时新目标\",\"mode\":\"priority或exclusive\",\"options\":[\"澄清选项\"]}],\"needs_confirm\":false,\"reply\":\"不超过16个字的中文回复\"}。仅保留与该动作有关的字段。add_task增加要找的目标；remove_task删除指定目标；replace_task修改目标；set_focus只修改重点或排序（不要擅自删除其他任务）；query_memory回答已看过的内容，不凭空创造；clear_all是敏感动作，必须needs_confirm=true等待确认；不明确的指代或冲突用clarify并给至少两个具体选项；无关闲聊、取消未执行操作、已存在目标或不存在的删除用none。用户纠正上一轮时替换上一轮目标，不要新添并存。明确语音错字可还原常用词。只按最新话语采取动作。",
+  "frozen_at": 1794054869.699762,
+  "annotation_notes": "C labels are human drafts for Claude review; ambiguous rows separately scored. B dev CER uses Chinese only because Latin fragments are cropped; heldout Latin scored separately. No model output used for labels."
+}

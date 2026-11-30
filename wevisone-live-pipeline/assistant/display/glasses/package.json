@@ -1,0 +1,13 @@
+{
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": "24.18.0",
+    "npm": "11.16.0"
+  },
+  "name": "iris.personal.liveassistant",
+  "packageManager": "npm@11.16.0",
+  "private": true,
+  "type": "commonjs",
+  "version": "1.0.0"
+}

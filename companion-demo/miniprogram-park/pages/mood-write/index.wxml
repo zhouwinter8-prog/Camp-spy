@@ -1,0 +1,57 @@
+<nav-bar title="写日记" />
+<view class="page write-page">
+  <!-- 手记纸：铺满屏幕的圆角大卡 -->
+  <view class="card paper">
+    <text class="date-line">{{dateLine}}</text>
+    <text class="muted location-line">{{location}} · {{weather}}</text>
+
+    <!-- 标题：单行输入，默认提示「新日记」 -->
+    <input
+      class="title-input"
+      value="{{title}}"
+      maxlength="24"
+      placeholder="新日记"
+      placeholder-style="color:#c2c4ae;font-weight:700;font-size:44rpx;"
+      bindinput="onTitleInput"
+    />
+
+    <view class="mood-hint">
+      <text class="muted tiny">今天的心情是…（点一个，可不选）</text>
+    </view>
+    <!-- 心情胶囊：自动换行，再点同一项取消 -->
+    <view class="mood-row">
+      <view
+        wx:for="{{moods}}"
+        wx:key="key"
+        class="mood-pill"
+        style="background-color:{{item.bg}};border-color:{{item.border}};"
+        data-key="{{item.key}}"
+        bindtap="onMoodTap"
+      >
+        <text class="mood-emoji">{{item.emoji}}</text>
+        <text class="mood-label" style="color:{{item.fg}};">{{item.label}}</text>
+      </view>
+    </view>
+
+    <!-- 正文：固定高度区域，字数在右下角 -->
+    <view class="content-block">
+      <textarea
+        class="content-input"
+        value="{{content}}"
+        maxlength="500"
+        placeholder="{{contentPlaceholder}}"
+        placeholder-style="color:#c2c4ae;font-size:32rpx;line-height:52rpx;"
+        show-confirm-bar="{{false}}"
+        disable-default-padding="{{true}}"
+        bindinput="onContentInput"
+      />
+      <view class="row end">
+        <text class="muted tiny count-text">{{contentLength}}/500</text>
+      </view>
+    </view>
+
+    <view class="btn-primary save-btn" bindtap="submit">
+      <text>保存这篇日记</text>
+    </view>
+  </view>
+</view>

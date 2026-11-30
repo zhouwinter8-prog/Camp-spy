@@ -1,0 +1,65 @@
+{
+  "method": "逐帧查看原图标注；以下框仅用于事后评估，不参与检测或候选生成。人工粗框待Claude复核。",
+  "restroom_boxes_1920": {
+    "26.5": [
+      1062,
+      236,
+      1113,
+      271
+    ],
+    "27.0": [
+      1077,
+      211,
+      1133,
+      250
+    ],
+    "27.5": [
+      1094,
+      190,
+      1152,
+      228
+    ],
+    "28.0": [
+      1124,
+      157,
+      1187,
+      200
+    ],
+    "28.5": [
+      1156,
+      120,
+      1226,
+      167
+    ],
+    "29.0": [
+      1214,
+      76,
+      1288,
+      127
+    ]
+  },
+  "draft_issue": "原草稿厕所框在关键帧偏向牌子上方；未修改共享草稿。",
+  "reviewed_sources": [
+    "evidence-2-review-26.5.jpg",
+    "evidence-2-review-27.0.jpg",
+    "evidence-2-review-27.5.jpg",
+    "evidence-2-review-28.0.jpg",
+    "evidence-2-review-28.5.jpg",
+    "evidence-2-review-29.0.jpg",
+    "evidence-4-detector-contact.jpg",
+    "evidence-4-negative-detections.jpg",
+    "evidence-4-native-contact.jpg",
+    "annotated-restroom-4-27.5.jpg"
+  ],
+  "original_detector_review": "整帧和单词外扩候选均未框住实际男女图标；红框主要落在中区、P字、其他箭头或店招广告。",
+  "all_original_keyframes_reviewed": true,
+  "classification_labels": "初标，尚未经过协调Claude复核",
+  "original_2_vs_4": "183条原始检测记录的帧/路线/出框数相同，全部检测坐标最大差0.000367像素；2核关键帧与4核出框联系表交叉核对",
+  "negative_detection_review": {
+    "mall@4": "楼层数字6，非厕所",
+    "airport@2": "出口/行人指引，非厕所",
+    "airport@3": "出口/行人指引，非厕所",
+    "airport@9": "交通接驳指引，非厕所"
+  },
+  "native_review": "4核联系表逐帧核对：27.5、28、28.5秒框住包含图标的整牌，均未精确定位男女图标；2/4核几何统计均为精定位0/6、粗包含3/6。"
+}

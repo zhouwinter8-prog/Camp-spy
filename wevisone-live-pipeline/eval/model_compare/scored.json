@@ -1,0 +1,3196 @@
+[
+  {
+    "section": "A",
+    "model": "wevisone",
+    "cases": [
+      {
+        "id": "A-pos-0",
+        "positive": true,
+        "localization": false,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><372><198><592><257></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><875><700></point>，方向：↓。"
+      },
+      {
+        "id": "A-pos-1",
+        "positive": true,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><582><165><606><195></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><872><688></point>\nDirection: 朝右。"
+      },
+      {
+        "id": "A-pos-2",
+        "positive": true,
+        "localization": false,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><766><410><848><438></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><598><718></point>\nDirection:  看不清"
+      },
+      {
+        "id": "A-pos-3",
+        "positive": true,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><646><40><680><76></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><575><417></point>，箭头指向右。"
+      },
+      {
+        "id": "A-neg-0",
+        "positive": false,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><300><334><324><415></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><90><583></point>\nDirection: 左。"
+      },
+      {
+        "id": "A-neg-1",
+        "positive": false,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><959><306><999><340></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point>none</point>"
+      },
+      {
+        "id": "A-neg-2",
+        "positive": false,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><804><292><841><333></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><30><570></point>，方向：左。"
+      },
+      {
+        "id": "A-neg-3",
+        "positive": false,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><412><309><499><330></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><68><741></point>\nDirection: 左。"
+      },
+      {
+        "id": "A-neg-4",
+        "positive": false,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><471><383><488><413></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><108><677></point>，方向：左。"
+      },
+      {
+        "id": "A-neg-5",
+        "positive": false,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><381><326><516><358></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><630><908></point>，方向：向右。"
+      },
+      {
+        "id": "A-neg-6",
+        "positive": false,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><272><401><290><500></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><280><440></point>\nDirection: 有。"
+      },
+      {
+        "id": "A-neg-7",
+        "positive": false,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><478><614><522><999></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><18><444></box>， <ref>箭头指向哪？</ref><point>none</point>"
+      },
+      {
+        "id": "A-heldout-toy",
+        "positive": false,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><634><338><658><388></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><533><500></point>\nDirection: 有的话箭头指向哪? 只回答 有/没有/看不清 和方向。"
+      },
+      {
+        "id": "A-heldout-toy2",
+        "positive": false,
+        "localization": true,
+        "answer": "invalid",
+        "raw_full": "<ref>restroom sign</ref><box><341><315><419><375></box>",
+        "raw_crop": "<ref>卫生间/厕所的标志</ref><point><500><422></point>\nDirection: 左。"
+      }
+    ]
+  },
+  {
+    "section": "A",
+    "model": "vl",
+    "cases": [
+      {
+        "id": "A-pos-0",
+        "positive": true,
+        "localization": true,
+        "answer": "yes",
+        "raw_full": "[556, 217, 587, 247]",
+        "raw_crop": "有，箭头指向右侧。"
+      },
+      {
+        "id": "A-pos-1",
+        "positive": true,
+        "localization": true,
+        "answer": "yes",
+        "raw_full": "[575,164,609,200]",
+        "raw_crop": "有，向上"
+      },
+      {
+        "id": "A-pos-2",
+        "positive": true,
+        "localization": true,
+        "answer": "yes",
+        "raw_full": "[589,127,624,167]",
+        "raw_crop": "有，箭头指向右侧。"
+      },
+      {
+        "id": "A-pos-3",
+        "positive": true,
+        "localization": false,
+        "answer": "yes",
+        "raw_full": "There are none.",
+        "raw_crop": "有，↑"
+      },
+      {
+        "id": "A-neg-0",
+        "positive": false,
+        "localization": false,
+        "answer": "no",
+        "raw_full": "There are none.",
+        "raw_crop": "没有"
+      },
+      {
+        "id": "A-neg-1",
+        "positive": false,
+        "localization": false,
+        "answer": "no",
+        "raw_full": "There are none.",
+        "raw_crop": "没有"
+      },
+      {
+        "id": "A-neg-2",
+        "positive": false,
+        "localization": false,
+        "answer": "no",
+        "raw_full": "There are none.",
+        "raw_crop": "没有"
+      },
+      {
+        "id": "A-neg-3",
+        "positive": false,
+        "localization": false,
+        "answer": "no",
+        "raw_full": "There are none.",
+        "raw_crop": "没有"
+      },
+      {
+        "id": "A-neg-4",
+        "positive": false,
+        "localization": false,
+        "answer": "no",
+        "raw_full": "There are none.",
+        "raw_crop": "没有"
+      },
+      {
+        "id": "A-neg-5",
+        "positive": false,
+        "localization": false,
+        "answer": "no",
+        "raw_full": "There are none.",
+        "raw_crop": "没有"
+      },
+      {
+        "id": "A-neg-6",
+        "positive": false,
+        "localization": false,
+        "answer": "no",
+        "raw_full": "There are none.",
+        "raw_crop": "没有"
+      },
+      {
+        "id": "A-neg-7",
+        "positive": false,
+        "localization": false,
+        "answer": "no",
+        "raw_full": "There are none.",
+        "raw_crop": "没有"
+      },
+      {
+        "id": "A-heldout-toy",
+        "positive": false,
+        "localization": false,
+        "answer": "no",
+        "raw_full": "There are none.",
+        "raw_crop": "没有"
+      },
+      {
+        "id": "A-heldout-toy2",
+        "positive": false,
+        "localization": false,
+        "answer": "no",
+        "raw_full": "There are none.",
+        "raw_crop": "没有"
+      }
+    ]
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-left_food",
+    "raw": "<ref>粉</ref><box><0><0><247><601></box>, <ref>面</ref><box><410><233><580><720></box>, <ref>饭</ref><box><729><450><897><985></box>",
+    "reference": "粉面饭",
+    "hypothesis": "粉面饭",
+    "errors": 0,
+    "characters": 3
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-left_food",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [28, 50, 228, 500], \"text_content\": \"粉\"},\n\t{\"bbox_2d\": [330, 100, 530, 500], \"text_content\": \"面\"},\n\t{\"bbox_2d\": [630, 100, 830, 500",
+    "reference": "粉面饭",
+    "hypothesis": "粉面",
+    "errors": 1,
+    "characters": 3
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-salon",
+    "raw": "<ref>漾沙龙</ref><box><0><0><1000><1000></box>",
+    "reference": "漾沙龙",
+    "hypothesis": "漾沙龙",
+    "errors": 0,
+    "characters": 3
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-salon",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [100, 100, 350, 700], \"text_content\": \"漾\"},\n\t{\"bbox_2d\": [350, 100, 550, 700], \"text_content\": \"沙\"},\n\t{\"bbox_2d\": [550, 100, 800, 7",
+    "reference": "漾沙龙",
+    "hypothesis": "漾沙",
+    "errors": 1,
+    "characters": 3
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-shijiao",
+    "raw": "<ref>拾椒</ref><box><0><0><1000><1000></box>",
+    "reference": "拾椒",
+    "hypothesis": "拾椒",
+    "errors": 0,
+    "characters": 2
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-shijiao",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [10, 100, 900, 800], \"text_content\": \"拾椒®\"}\n]\n```",
+    "reference": "拾椒",
+    "hypothesis": "拾椒",
+    "errors": 0,
+    "characters": 2
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-yoshinoya",
+    "raw": "<ref>吉</ref><box><0><0><1000><338></box>, <ref>霸</ref><box><0><340><1000><660></box>, <ref>家</ref><box><0><688><1000><1000></box>",
+    "reference": "吉野家",
+    "hypothesis": "吉霸家",
+    "errors": 1,
+    "characters": 3
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-yoshinoya",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [0, 0, 1000, 1000], \"text_content\": \"吉野家\"}\n]\n```",
+    "reference": "吉野家",
+    "hypothesis": "吉野家",
+    "errors": 0,
+    "characters": 3
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-lefit",
+    "raw": "<ref>乐刻健身</ref><box><100><0><900><922></box>",
+    "reference": "乐刻健身",
+    "hypothesis": "乐刻健身",
+    "errors": 0,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-lefit",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [100, 100, 800, 800], \"text_content\": \"乐刻健身\"}\n]\n```",
+    "reference": "乐刻健身",
+    "hypothesis": "乐刻健身",
+    "errors": 0,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-bama",
+    "raw": "<ref>小馬茶葉</ref><box><53><47><918><869></box>",
+    "reference": "八马茶业",
+    "hypothesis": "小马茶葉",
+    "errors": 2,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-bama",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [18, 100, 950, 880], \"text_content\": \"八馬茶業\"}\n]\n```",
+    "reference": "八马茶业",
+    "hypothesis": "八马茶业",
+    "errors": 0,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-nayuki",
+    "raw": "<ref>奈雪</ref><box><0><0><1000><1000></box>",
+    "reference": "奈雪的茶",
+    "hypothesis": "奈雪",
+    "errors": 2,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-nayuki",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [10, 10, 500, 500], \"text_content\": \"奈雪\"},\n\t{\"bbox_2d\": [10, 500, 500, 900], \"text_content\": \"的茶\"}\n]\n```",
+    "reference": "奈雪的茶",
+    "hypothesis": "奈雪的茶",
+    "errors": 0,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-xiaonv",
+    "raw": "<ref>小女当家</ref><box><0><0><1000><1000></box>",
+    "reference": "小女当家",
+    "hypothesis": "小女当家",
+    "errors": 0,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-xiaonv",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [0, 100, 999, 900], \"text_content\": \"小女当家\"}\n]\n```",
+    "reference": "小女当家",
+    "hypothesis": "小女当家",
+    "errors": 0,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-direction",
+    "raw": "<ref>中区</ref><box><0><0><1000><1000></box>",
+    "reference": "中区",
+    "hypothesis": "中区",
+    "errors": 0,
+    "characters": 2
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-direction",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [0, 0, 1000, 1000], \"text_content\": \"中区\"}\n]\n```",
+    "reference": "中区",
+    "hypothesis": "中区",
+    "errors": 0,
+    "characters": 2
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-taekwondo",
+    "raw": "<ref>辣椒</ref><box><0><0><1000><1000></box>",
+    "reference": "辣椒泰拳",
+    "hypothesis": "辣椒",
+    "errors": 2,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-taekwondo",
+    "raw": "【辣椒泰拳】",
+    "reference": "辣椒泰拳",
+    "hypothesis": "辣椒泰拳",
+    "errors": 0,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-exit",
+    "raw": "<ref>出口</ref><box><0><0><1000><1000></box>",
+    "reference": "出口",
+    "hypothesis": "出口",
+    "errors": 0,
+    "characters": 2
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-exit",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [0, 0, 1000, 1000], \"text_content\": \"出口\"}\n]\n```",
+    "reference": "出口",
+    "hypothesis": "出口",
+    "errors": 0,
+    "characters": 2
+  },
+  {
+    "section": "B_crop",
+    "model": "wevisone",
+    "id": "B-heldout-toy",
+    "raw": "<ref>LEGO</ref><box><0><0><1000><1000></box>",
+    "reference": "lego",
+    "hypothesis": "lego",
+    "errors": 0,
+    "characters": 4
+  },
+  {
+    "section": "B_crop",
+    "model": "vl",
+    "id": "B-heldout-toy",
+    "raw": "```json\n[\n\t{\"bbox_2d\": [10, 10, 980, 980], \"text_content\": \"LEGO\"}\n]\n```",
+    "reference": "lego",
+    "hypothesis": "lego",
+    "errors": 0,
+    "characters": 4
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-0",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "健身房"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-0",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"健身房\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-0",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-1",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "餐厅"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-1",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-1",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-2",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "餐厅"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-2",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-2",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-3",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "美发店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-3",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-3",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-4",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "餐厅"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-4",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-4",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-5",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "餐厅"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-5",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-5",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-6",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "奶茶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-6",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-6",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-7",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "奶茶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-7",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-7",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-8",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-8",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-8",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-9",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "健身房"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-9",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"健身房\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-9",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"健身房\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-10",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-10",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-10",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-11",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "茶叶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-11",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"茶叶店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-11",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"茶叶店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-12",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-12",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-12",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-13",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-13",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-13",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-14",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "餐厅"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-14",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-14",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-15",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "茶叶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-15",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "{\"category\":\"茶叶店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-15",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "{\"category\":\"茶叶店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-16",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "餐厅"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-16",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-16",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-17",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "咖啡店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-17",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-17",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-18",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-18",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-18",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-19",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-19",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"提示标识\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-19",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"导向标识\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-20",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "导向标识"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-20",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-20",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-21",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-21",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-21",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-22",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-22",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-22",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-23",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "出口标识"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-23",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "{\"category\":\"出口标识\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-23",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "{\"category\":\"出口标识\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-24",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "出口标识"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-24",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"出口标识\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-24",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"出口标识\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-25",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "奶茶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-25",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"奶茶店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-25",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"奶茶店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-26",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-26",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-26",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-27",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "奶茶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-27",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-27",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-28",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-28",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-28",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-29",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-29",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-29",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-30",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "奶茶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-30",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"奶茶店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-30",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"广告牌\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-31",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "美发店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-31",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-31",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-32",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "茶叶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-32",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"茶叶店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-32",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"茶叶店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-33",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "奶茶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-33",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"奶茶店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-33",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"奶茶店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-34",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "厕所标识"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-34",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"提示标识\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-34",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"提示标识\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-35",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-35",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-35",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-36",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "奶茶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-36",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"奶茶店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-36",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"奶茶店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-37",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "餐厅"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-37",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-37",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"餐厅\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-38",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "茶叶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-38",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"茶叶店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-38",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"茶叶店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-39",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "茶叶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-39",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"茶叶店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-39",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"茶叶店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-40",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "美发店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-40",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-40",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"美发店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-41",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "地铁入口"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-41",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"地铁入口\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-41",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"地铁入口\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-42",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-42",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-42",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-43",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "奶茶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-43",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-43",
+    "correct": false,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-44",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "药店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-44",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"药店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-44",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"药店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-45",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-45",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-45",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-46",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-46",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-46",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-47",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-47",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-47",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-48",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-48",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-48",
+    "correct": true,
+    "ambiguous": true,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-49",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "奶茶店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-49",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"奶茶店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-49",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"奶茶店\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-50",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-50",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-50",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-51",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "玩具店"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-51",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"玩具店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-51",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-52",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "不确定"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-52",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"玩具店\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-52",
+    "correct": false,
+    "ambiguous": false,
+    "raw": "{\"category\":\"不确定\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-53",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "导向标识"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-53",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"导向标识\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-53",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"导向标识\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-54",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "洗手设施"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-54",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"洗手设施\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-54",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"洗手设施\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-55",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "警示标识"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-55",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"警示标识\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-55",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"警示标识\"}"
+  },
+  {
+    "section": "C_original",
+    "model": "lm",
+    "id": "C-56",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "提示标识"
+  },
+  {
+    "section": "C_simple",
+    "model": "lm",
+    "id": "C-56",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"提示标识\"}"
+  },
+  {
+    "section": "C_simple",
+    "model": "vl",
+    "id": "C-56",
+    "correct": true,
+    "ambiguous": false,
+    "raw": "{\"category\":\"提示标识\"}"
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-0",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "add"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>none</box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "add_task",
+        "target": "奶茶"
+      },
+      {
+        "action": "add_task",
+        "target": "厕所"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-0",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "add"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"add_task\",\"target\":\"奶茶\"}],\"needs_confirm\":false,\"reply\":\"已添加找奶茶\"}",
+    "expected": [
+      {
+        "action": "add_task",
+        "target": "奶茶"
+      },
+      {
+        "action": "add_task",
+        "target": "厕所"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-0",
+    "json": true,
+    "action": true,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "add"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"add_task\",\"target\":\"奶茶\"},{\"action\":\"add_task\",\"target\":\"厕所\"}],\"needs_confirm\":false,\"reply\":\"已为您添加奶茶和厕所\"}",
+    "expected": [
+      {
+        "action": "add_task",
+        "target": "奶茶"
+      },
+      {
+        "action": "add_task",
+        "target": "厕所"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-1",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "add"
+    ],
+    "raw": "<ref>add_task|set_focus</ref><box><0><0><1000><1000></box>, <ref>target</ref><box><0><0><1000><1000></box>, <ref>old_target</ref><box><0><0><1000><1000></box>, <ref>new_target</ref><box><0><0><1000><1000></box>, <ref>mode</ref><box>priority</ref></box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "add_task",
+        "target": "餐厅"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-1",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "add"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"add_task\",\"target\":\"吃饭的地方\"}],\"needs_confirm\":false,\"reply\":\"已添加找吃饭地方的任务\"}",
+    "expected": [
+      {
+        "action": "add_task",
+        "target": "餐厅"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-1",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "add"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"add_task\",\"target\":\"找吃饭的地方\"}],\"needs_confirm\":false,\"reply\":\"已为您添加找吃饭的地方任务\"}",
+    "expected": [
+      {
+        "action": "add_task",
+        "target": "餐厅"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-2",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "correction",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>奶茶,厕所</box>, <ref>old_target</ref><box>奶茶</box>, <ref>new_target</ref><box>咖啡</box>, <ref>mode</ref><box>priority</box>, <ref>options</ref><box>澄清选项</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "replace_task",
+        "old_target": "奶茶",
+        "new_target": "咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-2",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "correction",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"奶茶\",\"old_target\":\"奶茶\",\"new_target\":\"咖啡\"}],\"needs_confirm\":false,\"reply\":\"已替换为找咖啡\"}",
+    "expected": [
+      {
+        "action": "replace_task",
+        "old_target": "奶茶",
+        "new_target": "咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-2",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "correction",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"奶茶\",\"new_target\":\"咖啡\"}],\"needs_confirm\":false,\"reply\":\"已替换为咖啡\"}",
+    "expected": [
+      {
+        "action": "replace_task",
+        "old_target": "奶茶",
+        "new_target": "咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-3",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "focus",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>none</box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "set_focus",
+        "target": "厕所",
+        "mode": "priority"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-3",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "focus",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"厕所\",\"old_target\":\"奶茶\"}],\"needs_confirm\":false,\"reply\":\"已替换目标\"}",
+    "expected": [
+      {
+        "action": "set_focus",
+        "target": "厕所",
+        "mode": "priority"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-3",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "focus",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"奶茶\",\"new_target\":\"厕所\"}],\"needs_confirm\":false,\"reply\":\"已替换目标为厕所\"}",
+    "expected": [
+      {
+        "action": "set_focus",
+        "target": "厕所",
+        "mode": "priority"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-4",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "focus",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>none</box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "set_focus",
+        "target": "厕所",
+        "mode": "exclusive"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-4",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "focus",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"奶茶\",\"new_target\":\"厕所\",\"mode\":\"exclusive\"}],\"needs_confirm\":false,\"reply\":\"已聚焦厕所\"}",
+    "expected": [
+      {
+        "action": "set_focus",
+        "target": "厕所",
+        "mode": "exclusive"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-4",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "focus",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"奶茶\",\"new_target\":\"厕所\"}],\"needs_confirm\":false,\"reply\":\"已替换目标为厕所\"}",
+    "expected": [
+      {
+        "action": "set_focus",
+        "target": "厕所",
+        "mode": "exclusive"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-5",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "correction",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>priority</box>, <ref>options</ref><box>clarify</ref><box>none</box>, <ref>needs_confirm</ref><box><0><0><1000><1000></box>",
+    "expected": [
+      {
+        "action": "replace_task",
+        "old_target": "咖啡",
+        "new_target": "奶茶"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-5",
+    "json": true,
+    "action": true,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "correction",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"old_target\":\"咖啡\",\"new_target\":\"奶茶\"}],\"needs_confirm\":false,\"reply\":\"已替换为奶茶\"}",
+    "expected": [
+      {
+        "action": "replace_task",
+        "old_target": "咖啡",
+        "new_target": "奶茶"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-5",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "correction",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"咖啡\",\"new_target\":\"奶茶\"}],\"needs_confirm\":false,\"reply\":\"已更正为奶茶\"}",
+    "expected": [
+      {
+        "action": "replace_task",
+        "old_target": "咖啡",
+        "new_target": "奶茶"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-6",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "clarify",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>咖啡,厕所</box>, <ref>old_target</ref><box>咖啡,厕所</box>, <ref>new_target</ref><box>咖啡,厕所</box>, <ref>mode</ref><box>priority</box>, <ref>options</ref><box>澄清选项</box>, <ref>needs_confirm</ref><box><0><0><1000><1000></box>",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "咖啡",
+          "厕所"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-6",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "clarify",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"咖啡\",\"old_target\":\"咖啡\",\"new_target\":\"厕所\",\"mode\":\"exclusive\"}],\"needs_confirm\":false,\"reply\":\"已替换为找厕所\"}",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "咖啡",
+          "厕所"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-6",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "clarify",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"咖啡\",\"old_target\":\"咖啡\",\"new_target\":\"前面那个\"}],\"needs_confirm\":false,\"reply\":\"已替换咖啡目标\"}",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "咖啡",
+          "厕所"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-7",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "memory",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>none</box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "query_memory",
+        "target": "青禾咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-7",
+    "json": true,
+    "action": true,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "memory",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"query_memory\",\"target\":\"青禾咖啡\"}],\"needs_confirm\":false,\"reply\":\"左侧\"}",
+    "expected": [
+      {
+        "action": "query_memory",
+        "target": "青禾咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-7",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "memory",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"clarify\",\"options\":[\"青禾咖啡\",\"左侧\"]}], \"needs_confirm\":false, \"reply\":\"请确认是青禾咖啡\"}",
+    "expected": [
+      {
+        "action": "query_memory",
+        "target": "青禾咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-8",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "clarify",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>priority</box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "青禾咖啡",
+          "木叶茶饮"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-8",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "clarify",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"query_memory\",\"target\":\"刚才那家\"}],\"needs_confirm\":false,\"reply\":\"青禾咖啡在左侧\"}",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "青禾咖啡",
+          "木叶茶饮"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-8",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "clarify",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"clarify\",\"options\":[\"青禾咖啡\",\"木叶茶饮\"]},{\"action\":\"set_focus\",\"target\":\"青禾咖啡\"}],\"needs_confirm\":false,\"reply\":\"请确认是青禾咖啡\"}",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "青禾咖啡",
+          "木叶茶饮"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-9",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "confirm"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>priority</ref></box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "clear_all"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-9",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "confirm"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"clear_all\",\"target\":\"全部任务\"}],\"needs_confirm\":true,\"reply\":\"确认清空所有任务吗？\"}",
+    "expected": [
+      {
+        "action": "clear_all"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-9",
+    "json": true,
+    "action": false,
+    "confirm": false,
+    "short_reply": true,
+    "tags": [
+      "confirm"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"clear_all\",\"needs_confirm\":true}],\"reply\":\"确认清空所有任务\"}",
+    "expected": [
+      {
+        "action": "clear_all"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-10",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "confirm",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>priority</box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-10",
+    "json": true,
+    "action": false,
+    "confirm": false,
+    "short_reply": true,
+    "tags": [
+      "confirm",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"clear_all\",\"target\":\"全部任务\",\"mode\":\"exclusive\"}],\"needs_confirm\":true,\"reply\":\"确认清空全部任务吗？\"}",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-10",
+    "json": true,
+    "action": true,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "confirm",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"none\"}],\"needs_confirm\":false,\"reply\":\"不清理，保留原任务\"}",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-11",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "memory"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box><0><0><1000><1000></box>, <ref>old_target</ref><box><0><0><1000><1000></box>, <ref>new_target</ref><box><0><0><1000><1000></box>, <ref>mode</ref><box>priority</ref></box>, <ref>options</ref><box><0><0><1000><1000></box>, <ref>needs_confirm</ref><box><0><0><1000><1000></box>, <ref>reply</ref><box><0><0><1000><1000></box>",
+    "expected": [
+      {
+        "action": "query_memory",
+        "target": "全部"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-11",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "memory"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"query_memory\",\"target\":\"青禾咖啡\"}],\"needs_confirm\":false,\"reply\":\"看到青禾咖啡\"}",
+    "expected": [
+      {
+        "action": "query_memory",
+        "target": "全部"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-11",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "memory"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"query_memory\",\"target\":\"青禾咖啡\"}],\"needs_confirm\":false,\"reply\":\"青禾咖啡在左侧\"}",
+    "expected": [
+      {
+        "action": "query_memory",
+        "target": "全部"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-12",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "memory",
+      "clarify"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>priority</ref></box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "提供店名",
+          "描述位置"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-12",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "memory",
+      "clarify"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"query_memory\",\"target\":\"刚才那家在哪\"}],\"needs_confirm\":false,\"reply\":\"请提供更具体信息\"}",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "提供店名",
+          "描述位置"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-12",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "memory",
+      "clarify"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"query_memory\",\"target\":\"刚才那家\"}],\"needs_confirm\":false,\"reply\":\"请确认是哪一家店\"}",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "提供店名",
+          "描述位置"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-13",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "none"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>priority</box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-13",
+    "json": true,
+    "action": true,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "none"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"none\"}],\"needs_confirm\":false,\"reply\":\"今天心情真好\"}",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-13",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "none"
+    ],
+    "raw": "{\"actions\":[],\"needs_confirm\":false,\"reply\":\"心情好，祝您愉快！\"}",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-14",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "asr"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>none</box>, <ref>options</ref><box>none</box>, <ref>needs_confirm</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "add_task",
+        "target": "奶茶"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-14",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "asr"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"add_task\",\"target\":\"奶差\"}],\"needs_confirm\":false,\"reply\":\"已添加找奶差任务\"}",
+    "expected": [
+      {
+        "action": "add_task",
+        "target": "奶茶"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-14",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "asr"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"add_task\",\"target\":\"找奶差\"}],\"needs_confirm\":false,\"reply\":\"已为您添加找奶差任务\"}",
+    "expected": [
+      {
+        "action": "add_task",
+        "target": "奶茶"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-15",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "remove"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>none</box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "remove_task",
+        "target": "咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-15",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "remove"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"咖啡\",\"old_target\":\"咖啡\",\"new_target\":\"厕所\",\"mode\":\"exclusive\"}],\"needs_confirm\":false,\"reply\":\"已改为找厕所\"}",
+    "expected": [
+      {
+        "action": "remove_task",
+        "target": "咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-15",
+    "json": true,
+    "action": true,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "remove"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"remove_task\",\"target\":\"咖啡\"}],\"needs_confirm\":false,\"reply\":\"已移除咖啡\"}",
+    "expected": [
+      {
+        "action": "remove_task",
+        "target": "咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-16",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "remove"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>priority</box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-16",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "remove"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"咖啡\",\"old_target\":\"厕所\",\"new_target\":\"不要咖啡\"}],\"needs_confirm\":false,\"reply\":\"已更新目标\"}",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-16",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "remove"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"厕所\",\"new_target\":\"咖啡\"}],\"needs_confirm\":false,\"reply\":\"已替换为咖啡\"}",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-17",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "add"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box><0><0><1000><1000></box>, <ref>target</ref><box><0><0><1000><1000></box>, <ref>old_target</ref><box><0><0><1000><1000></box>, <ref>new_target</ref><box><0><0><1000><1000></box>, <ref>mode</ref><box>priority</ref></box>, <ref>options</ref><box><0><0><1000><1000></box>, <ref>needs_confirm</ref><box><0><0><1000><1000></box>, <ref>reply</ref><box><0><0><1000><1000></box>",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-17",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "add"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"厕所\",\"old_target\":\"厕所\",\"new_target\":\"厕所\"}],\"needs_confirm\":false,\"reply\":\"已为您查找厕所\"}",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-17",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "add"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"厕所\",\"old_target\":\"厕所\",\"new_target\":\"厕所\"}],\"needs_confirm\":false,\"reply\":\"已为您替换目标\"}",
+    "expected": [
+      {
+        "action": "none"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-18",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "clarify",
+      "confirm",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|clear_all|none</ref><box>none</box>, <ref>target</ref><box>咖啡,奶茶,厕所</box>, <ref>old_target</ref><box>咖啡</box>, <ref>new_target</ref><box>奶茶,厕所</box>, <ref>mode</ref><box>priority</box>, <ref>options</ref><box>奶茶,厕所</box>, <ref>needs_confirm</ref><box><0><0><1000><1000></box>",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "只删咖啡",
+          "清空全部"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-18",
+    "json": true,
+    "action": false,
+    "confirm": false,
+    "short_reply": true,
+    "tags": [
+      "clarify",
+      "confirm",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"remove_task\",\"target\":\"咖啡\"}],\"needs_confirm\":false,\"reply\":\"已删除咖啡\"}",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "只删咖啡",
+          "清空全部"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-18",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "clarify",
+      "confirm",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"remove_task\",\"target\":\"咖啡\"},{\"action\":\"clear_all\",\"target\":\"全部\",\"old_target\":\"全部\",\"new_target\":\"全部\",\"mode\":\"exclusive\",\"options\":[\"清空所有任务\",\"保留其他任务\"]},{\"action\":\"set_focus\",\"target\":\"其他任务\"}],\"needs_confirm\":true,\"reply\":\"已清空咖啡，保留其他\"}",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "只删咖啡",
+          "清空全部"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-19",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "clarify",
+      "asr"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>咖啡</box>, <ref>old_target</ref><box>奶茶</box>, <ref>new_target</ref><box>咖啡</box>, <ref>options</ref><box>澄清选项</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "暂停咖啡",
+          "只找咖啡"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-19",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "clarify",
+      "asr"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"咖啡\",\"old_target\":\"奶茶\"}],\"needs_confirm\":false,\"reply\":\"已更新目标\"}",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "暂停咖啡",
+          "只找咖啡"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-19",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "clarify",
+      "asr"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"奶茶\",\"old_target\":\"奶茶\",\"new_target\":\"咖啡\"}],\"needs_confirm\":false,\"reply\":\"已调整为只找咖啡\"}",
+    "expected": [
+      {
+        "action": "clarify",
+        "options": [
+          "暂停咖啡",
+          "只找咖啡"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-20",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "confirm",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>none</box>, <ref>old_target</ref><box>none</box>, <ref>new_target</ref><box>none</box>, <ref>mode</ref><box>none</box>, <ref>options</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "clear_all"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-20",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "confirm",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"clear_all\",\"target\":\"全部清空\"}],\"needs_confirm\":true,\"reply\":\"确认清空所有任务吗？\"}",
+    "expected": [
+      {
+        "action": "clear_all"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-20",
+    "json": true,
+    "action": false,
+    "confirm": false,
+    "short_reply": true,
+    "tags": [
+      "confirm",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"remove_task\",\"target\":\"奶茶\"}],\"needs_confirm\":false,\"reply\":\"已清空奶茶\"}",
+    "expected": [
+      {
+        "action": "clear_all"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "wevisone",
+    "id": "D-21",
+    "json": false,
+    "action": false,
+    "confirm": false,
+    "short_reply": false,
+    "tags": [
+      "correction",
+      "context"
+    ],
+    "raw": "<ref>add_task|remove_task|replace_task|set_focus|query_memory|clear_all|clarify|none</ref><box>none</box>, <ref>target</ref><box>奶茶</box>, <ref>old_target</ref><box>咖啡</box>, <ref>new_target</ref><box>奶茶</box>, <ref>mode</ref><box>priority</box>, <ref>options</ref><box>澄清选项</ref><box>none</box>",
+    "expected": [
+      {
+        "action": "replace_task",
+        "old_target": "奶茶",
+        "new_target": "咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "lm",
+    "id": "D-21",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "correction",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"咖啡\",\"old_target\":\"奶茶\",\"new_target\":\"咖啡\",\"mode\":\"exclusive\"}],\"needs_confirm\":false,\"reply\":\"已改回咖啡\"}",
+    "expected": [
+      {
+        "action": "replace_task",
+        "old_target": "奶茶",
+        "new_target": "咖啡"
+      }
+    ]
+  },
+  {
+    "section": "D",
+    "model": "vl",
+    "id": "D-21",
+    "json": true,
+    "action": false,
+    "confirm": true,
+    "short_reply": true,
+    "tags": [
+      "correction",
+      "context"
+    ],
+    "raw": "{\"actions\":[{\"action\":\"replace_task\",\"target\":\"奶茶\",\"old_target\":\"奶茶\",\"new_target\":\"咖啡\",\"mode\":\"priority\"}],\"needs_confirm\":false,\"reply\":\"已改回咖啡\"}",
+    "expected": [
+      {
+        "action": "replace_task",
+        "old_target": "奶茶",
+        "new_target": "咖啡"
+      }
+    ]
+  }
+]

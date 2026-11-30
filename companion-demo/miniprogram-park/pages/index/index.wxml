@@ -1,0 +1,61 @@
+<view class="page home-page">
+  <!-- 标题行 -->
+  <view class="between header-row">
+    <text class="page-title header-title">今天也一起加油呀</text>
+    <view class="avatar-wrap" bindtap="goProfile">
+      <image class="avatar-img" src="{{avatar}}" mode="aspectFill"/>
+    </view>
+  </view>
+
+  <text class="page-subtitle">{{nickname}} 🍃</text>
+
+  <!-- 今日状态标签 -->
+  <view class="row status-tag">
+    <view class="status-dot"></view>
+    <text class="muted">今日状态</text>
+  </view>
+
+  <!-- 三列数据 -->
+  <view class="stats-row">
+    <view class="stat-col">
+      <text class="stat-value">{{companionDays}}</text>
+      <text class="stat-label">连续陪伴（天）</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-col">
+      <text class="stat-value">{{monthCount}}/10</text>
+      <text class="stat-label">本月日记</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-col">
+      <text class="stat-value">{{moodText}}</text>
+      <text class="stat-label">还没记心情</text>
+    </view>
+  </view>
+
+  <!-- 写日记 -->
+  <view class="write-btn" bindtap="goMoodWrite">
+    <text class="write-btn-text">✏️ 写日记</text>
+  </view>
+
+  <!-- 2x2 探索卡片 -->
+  <view class="explore-grid">
+    <view
+      class="explore-card"
+      wx:for="{{exploreItems}}"
+      wx:key="key"
+      data-path="{{item.path}}"
+      bindtap="goExplore"
+    >
+      <image class="explore-img" src="{{item.image}}" mode="aspectFill"/>
+      <text class="explore-title">{{item.title}}</text>
+      <text class="explore-subtitle">{{item.subtitle}}</text>
+      <view class="row explore-go">
+        <text class="explore-go-text">去完成</text>
+        <text class="explore-go-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tab-spacer"></view>
+</view>

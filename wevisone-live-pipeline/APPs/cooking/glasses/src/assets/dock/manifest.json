@@ -1,0 +1,30 @@
+{
+  "width": 128,
+  "height": 24,
+  "frameWidth": 32,
+  "frameHeight": 24,
+  "columns": 4,
+  "rows": 1,
+  "fps": 8,
+  "color": "green-only-rgba",
+  "pixelUnit": 1,
+  "icons": {
+    "cut": {
+      "file": "cut.png",
+      "label": "备菜"
+    },
+    "fry": {
+      "file": "fry.png",
+      "label": "下锅"
+    },
+    "season": {
+      "file": "season.png",
+      "label": "调味"
+    },
+    "serve": {
+      "file": "serve.png",
+      "label": "装盘"
+    }
+  },
+  "provenance": "Original procedural pixel artwork from cooking/art/build_dock.py"
+}

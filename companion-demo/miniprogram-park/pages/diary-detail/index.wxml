@@ -1,0 +1,86 @@
+<nav-bar title="日记详情" />
+<view class="page detail-page">
+  <!-- 日记不存在（已删除） -->
+  <view wx:if="{{notFound}}" class="card empty-card">
+    <text class="muted">这篇日记已删除或不存在</text>
+  </view>
+
+  <!-- 查看态 -->
+  <block wx:elif="{{!editing}}">
+    <view class="card paper">
+      <text class="date-line">{{dateText}}</text>
+
+      <view wx:if="{{viewMoodKey}}" class="row gap-sm mood-line">
+        <text class="mood-emoji-big">{{moodEmoji}}</text>
+        <text class="mood-name">{{moodLabel}}</text>
+      </view>
+
+      <text wx:if="{{title}}" class="view-title">{{title}}</text>
+      <text wx:if="{{content}}" class="view-content">{{content}}</text>
+      <text wx:else class="muted small view-content">（只记了一个心情）</text>
+    </view>
+
+    <view class="btn-row">
+      <view class="btn-edit" bindtap="openEdit"><text>编辑</text></view>
+      <view class="btn-delete {{confirmDelete ? 'confirming' : ''}}" bindtap="remove">
+        <text>{{confirmDelete ? '确认删除？' : '删除'}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 编辑态 -->
+  <block wx:else>
+    <view class="card paper">
+      <text class="date-line">{{dateText}}</text>
+
+      <input
+        class="title-input"
+        value="{{editTitle}}"
+        maxlength="24"
+        placeholder="标题（可不填）"
+        placeholder-style="color:#c2c4ae;font-weight:700;font-size:44rpx;"
+        bindinput="onTitleInput"
+      />
+
+      <view class="mood-hint">
+        <text class="muted tiny">此刻的心情是…（可不选）</text>
+      </view>
+      <view class="mood-row">
+        <view
+          wx:for="{{moods}}"
+          wx:key="key"
+          class="mood-pill"
+          style="background-color:{{item.bg}};border-color:{{item.border}};"
+          data-key="{{item.key}}"
+          bindtap="onMoodTap"
+        >
+          <text class="mood-emoji">{{item.emoji}}</text>
+          <text class="mood-label" style="color:{{item.fg}};">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="content-block">
+        <textarea
+          class="content-input"
+          value="{{editContent}}"
+          maxlength="500"
+          placeholder="写下此刻的感受…"
+          placeholder-style="color:#c2c4ae;font-size:32rpx;line-height:52rpx;"
+          show-confirm-bar="{{false}}"
+          disable-default-padding="{{true}}"
+          bindinput="onContentInput"
+        />
+        <view class="row end">
+          <text class="muted tiny count-text">{{editContentLength}}/500</text>
+        </view>
+      </view>
+
+      <view class="btn-primary save-btn" bindtap="save">
+        <text>保存修改</text>
+      </view>
+      <view class="cancel-btn" bindtap="cancelEdit"><text>取消</text></view>
+    </view>
+  </block>
+
+  <view class="tab-spacer"></view>
+</view>

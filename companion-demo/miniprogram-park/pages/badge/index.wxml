@@ -1,0 +1,19 @@
+<nav-bar title="我的徽章" />
+<view class="page badge-page">
+  <text class="page-title">我的徽章墙</text>
+  <text class="page-subtitle">{{countText}}</text>
+
+  <!-- 两列等宽网格 -->
+  <view class="badge-grid">
+    <view wx:for="{{badges}}" wx:key="key" class="badge-card">
+      <view class="badge-circle" style="background-color:{{item.circleBg}}">
+        <text class="badge-emoji" style="filter:{{item.iconFilter}}">{{item.icon}}</text>
+      </view>
+      <text class="badge-name">{{item.name}}</text>
+      <text class="badge-desc">{{item.desc}}</text>
+      <view class="badge-pill" style="background-color:{{item.pillBg}}">
+        <text class="badge-pill-text" style="color:{{item.pillColor}}">{{item.pillText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

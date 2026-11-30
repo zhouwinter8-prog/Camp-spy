@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    { "id": "psydial", "title": "PsyDial", "purpose": "long conversation continuity", "source": "https://github.com/qiuhuachuan/PsyDial" },
+    { "id": "2606.10380", "title": "CRADLE-Dialogue", "purpose": "turn-level Alert–Confirm crisis detection", "source": "https://arxiv.org/abs/2606.10380", "engineeringFitSubjective": 8 },
+    { "id": "companion-demo", "title": "小伴", "purpose": "companion prototype" }
+  ],
+  "edges": [
+    { "from": "psydial", "to": "companion-demo", "relation": "informs continuity evaluation" },
+    { "from": "2606.10380", "to": "companion-demo", "relation": "informs risk schema and evaluation; specialized weights not loaded" },
+    { "from": "2606.10380", "to": "psydial", "relation": "complements dialogue support with crisis timing detection" }
+  ]
+}

@@ -1,0 +1,81 @@
+aliyun-python-sdk-core==2.16.1
+aliyun-python-sdk-kms==2.16.5
+antlr4-python3-runtime==4.9.3
+audioread==3.1.0
+certifi==2025.11.12
+cffi==2.0.0
+charset-normalizer==3.4.4
+chattts==0.2.5
+cloudpickle==3.1.3
+colorama==0.4.6
+crcmod==1.7
+cryptography==50.0.2
+decorator==5.3.1
+einops @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/einops-0.8.1-py3-none-any.whl#sha256=919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737
+einx @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/einx-0.3.0-py3-none-any.whl#sha256=367d62bab8dbb8c4937308512abb6f746cc0920990589892ba0d281356d39345
+encodec==0.1.1
+filelock @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/filelock-3.17.0-py3-none-any.whl#sha256=533dc2f7ba78dc2f0f531fc6c4940addf7b70a481e269a5a3b93be94ffbe8338
+frozendict==2.4.6
+fsspec @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/fsspec-2025.3.0-py3-none-any.whl#sha256=efb87af3efa9103f94ca91a7f8cb7a4df91af9f74fc106c9c7ea0efd7277c1b3
+funasr==1.4.14
+huggingface-hub @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/huggingface_hub-0.25.2-py3-none-any.whl#sha256=1897caf88ce7f97fe0110603d8f66ac264e3ba6accdf30cd66cc0fed5282ad25
+hydra-core==1.3.8
+idna==3.11
+jaconv==0.5.0
+jamo==0.4.1
+jieba==0.42.1
+Jinja2 @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/jinja2-3.1.6-py3-none-any.whl#sha256=85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67
+jmespath==1.1.0
+joblib==1.6.0
+kaldiio==2.18.1
+lazy-loader==0.6
+librosa==0.11.0
+llvmlite @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/llvmlite-0.44.0-cp312-cp312-win_amd64.whl#sha256=eae7e2d4ca8f88f89d315b48c6b741dcb925d6a1042da694aa16ab3dd4cbd3a1
+MarkupSafe==3.0.3
+modelscope==1.40.3
+modelscope-hub==0.7.1
+mpmath==1.3.0
+msgpack==1.2.4
+narwhals==2.29.0
+networkx @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/networkx-3.4.2-py3-none-any.whl#sha256=df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f
+numba @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/numba-0.61.2-cp312-cp312-win_amd64.whl#sha256=97cf4f12c728cf77c9c1d7c23707e4d8fb4632b46275f8f3397de33e5877af18
+numpy==1.26.4
+omegaconf==2.3.1
+oss2==2.19.1
+packaging @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/packaging-24.2-py3-none-any.whl#sha256=09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759
+platformdirs==4.14.8
+pooch==1.9.0
+protobuf==7.36.2
+pybase16384 @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/pybase16384-0.3.9-cp312-cp312-win_amd64.whl#sha256=5cdb8b605a6cc329e1a0abb434745b3228517f8a5d9a6ce5637b12111e1faf29
+pycparser==3.12
+pycryptodome==4.5.0
+pynndescent==0.7.0
+PyYAML @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/PyYAML-6.0.2-cp312-cp312-win_amd64.whl#sha256=7e7401d0de89a9a855c839bc697c079a4af81cf878373abd7dc625847d25cbd8
+RapidFuzz==3.14.6
+regex @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/regex-2024.11.6-cp312-cp312-win_amd64.whl#sha256=a93c194e2df18f7d264092dc8539b8ffb86b45b899ab976aa15d48214138e81b
+requests @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/requests-2.32.3-py3-none-any.whl#sha256=70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6
+safetensors @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/safetensors-0.5.3-cp38-abi3-win_amd64.whl#sha256=836cbbc320b47e80acd40e44c8682db0e8ad7123209f69b093def21ec7cafd11
+scikit-learn==1.9.1
+scipy @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/scipy-1.14.1-cp312-cp312-win_amd64.whl#sha256=2ff38e22128e6c03ff73b6bb0f85f897d2362f8c052e3b8ad00532198fbdae3f
+sentencepiece==0.2.3
+setuptools==78.1.0
+six==1.17.0
+soundfile==0.14.0
+soxr==1.1.0
+sympy @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/sympy-1.13.1-py3-none-any.whl#sha256=db36cdc64bf61b9b24578b6f7bab1ecdd2452cf008f34faa33776680c26d66f8
+tensorboardX==2.6.5
+threadpoolctl==3.8.0
+tiktoken==0.14.0
+tokenizers @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/tokenizers-0.19.1-cp312-none-win_amd64.whl#sha256=b70bfbe3a82d3e3fb2a5e9b22a39f8d1740c96c68b6ace0086b39074f08ab89a
+torch @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/torch-2.6.0%2Bcu124-cp312-cp312-win_amd64.whl#sha256=3313061c1fec4c7310cf47944e84513dcd27b6173b72a349bb7ca68d0ee6e9c0
+torch-complex==0.4.4
+torchaudio @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/torchaudio-2.6.0%2Bcu124-cp312-cp312-win_amd64.whl#sha256=004ff6bcee0ac78747253c09db67d281add4308a9b87a7bf1769da5914998639
+tqdm @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/tqdm-4.67.1-py3-none-any.whl#sha256=26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2
+transformers==4.44.2
+typing_extensions @ file:///D:/junction%E9%BB%91%E5%AE%A2%E6%9D%BE/companion-demo/data/chattts-wheel/typing_extensions-4.12.2-py3-none-any.whl#sha256=04e5ca0351e0f3f85c6853954072df659d0d13fac324d0072316b67d7794700d
+umap-learn==0.5.12
+urllib3==2.5.0
+vector-quantize-pytorch==1.19.1
+vocos==0.1.0
+websockets==17.4
+wheel==0.45.1

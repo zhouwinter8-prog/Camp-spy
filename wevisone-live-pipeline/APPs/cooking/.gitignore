@@ -1,0 +1,9 @@
+.runtime/
+glasses/dist/
+glasses/node_modules/
+__pycache__/
+tests/__pycache__/
+.playwright-cli/
+output/
+glasses/.playwright-cli/
+glasses/output/

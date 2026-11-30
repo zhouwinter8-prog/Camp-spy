@@ -1,0 +1,2 @@
+# Optional local CPU speech dependency. No API key or cloud inference.
+faster-whisper==1.2.1

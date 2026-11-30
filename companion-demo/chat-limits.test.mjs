@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';
+import {createChatQuota,positiveLimit,QUOTA_MESSAGE} from './chat-limits.mjs';
+test('daily reservations persist across connections and reset at Shanghai midnight',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'xiaoj-quota-'));const file=join(dir,'test.sqlite');let db=new DatabaseSync(file);let now=new Date('2026-11-23T15:59:00Z');
+ try{let quota=createChatQuota(db,{daily:2,now:()=>now});assert.equal(quota.reserve().remaining,1);db.close();db=new DatabaseSync(file);quota=createChatQuota(db,{daily:2,now:()=>now});assert.equal(quota.reserve().remaining,0);assert.equal(quota.reserve().allowed,false);now=new Date('2026-11-23T16:00:00Z');assert.equal(quota.reserve().allowed,true);}finally{db.close();rmSync(dir,{recursive:true});}
+});
+test('separate user databases have independent quotas and invalid limits cannot disable limits',()=>{const a=new DatabaseSync(':memory:'),b=new DatabaseSync(':memory:');try{const first=createChatQuota(a,{daily:1});assert.equal(first.reserve().allowed,true);assert.equal(first.reserve().allowed,false);assert.equal(createChatQuota(b,{daily:1}).reserve().allowed,true);for(const n of [0,-1,'bad',Infinity])assert.equal(positiveLimit(n,30),30);assert.equal(QUOTA_MESSAGE,'今天的聊天额度用完了，日记和小目标仍可使用。');}finally{a.close();b.close();}});

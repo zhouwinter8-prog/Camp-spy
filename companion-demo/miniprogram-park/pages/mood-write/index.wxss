@@ -1,0 +1,79 @@
+.write-page { padding-top: 24rpx; }
+
+.paper {
+  padding: 48rpx 40rpx 56rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 6rpx 48rpx rgba(85, 116, 58, 0.12);
+}
+
+.date-line {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #33402a;
+  line-height: 1.3;
+}
+.location-line {
+  display: block;
+  font-size: 26rpx;
+  margin-top: 8rpx;
+}
+
+.title-input {
+  width: 100%;
+  height: 88rpx;
+  margin-top: 24rpx;
+  padding: 0;
+  background: transparent;
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 88rpx;
+  color: #33402a;
+}
+
+.mood-hint { margin-top: 24rpx; }
+.mood-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 16rpx;
+  width: 100%;
+}
+.mood-pill {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  border-width: 2rpx;
+  border-style: solid;
+  box-sizing: border-box;
+}
+.mood-emoji { font-size: 28rpx; line-height: 1.4; }
+.mood-label { font-size: 28rpx; line-height: 1.4; }
+
+.content-block {
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #e6e3d3;
+  width: 100%;
+}
+.content-input {
+  width: 100%;
+  height: 360rpx;
+  padding: 0;
+  background: transparent;
+  font-size: 32rpx;
+  line-height: 52rpx;
+  color: #33402a;
+}
+.end { justify-content: flex-end; }
+.count-text { margin-top: 16rpx; }
+
+.save-btn {
+  margin-top: 48rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+}

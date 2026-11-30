@@ -1,0 +1,104 @@
+.record-head { align-items: flex-start; }
+.record-head .page-subtitle { max-width: 460rpx; }
+
+.progress-wrap {
+  width: 180rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 8rpx;
+}
+.progress-text { font-size: 36rpx; font-weight: 700; color: #4a6b32; line-height: 1.2; }
+.progress-track {
+  width: 100%;
+  height: 14rpx;
+  border-radius: 999rpx;
+  background: #e8efd9;
+  overflow: hidden;
+  margin: 12rpx 0 8rpx;
+}
+.progress-fill { height: 100%; border-radius: 999rpx; background: #4a6b32; }
+
+.calendar-card { margin-top: 32rpx; border-radius: 32rpx; }
+.calendar-month { font-size: 34rpx; font-weight: 700; color: #2f3626; }
+.week-hint { display: block; margin-top: 28rpx; }
+.week-row { display: flex; flex-direction: row; margin-top: 16rpx; }
+.week-cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 0 12rpx;
+  border-radius: 20rpx;
+  position: relative;
+}
+.week-cell.picked { background: #f0ead6; }
+.week-label { font-size: 24rpx; color: #6b7361; }
+.week-label.on { color: #4a6b32; font-weight: 700; }
+.week-day { font-size: 30rpx; font-weight: 700; color: #2f3626; margin-top: 6rpx; }
+.week-dot { margin-top: 10rpx; width: 14rpx; height: 14rpx; }
+.today-mark { color: #4a6b32; margin-top: 2rpx; }
+.summary { display: block; margin-top: 20rpx; line-height: 1.6; }
+
+.detail-title { margin-bottom: 0; }
+.empty-note { display: block; margin-top: 20rpx; line-height: 1.7; }
+/* 日记卡片：固定尺寸，三行结构（标题 / 心情 / 正文预览） */
+.diary-item {
+  margin-top: 24rpx;
+  border-radius: 24rpx;
+  width: 100%;
+  height: 240rpx;
+  padding: 28rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+}
+.diary-title {
+  display: block;
+  width: 100%;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2f3626;
+  line-height: 1.4;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.diary-title.no-title { color: #a4a991; font-weight: 500; }
+.diary-mood-line { margin-top: 12rpx; }
+.diary-emoji { font-size: 28rpx; }
+.mood-label { font-size: 26rpx; color: #4a6b32; }
+.diary-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  width: 100%;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #6b7361;
+  overflow: hidden;
+}
+
+.primary-block {
+  background: #4a6b32;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 32rpx;
+}
+.primary-block text { color: #ffffff; font-size: 34rpx; font-weight: 700; }
+.ghost-block {
+  background: #e8efd9;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-top: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.moss-text { color: #4a6b32; font-size: 32rpx; font-weight: 700; }

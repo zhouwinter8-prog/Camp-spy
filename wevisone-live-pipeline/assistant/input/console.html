@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>随行助手 · 手机端</title>
+<style>body{max-width:980px;margin:24px auto;padding:16px;background:#111820;color:#e4f2ed;font:17px/1.7 system-ui}video,img{width:100%;max-width:640px;background:#000}button,input{font:inherit;padding:8px;margin:4px}pre{white-space:pre-wrap;font-size:14px;color:#a2bdb0}.row{display:flex;flex-wrap:wrap;gap:20px}#answer{color:#7fffb3}label{display:block}</style>
+<h1>随行助手</h1><p>视频作为眼镜摄像头输入，Modal 暂代手机推理。结果在官方 IrisView 眼镜窗口中显示。</p>
+<div class="row"><section><video id="video" controls playsinline muted src="/source.mp4"></video><label>选择视频 <input type="file" id="file" accept="video/*"></label><button id="start">开始输入</button><button id="pause">暂停输入</button><p id="capture">尚未输入视频</p></section><section><img id="preview" alt="当前眼镜输入画面"><p id="description"></p></section></div>
+<form id="form"><input id="text" placeholder="帮我留意厕所标识和奶茶店" size="35"><button>发送</button></form><button data-text="帮我留意厕所标识">找厕所标识</button><button data-text="我想喝奶茶">想喝奶茶</button><button data-text="刚才看到什么？">查询记忆</button><button data-text="还有什么没办完？">查看待办</button>
+<p id="answer"></p><pre id="state"></pre><button id="stop">结束本次推理</button>
+<script>
+const $=id=>document.getElementById(id),v=$('video'),canvas=document.createElement('canvas');let capture=false,busy=false,url;
+async function command(text){const r=await fetch('/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});$('answer').textContent=(await r.json()).reply}
+$('file').onchange=()=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL($('file').files[0]);v.src=url};
+$('start').onclick=async()=>{await v.play();capture=true};$('pause').onclick=()=>{capture=false;v.pause()};
+$('form').onsubmit=e=>{e.preventDefault();command($('text').value)};document.querySelectorAll('[data-text]').forEach(b=>b.onclick=()=>command(b.dataset.text));
+$('stop').onclick=()=>{capture=false;v.pause();fetch('/stop',{method:'POST',body:'{}'})};
+setInterval(async()=>{if(!capture||busy||v.paused||v.ended||!v.videoWidth)return;busy=true;try{canvas.width=Math.min(960,v.videoWidth);canvas.height=Math.round(v.videoHeight*canvas.width/v.videoWidth);canvas.getContext('2d').drawImage(v,0,0,canvas.width,canvas.height);const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.85));const r=await fetch('/frame',{method:'POST',headers:{'Content-Type':'image/jpeg','X-Source-Time':String(v.currentTime)},body:blob});if(!r.ok)throw Error(await r.text());$('capture').textContent=`输入中 · ${v.currentTime.toFixed(1)} 秒`}catch(e){capture=false;$('capture').textContent=String(e)}finally{busy=false}},500);
+setInterval(async()=>{try{const s=await(await fetch('/state')).json();$('description').textContent=s.description;$('state').textContent=JSON.stringify(s,null,2);if(s.latest_frame)$('preview').src='/frame.png?n='+s.latest_frame;if(s.reply)$('answer').textContent=s.reply}catch{}},1000);
+</script></html>

@@ -1,0 +1,7 @@
+[
+ {"id":"probe_nayuki","text":"奈雪的茶","human_label":"奶茶店","view":null},
+ {"id":"probe_bama","text":"八马茶业","human_label":"茶叶店","view":null},
+ {"id":"probe_yoshinoya","text":"吉野家","human_label":"餐厅","view":null},
+ {"id":"probe_shijiao","text":"拾椒","human_label":"餐厅","view":null},
+ {"id":"probe_xiaonv","text":"小女当家","human_label":"餐厅","view":null}
+]

@@ -1,0 +1,101 @@
+{
+  "width": 600,
+  "height": 260,
+  "format": "RGBA PNG",
+  "palette": "green channel only; red and blue are zero",
+  "camera": "orthographic fixed, all frames and overlays share coordinates",
+  "scene_frames": [
+    "idle",
+    "pepper-prep",
+    "pepper-cook",
+    "meat-cook",
+    "pepper-finish",
+    "tomato-prep",
+    "egg-cook",
+    "tomato-cook",
+    "tomato-finish",
+    "soup-prep",
+    "soup-boil",
+    "soup-finish",
+    "served",
+    "tomato-served",
+    "soup-served"
+  ],
+  "base": "base.png",
+  "overlays": {
+    "knife": {
+      "file": "knife.png",
+      "motion": "vertical 0..9 px; prep only",
+      "width": 28,
+      "height": 34,
+      "bounds": {
+        "x": 168.75,
+        "y": 56.3855,
+        "width": 43.75,
+        "height": 53.253
+      }
+    },
+    "spatula": {
+      "file": "spatula.png",
+      "motion": "x +/- 7 px, y +/- 3 px; fry only",
+      "width": 51,
+      "height": 27,
+      "bounds": {
+        "x": 275.0,
+        "y": 90.8434,
+        "width": 79.6875,
+        "height": 42.2892
+      }
+    },
+    "steam": {
+      "file": "steam.png",
+      "motion": "rise 0..13 px, opacity 0.35..0.85; fry only",
+      "width": 34,
+      "height": 35,
+      "bounds": {
+        "x": 320.3125,
+        "y": 65.7831,
+        "width": 53.125,
+        "height": 54.8193
+      }
+    },
+    "steamSoup": {
+      "file": "steam-soup.png",
+      "motion": "rise 0..13 px, opacity 0.35..0.85; soup only",
+      "width": 33,
+      "height": 34,
+      "bounds": {
+        "x": 423.4375,
+        "y": 89.2771,
+        "width": 51.5625,
+        "height": 53.253
+      }
+    }
+  },
+  "composition": "Draw one scene texture scaled to logical 600x260. Place cropped overlays at their bounds in that logical coordinate system; scale all bounds uniformly with the scene. Load only the current scene texture; release previous scene resources. Never infer cooking completion from animation.",
+  "source": "cooking/art/build_kitchen.py",
+  "anchors": {
+    "fry": {
+      "x": 342,
+      "y": 124
+    },
+    "soup": {
+      "x": 448,
+      "y": 140
+    },
+    "board": {
+      "x": 187,
+      "y": 101
+    }
+  },
+  "textureWidth": 384,
+  "textureHeight": 166,
+  "plate": {
+    "file": "plate.png",
+    "width": 96,
+    "height": 64,
+    "purpose": "repeat one per requested serving"
+  },
+  "decodedBytesPerPixel": 2,
+  "activeTextureBudgetBytes": 149058
+}

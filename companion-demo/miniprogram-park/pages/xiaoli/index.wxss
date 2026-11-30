@@ -1,0 +1,202 @@
+.xiaoli-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0 28rpx;
+}
+
+.xiaoli-head {
+  height: 96rpx;
+  flex-shrink: 0;
+}
+.head-placeholder { width: 96rpx; }
+.head-title { font-size: 36rpx; font-weight: 700; color: #2f3626; }
+.head-setting { padding: 12rpx 0 12rpx 24rpx; }
+.head-setting text { font-size: 28rpx; color: #4a6b32; }
+
+.chat-scroll {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* 空态 */
+.empty-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx 40rpx;
+}
+.empty-ring {
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 50%;
+  background: #4a6b32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.empty-avatar {
+  width: 170rpx;
+  height: 170rpx;
+  border-radius: 50%;
+  display: block;
+}
+.empty-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2f3626;
+  margin-top: 40rpx;
+}
+.guide-wrap { width: 100%; margin-top: 36rpx; }
+.guide-line { font-size: 26rpx; color: #6b7361; line-height: 2; display: block; }
+
+/* 消息 */
+.msg-list { padding: 28rpx 0; }
+.msg-row { display: flex; margin-bottom: 28rpx; }
+.msg-row.user { justify-content: flex-end; }
+.msg-row.agent { justify-content: flex-start; }
+.msg-bubble {
+  max-width: 75%;
+  border-radius: 32rpx;
+  padding: 20rpx 28rpx;
+}
+.msg-bubble.user { background: #4a6b32; }
+.msg-bubble.agent { background: #ffffff; box-shadow: 0 4rpx 20rpx rgba(74, 107, 50, 0.06); }
+.msg-text { font-size: 28rpx; line-height: 1.7; display: block; }
+.msg-text.user { color: #ffffff; }
+.msg-text.agent { color: #2f3626; }
+.msg-action {
+  margin-top: 20rpx;
+  background: #e8efd9;
+  border-radius: 999rpx;
+  padding: 12rpx 28rpx;
+}
+.msg-action-text { font-size: 26rpx; color: #385224; text-align: center; display: block; }
+.msg-anchor { height: 2rpx; }
+
+/* 图片消息 */
+.msg-image {
+  width: 360rpx;
+  max-width: 100%;
+  border-radius: 20rpx;
+  display: block;
+}
+/* 文件消息 */
+.msg-file {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+  min-width: 320rpx;
+  max-width: 420rpx;
+}
+.msg-file-icon { font-size: 48rpx; }
+.msg-file-info { display: flex; flex-direction: column; min-width: 0; }
+.msg-file-name {
+  font-size: 28rpx;
+  color: #2f3626;
+  line-height: 1.4;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 320rpx;
+}
+.msg-file-size { font-size: 22rpx; color: #8a8f7e; margin-top: 4rpx; }
+.msg-bubble.user .msg-file-name { color: #ffffff; }
+.msg-bubble.user .msg-file-size { color: #e8efd9; }
+/* 语音消息 */
+.msg-voice {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 240rpx;
+}
+.msg-voice-icon { font-size: 26rpx; }
+.msg-bubble.user .msg-voice-icon { color: #ffffff; }
+.msg-bubble.agent .msg-voice-icon { color: #4a6b32; }
+.voice-wave { display: flex; flex-direction: row; align-items: center; gap: 4rpx; flex: 1; }
+.wave-bar {
+  width: 6rpx;
+  height: 20rpx;
+  border-radius: 4rpx;
+  background: #8a8f7e;
+}
+.msg-bubble.user .wave-bar { background: #e8efd9; }
+.msg-voice.playing .wave-bar { animation: wave-pulse 0.8s ease-in-out infinite; }
+.wave-bar:nth-child(2) { animation-delay: 0.1s; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s; }
+.wave-bar:nth-child(5) { animation-delay: 0.4s; }
+@keyframes wave-pulse {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.8); }
+}
+.msg-voice-dur { font-size: 24rpx; color: #8a8f7e; }
+.msg-bubble.user .msg-voice-dur { color: #e8efd9; }
+
+/* 快捷胶囊 */
+.quick-scroll { width: 100%; flex-shrink: 0; }
+.quick-inner { display: inline-flex; flex-direction: row; gap: 16rpx; padding: 16rpx 0 8rpx; }
+.quick-pill {
+  background: #e8efd9;
+  border-radius: 999rpx;
+  padding: 12rpx 36rpx;
+  flex-shrink: 0;
+}
+.quick-pill text { font-size: 26rpx; color: #2f3626; }
+
+/* 底部输入栏 */
+.input-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 12rpx 0 28rpx;
+  flex-shrink: 0;
+}
+.input-plus {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.input-plus text { font-size: 44rpx; color: #33402a; line-height: 1; }
+.input-box {
+  flex: 1;
+  height: 88rpx;
+  background: #ffffff;
+  border-radius: 999rpx;
+  padding: 0 20rpx 0 28rpx;
+  display: flex;
+  align-items: center;
+}
+.input-field { flex: 1; font-size: 28rpx; color: #2f3626; min-width: 0; }
+
+/* 输入框右侧：微信官方风格麦克风图标（PNG，录音中变红） */
+.input-voice {
+  width: 72rpx;
+  height: 72rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mic-img {
+  width: 44rpx;
+  height: 44rpx;
+  display: block;
+}
+.input-ph { color: #8a8f7e; }
+.send-btn {
+  background: #4a6b32;
+  color: #ffffff;
+  border-radius: 999rpx;
+  padding: 18rpx 30rpx;
+  flex-shrink: 0;
+}
+.send-btn text { font-size: 28rpx; color: #ffffff; }

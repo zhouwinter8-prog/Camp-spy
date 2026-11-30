@@ -1,0 +1,22 @@
+{
+  "frozen_at": 1794014256.0950077,
+  "basis": "development caches only; no second-round held-out inference",
+  "sha256": {
+    "tracking.py": "068e13906d07f5d1617e21538a217a4cd070a081b1cb20c33b42e9ed3f0f6668",
+    "scheduling.py": "a059e674ca44cf47754489bfd9f2b005d040382d9884098fd2217a21011d0ee2",
+    "intents.py": "306c71bf08e9d6087d289712b8b51cec556276043ee532795c7abf61a8cc6438",
+    "taxonomy.json": "c4f2eca8b17ac9666dd00f225637c9efcac2e6b502ab8209b557ed46ac5f29ee",
+    "understanding.py": "a1c7634278c0b4678793baa1345126d2120c4fb2fe1bc07bb105914c290151c8",
+    "modal_worker.py": "fef08906986ae60209081af639fa28fa982cd9462eec66571a57b2eb8f2e015e",
+    "track_pipeline.py": "c7b75e57fa7b55a6d920e32f907fa48a55b7bf00ddf186cc3aedc573c6a07e60",
+    "server.py": "c4c7d6386bdb70c5e9778d3eb83eed0ff60476d0d4cf09e3a527a821e8ed6262",
+    "unified_memory.py": "113417bfb4c13f3ee4497a69e39fc5fb3766005f232f774f39fb42b617370840",
+    "benchmark_batch.py": "71c76d26a4c0d34348f3b19bfa76aa3c53b42a021c88ce01ca32a2e35afadaba",
+    "text_classifier.py": "a31e60323f0bb4fb37cd571a2628abf803d52c0ff2720bf3f43f4225402415f6",
+    "two_stage.py": "2aa16ad4adb475c1d294d9821f10f02e4dd462123c480e57fb990f3bea723cb1",
+    "role_image.py": "c85c840985b9450ffcd571e515f7c87fd1325dafccaf73544a0b0a4c5f35ca73"
+  },
+  "no_holdout_tuning": true,
+  "truth_status": "draft",
+  "model": "WeVisOne 4B BF16 + Qwen3-4B-Instruct-2507 BF16 in one A10G"
+}

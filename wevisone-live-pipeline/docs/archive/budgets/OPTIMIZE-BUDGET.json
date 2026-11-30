@@ -1,0 +1,47 @@
+{
+  "experiment": "OPTIMIZE.md five changes, exactly one 40s comparison",
+  "baseline": "runtime/20261107-032408",
+  "billing_before": {
+    "start_timestamp": "2026-11-01T00:00:00Z",
+    "end_timestamp": "2026-12-01T00:00:00Z",
+    "metered_cost": "18.93086975",
+    "billed_cost": "0.00000000",
+    "metered_cost_breakdown": {
+      "Ephemeral Apps": "16.22688176",
+      "LLM Tokens": "0.00000000",
+      "Volumes": "2.66727935",
+      "Network Egress": "0.03359040"
+    },
+    "adjustments": {
+      "Credits": "-16.23000000",
+      "Plan Cost": "0.00000000",
+      "Reservation Adjustment": "-0.00000000",
+      "Free Storage": "-2.66727935",
+      "Network Egress Allowance": "-0.03359040"
+    }
+  },
+  "estimated_runtime_s": [
+    60,
+    150
+  ],
+  "estimated_allowance_usd": [
+    0.03,
+    0.15
+  ],
+  "max_session_wall_s": 300,
+  "max_frame_requests": 24,
+  "gpu": "A10G",
+  "gpu_count": 1,
+  "container_count_max": 1,
+  "model_unchanged": true,
+  "input_unchanged": "40s / 2fps / 960x540",
+  "frame_interval_s": 1.8,
+  "stop": [
+    "first inference failure",
+    "24 frames",
+    "300s",
+    "one video feed drained"
+  ],
+  "personal_spending_authorized": false,
+  "retries": 0
+}

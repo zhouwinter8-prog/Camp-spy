@@ -1,0 +1,30 @@
+{
+  "backend": "existing Modal credit / one ephemeral A10G container",
+  "billing_before": {
+    "month": "2026-11",
+    "metered_usd": 16.77086975,
+    "billed_usd": 0.0,
+    "credits_adjustment_usd": -14.07
+  },
+  "estimated_runtime_s": [
+    60,
+    300
+  ],
+  "max_session_wall_s": 300,
+  "max_frame_requests": 24,
+  "method_timeout_s": 75,
+  "idle_scale_down_s": 10,
+  "gpu_count": 1,
+  "estimated_allowance_usd": [
+    0.03,
+    0.15
+  ],
+  "stop_conditions": [
+    "300 seconds elapsed",
+    "24 frames",
+    "first inference failure",
+    "manual stop"
+  ],
+  "personal_spending_authorized": false,
+  "permanent_deployment": false
+}

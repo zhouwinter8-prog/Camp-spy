@@ -1,0 +1,24 @@
+<view class="login-page">
+  <image class="login-icon" src="/images/hedgehog-avatar.png" mode="aspectFill" />
+
+  <text class="login-title">小棘乐园</text>
+  <text class="login-subtitle">登录后即可开启你的冒险旅程</text>
+
+  <view style="padding:24rpx;font-size:24rpx;color:#4a6b32;">
+    <text>小棘是人工智能。聊天调用云端模型，成长数据暂存当前设备。</text>
+    <view wx:if="{{legal}}"><text>{{legal.notice}}</text></view>
+    <checkbox-group bindchange="privacy"><label><checkbox value="yes" checked="{{privacyConsent}}"/>我已阅读并同意测试数据说明</label></checkbox-group>
+    <checkbox-group bindchange="ai"><label><checkbox value="yes" checked="{{aiConsent}}"/>单独同意聊天及相关记忆发送至模型服务（不选则不能聊天）</label></checkbox-group>
+    <view style="color:#b34132;">{{error}}</view>
+  </view>
+  <view class="login-btn" bindtap="onWeappLogin">
+    <image class="login-btn-icon" src="/images/wechat-icon-white.png" mode="aspectFit" />
+    <text class="login-btn-text">{{busy ? "登录中…" : "微信一键登录"}}</text>
+  </view>
+
+  <view class="login-guest-btn" bindtap="onGuestLogin">
+    <text class="login-guest-text">以游客身份进入</text>
+  </view>
+
+  <text class="login-privacy">游客可浏览本地功能；云端聊天需要微信登录及模型处理同意</text>
+</view>

@@ -1,0 +1,48 @@
+<nav-bar title="情绪词猜猜" />
+<!-- 报告页 -->
+<view wx:if="{{done}}" class="page result-page">
+  <text class="result-emoji">🎭</text>
+  <text class="result-title">{{scoreText}}</text>
+  <text class="muted result-desc">给场景找心情，是情绪识别的第一步。多练几次，你会更认得出自己。</text>
+
+  <!-- 逐题报告 -->
+  <view class="card report-card">
+    <text class="report-section-title">逐题报告</text>
+    <view wx:for="{{report}}" wx:key="idx" class="report-item">
+      <view class="report-head">
+        <text class="report-q">第 {{item.idx}} 题</text>
+        <text class="report-mark {{item.correct ? 'mark-ok' : 'mark-bad'}}">{{item.correct ? '✓ 猜对' : '✗ 猜错'}}</text>
+      </view>
+      <text class="report-scene">{{item.scene}}</text>
+      <view class="report-answers">
+        <text class="report-line">你的选择：{{item.pickedText}}</text>
+        <text class="report-line {{item.correct ? '' : 'report-line-bad'}}">正确答案：{{item.answerText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-actions">
+    <view class="btn-ghost action-btn" bindtap="restart"><text>再测一次</text></view>
+    <view class="btn-primary action-btn" bindtap="back"><text>返回</text></view>
+  </view>
+</view>
+
+<!-- 答题页 -->
+<view wx:else class="page guess-page">
+  <text class="muted tiny">{{progressText}}</text>
+  <view class="card scene-card">
+    <text class="scene-text">{{sceneText}}</text>
+  </view>
+  <text class="guess-hint">这是哪种心情？</text>
+  <view class="option-wrap">
+    <view
+      wx:for="{{options}}"
+      wx:key="key"
+      class="guess-pill {{item.cls}}"
+      data-key="{{item.key}}"
+      bindtap="pick"
+    >
+      <text class="option-text">{{item.emoji}} {{item.label}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,1103 @@
+{
+  "status": "draft",
+  "annotated_before_inference_at": 1794049787.6609714,
+  "annotation": "Manually inspected original-frame board_tiles contact sheet. Same scene repeated views, not heldout generalization. p1/p2 use database production expanded-board boxes; all have linked track_views rows. p3/p4 replace slow15 frames with A2 same physical board views. Exit negatives include restaurant text/exit boards.",
+  "cases": [
+    {
+      "id": "p1",
+      "track_view_id": 128,
+      "track_id": "t00025",
+      "frame_id": 48,
+      "box_source": "board_precise_job.view.box (production expanded board), matched track_views id 128",
+      "view": {
+        "id": 128,
+        "session": "live",
+        "track_id": "t00025",
+        "source_ts": 23.5,
+        "available": 1794030291.4086704,
+        "frame_id": 48,
+        "box": [
+          355,
+          143,
+          563,
+          185
+        ],
+        "text": "个 个",
+        "confidence": 0.8989244064872188,
+        "sharpness": 9074.810251579971,
+        "quality": 1315.792132062435,
+        "frame_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00048.jpg",
+        "reflection": false,
+        "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00048.jpg",
+        "parts": [
+          {
+            "text": "个",
+            "confidence": 0.925717830657959,
+            "box": [
+              418.0,
+              160.0,
+              485.0,
+              177.0
+            ]
+          },
+          {
+            "text": "个",
+            "confidence": 0.6869958639144897,
+            "box": [
+              490.0,
+              166.0,
+              506.0,
+              175.0
+            ]
+          }
+        ],
+        "original_size": [
+          1920,
+          1080
+        ],
+        "board_members": [
+          "t00025"
+        ],
+        "board_region": true,
+        "board_id": "t00022"
+      },
+      "positive": true,
+      "tiles": [
+        {
+          "index": 0,
+          "box": [
+            676,
+            279,
+            825,
+            377
+          ],
+          "size": [
+            384,
+            253
+          ],
+          "relative_box": [
+            0.0,
+            0.0,
+            0.30785123966942146,
+            1.0
+          ],
+          "camera_box": [
+            338.0,
+            139.5,
+            412.5,
+            188.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/p1-0.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 1,
+          "box": [
+            788,
+            279,
+            937,
+            377
+          ],
+          "size": [
+            384,
+            253
+          ],
+          "relative_box": [
+            0.23140495867768596,
+            0.0,
+            0.5392561983471075,
+            1.0
+          ],
+          "camera_box": [
+            394.0,
+            139.5,
+            468.5,
+            188.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/p1-1.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 2,
+          "box": [
+            899,
+            279,
+            1048,
+            377
+          ],
+          "size": [
+            384,
+            253
+          ],
+          "relative_box": [
+            0.4607438016528926,
+            0.0,
+            0.768595041322314,
+            1.0
+          ],
+          "camera_box": [
+            449.5,
+            139.5,
+            524.0,
+            188.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/p1-2.jpg",
+          "draft_labels": {
+            "厕所标识": true,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 3,
+          "box": [
+            1011,
+            279,
+            1160,
+            377
+          ],
+          "size": [
+            384,
+            253
+          ],
+          "relative_box": [
+            0.6921487603305785,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "camera_box": [
+            505.5,
+            139.5,
+            580.0,
+            188.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/p1-3.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "track_view_id": 143,
+      "track_id": "t00019",
+      "frame_id": 53,
+      "box_source": "board_precise_job.view.box (production expanded board), matched track_views id 143",
+      "view": {
+        "id": 143,
+        "session": "live",
+        "track_id": "t00019",
+        "source_ts": 26.0,
+        "available": 1794030294.2838297,
+        "frame_id": 53,
+        "box": [
+          341,
+          100,
+          555,
+          147
+        ],
+        "text": "BP4P2 94个",
+        "confidence": 0.8597674844535531,
+        "sharpness": 8874.352524373518,
+        "quality": 871.0875399275528,
+        "frame_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00053.jpg",
+        "reflection": false,
+        "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00053.jpg",
+        "parts": [
+          {
+            "text": "BP4P2",
+            "confidence": 0.8983204245567322,
+            "box": [
+              471.0,
+              126.0,
+              507.0,
+              139.0
+            ]
+          },
+          {
+            "text": "94个",
+            "confidence": 0.7648055056730906,
+            "box": [
+              526.0,
+              130.0,
+              545.0,
+              140.0
+            ],
+            "mirror_check": {
+              "text": "个49",
+              "confidence": 0.7241849402586619
+            },
+            "reflection": false
+          }
+        ],
+        "original_size": [
+          1920,
+          1080
+        ],
+        "board_members": [
+          "t00019",
+          "t00028"
+        ],
+        "board_region": true,
+        "board_id": "t00022"
+      },
+      "positive": true,
+      "tiles": [
+        {
+          "index": 0,
+          "box": [
+            647,
+            192,
+            801,
+            302
+          ],
+          "size": [
+            384,
+            274
+          ],
+          "relative_box": [
+            0.0,
+            0.0,
+            0.3092369477911647,
+            1.0
+          ],
+          "camera_box": [
+            323.5,
+            96.0,
+            400.5,
+            151.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/p2-0.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 1,
+          "box": [
+            762,
+            192,
+            916,
+            302
+          ],
+          "size": [
+            384,
+            274
+          ],
+          "relative_box": [
+            0.23092369477911648,
+            0.0,
+            0.5401606425702812,
+            1.0
+          ],
+          "camera_box": [
+            381.0,
+            96.0,
+            458.0,
+            151.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/p2-1.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 2,
+          "box": [
+            877,
+            192,
+            1031,
+            302
+          ],
+          "size": [
+            384,
+            274
+          ],
+          "relative_box": [
+            0.46184738955823296,
+            0.0,
+            0.7710843373493976,
+            1.0
+          ],
+          "camera_box": [
+            438.5,
+            96.0,
+            515.5,
+            151.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/p2-2.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 3,
+          "box": [
+            992,
+            192,
+            1145,
+            302
+          ],
+          "size": [
+            384,
+            276
+          ],
+          "relative_box": [
+            0.6927710843373494,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "camera_box": [
+            496.0,
+            96.0,
+            572.5,
+            151.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/p2-3.jpg",
+          "draft_labels": {
+            "厕所标识": true,
+            "出口标识": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "track_view_id": 151,
+      "track_id": "t00028",
+      "frame_id": 55,
+      "box_source": "track_views.box",
+      "view": {
+        "id": 151,
+        "session": "live",
+        "track_id": "t00028",
+        "source_ts": 27.0,
+        "available": 1794030296.166638,
+        "frame_id": 55,
+        "box": [
+          330.0,
+          93.0,
+          566.0,
+          120.0
+        ],
+        "text": "中区 一高物盟地具广场 个 花城汇北区 BP4P2 扫儿中心站 个",
+        "confidence": 0.8004934421542701,
+        "sharpness": 6922.492645234821,
+        "quality": 4957.515024765597,
+        "frame_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00055.jpg",
+        "reflection": 0,
+        "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00055.jpg"
+      },
+      "positive": true,
+      "tiles": [
+        {
+          "index": 0,
+          "box": [
+            622,
+            181,
+            791,
+            245
+          ],
+          "size": [
+            384,
+            145
+          ],
+          "relative_box": [
+            0.0,
+            0.0,
+            0.3083941605839416,
+            1.0
+          ],
+          "camera_box": [
+            311.0,
+            90.5,
+            395.5,
+            122.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/p3-0.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 1,
+          "box": [
+            748,
+            181,
+            917,
+            245
+          ],
+          "size": [
+            384,
+            145
+          ],
+          "relative_box": [
+            0.22992700729927007,
+            0.0,
+            0.5383211678832117,
+            1.0
+          ],
+          "camera_box": [
+            374.0,
+            90.5,
+            458.5,
+            122.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/p3-1.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 2,
+          "box": [
+            875,
+            181,
+            1044,
+            245
+          ],
+          "size": [
+            384,
+            145
+          ],
+          "relative_box": [
+            0.46167883211678834,
+            0.0,
+            0.7700729927007299,
+            1.0
+          ],
+          "camera_box": [
+            437.5,
+            90.5,
+            522.0,
+            122.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/p3-2.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 3,
+          "box": [
+            1001,
+            181,
+            1170,
+            245
+          ],
+          "size": [
+            384,
+            145
+          ],
+          "relative_box": [
+            0.6916058394160584,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "camera_box": [
+            500.5,
+            90.5,
+            585.0,
+            122.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/p3-3.jpg",
+          "draft_labels": {
+            "厕所标识": true,
+            "出口标识": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "track_view_id": 160,
+      "track_id": "t00028",
+      "frame_id": 57,
+      "box_source": "track_views.box",
+      "view": {
+        "id": 160,
+        "session": "live",
+        "track_id": "t00028",
+        "source_ts": 28.0,
+        "available": 1794030297.9376976,
+        "frame_id": 57,
+        "box": [
+          320.0,
+          55.0,
+          599.0,
+          90.0
+        ],
+        "text": "中区 高德盟地装广场 花城汇北区 P4P2 中4个 巴星·衣茗痧 妇儿中心站",
+        "confidence": 0.8541076904430689,
+        "sharpness": 6255.126450617285,
+        "quality": 8081.951117971191,
+        "frame_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00057.jpg",
+        "reflection": 0,
+        "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00057.jpg"
+      },
+      "positive": true,
+      "tiles": [
+        {
+          "index": 0,
+          "box": [
+            595,
+            104,
+            795,
+            186
+          ],
+          "size": [
+            384,
+            157
+          ],
+          "relative_box": [
+            0.0,
+            0.0,
+            0.30864197530864196,
+            1.0
+          ],
+          "camera_box": [
+            297.5,
+            52.0,
+            397.5,
+            93.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/p4-0.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 1,
+          "box": [
+            745,
+            104,
+            945,
+            186
+          ],
+          "size": [
+            384,
+            157
+          ],
+          "relative_box": [
+            0.23148148148148148,
+            0.0,
+            0.5401234567901234,
+            1.0
+          ],
+          "camera_box": [
+            372.5,
+            52.0,
+            472.5,
+            93.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/p4-1.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 2,
+          "box": [
+            894,
+            104,
+            1094,
+            186
+          ],
+          "size": [
+            384,
+            157
+          ],
+          "relative_box": [
+            0.46141975308641975,
+            0.0,
+            0.7700617283950617,
+            1.0
+          ],
+          "camera_box": [
+            447.0,
+            52.0,
+            547.0,
+            93.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/p4-2.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 3,
+          "box": [
+            1044,
+            104,
+            1243,
+            186
+          ],
+          "size": [
+            384,
+            158
+          ],
+          "relative_box": [
+            0.6929012345679012,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "camera_box": [
+            522.0,
+            52.0,
+            621.5,
+            93.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/p4-3.jpg",
+          "draft_labels": {
+            "厕所标识": true,
+            "出口标识": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "track_view_id": 174,
+      "track_id": "t00027",
+      "frame_id": 61,
+      "box_source": "track_views.box",
+      "view": {
+        "id": 174,
+        "session": "live",
+        "track_id": "t00027",
+        "source_ts": 30.0,
+        "available": 1794030301.3480356,
+        "frame_id": 61,
+        "box": [
+          821.0,
+          175.0,
+          930.0,
+          226.0
+        ],
+        "text": "小女当家 出口",
+        "confidence": 0.9959754556611934,
+        "sharpness": 3041.765792979534,
+        "quality": 5195.046585699201,
+        "frame_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00061.jpg",
+        "reflection": 0,
+        "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00061.jpg"
+      },
+      "positive": false,
+      "tiles": [
+        {
+          "index": 0,
+          "box": [
+            1624,
+            341,
+            1770,
+            461
+          ],
+          "size": [
+            384,
+            316
+          ],
+          "relative_box": [
+            0.0,
+            0.0,
+            0.5748031496062992,
+            1.0
+          ],
+          "camera_box": [
+            812.0,
+            170.5,
+            885.0,
+            230.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/n1-0.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": true
+          }
+        },
+        {
+          "index": 1,
+          "box": [
+            1733,
+            341,
+            1878,
+            461
+          ],
+          "size": [
+            384,
+            318
+          ],
+          "relative_box": [
+            0.42913385826771655,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "camera_box": [
+            866.5,
+            170.5,
+            939.0,
+            230.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/n1-1.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "track_view_id": 175,
+      "track_id": "t00027",
+      "frame_id": 62,
+      "box_source": "track_views.box",
+      "view": {
+        "id": 175,
+        "session": "live",
+        "track_id": "t00027",
+        "source_ts": 30.5,
+        "available": 1794030302.7932887,
+        "frame_id": 62,
+        "box": [
+          832.0,
+          171.0,
+          945.0,
+          225.0
+        ],
+        "text": "小女当家 出口",
+        "confidence": 0.9976638173942787,
+        "sharpness": 2818.595824334935,
+        "quality": 5684.395177908667,
+        "frame_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00062.jpg",
+        "reflection": 0,
+        "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00062.jpg"
+      },
+      "positive": false,
+      "tiles": [
+        {
+          "index": 0,
+          "box": [
+            1645,
+            333,
+            1796,
+            459
+          ],
+          "size": [
+            384,
+            320
+          ],
+          "relative_box": [
+            0.0,
+            0.0,
+            0.571969696969697,
+            1.0
+          ],
+          "camera_box": [
+            822.5,
+            166.5,
+            898.0,
+            229.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/n2-0.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": true
+          }
+        },
+        {
+          "index": 1,
+          "box": [
+            1758,
+            333,
+            1909,
+            459
+          ],
+          "size": [
+            384,
+            320
+          ],
+          "relative_box": [
+            0.42803030303030304,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "camera_box": [
+            879.0,
+            166.5,
+            954.5,
+            229.5
+          ],
+          "path": "runtime/tile-verify-fix/offline/n2-1.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "track_view_id": 142,
+      "track_id": "t00028",
+      "frame_id": 53,
+      "box_source": "track_views.box",
+      "view": {
+        "id": 142,
+        "session": "live",
+        "track_id": "t00028",
+        "source_ts": 26.0,
+        "available": 1794030294.239807,
+        "frame_id": 53,
+        "box": [
+          344.0,
+          120.0,
+          361.0,
+          131.0
+        ],
+        "text": "中区",
+        "confidence": 0.9969828724861145,
+        "sharpness": 9079.701964597216,
+        "quality": 182.4176552390063,
+        "frame_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00053.jpg",
+        "reflection": 0,
+        "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00053.jpg"
+      },
+      "positive": false,
+      "tiles": [
+        {
+          "index": 0,
+          "box": [
+            685,
+            238,
+            708,
+            264
+          ],
+          "size": [
+            340,
+            384
+          ],
+          "relative_box": [
+            0.0,
+            0.0,
+            0.575,
+            1.0
+          ],
+          "camera_box": [
+            342.5,
+            119.0,
+            354.0,
+            132.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/n3-0.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 1,
+          "box": [
+            702,
+            238,
+            725,
+            264
+          ],
+          "size": [
+            340,
+            384
+          ],
+          "relative_box": [
+            0.425,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "camera_box": [
+            351.0,
+            119.0,
+            362.5,
+            132.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/n3-1.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "track_view_id": 146,
+      "track_id": "t00028",
+      "frame_id": 54,
+      "box_source": "track_views.box",
+      "view": {
+        "id": 146,
+        "session": "live",
+        "track_id": "t00028",
+        "source_ts": 26.5,
+        "available": 1794030296.0779808,
+        "frame_id": 54,
+        "box": [
+          342.0,
+          109.0,
+          429.0,
+          128.0
+        ],
+        "text": "中区 #地广场",
+        "confidence": 0.6989964929910807,
+        "sharpness": 6350.838590416002,
+        "quality": 1120.1650718673188,
+        "frame_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/frames/00054.jpg",
+        "reflection": 0,
+        "original_path": "/home/ubuntu/wevisone-modal/live-pipeline/runtime/unify-a2/live/originals/00054.jpg"
+      },
+      "positive": false,
+      "tiles": [
+        {
+          "index": 0,
+          "box": [
+            670,
+            214,
+            733,
+            260
+          ],
+          "size": [
+            384,
+            280
+          ],
+          "relative_box": [
+            0.0,
+            0.0,
+            0.3118811881188119,
+            1.0
+          ],
+          "camera_box": [
+            335.0,
+            107.0,
+            366.5,
+            130.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/n4-0.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 1,
+          "box": [
+            717,
+            214,
+            780,
+            260
+          ],
+          "size": [
+            384,
+            280
+          ],
+          "relative_box": [
+            0.23267326732673269,
+            0.0,
+            0.5445544554455446,
+            1.0
+          ],
+          "camera_box": [
+            358.5,
+            107.0,
+            390.0,
+            130.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/n4-1.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 2,
+          "box": [
+            763,
+            214,
+            826,
+            260
+          ],
+          "size": [
+            384,
+            280
+          ],
+          "relative_box": [
+            0.4603960396039604,
+            0.0,
+            0.7722772277227723,
+            1.0
+          ],
+          "camera_box": [
+            381.5,
+            107.0,
+            413.0,
+            130.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/n4-2.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        },
+        {
+          "index": 3,
+          "box": [
+            810,
+            214,
+            872,
+            260
+          ],
+          "size": [
+            384,
+            285
+          ],
+          "relative_box": [
+            0.693069306930693,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "camera_box": [
+            405.0,
+            107.0,
+            436.0,
+            130.0
+          ],
+          "path": "runtime/tile-verify-fix/offline/n4-3.jpg",
+          "draft_labels": {
+            "厕所标识": false,
+            "出口标识": false
+          }
+        }
+      ]
+    }
+  ]
+}

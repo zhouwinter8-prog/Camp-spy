@@ -1,0 +1,40 @@
+<nav-bar title="编辑资料" />
+<view class="page edit-page">
+  <!-- 头像区：已绑定微信时点击头像可用微信头像；游客点击提示绑定 -->
+  <view class="avatar-block">
+    <button
+      wx:if="{{isWechat}}"
+      class="avatar-btn"
+      open-type="chooseAvatar"
+      bind:chooseavatar="onChooseAvatar"
+    >
+      <image class="edit-avatar" src="{{avatar}}" mode="aspectFill" />
+    </button>
+    <view wx:else class="avatar-btn" bindtap="onAvatarNeedLogin">
+      <image class="edit-avatar" src="{{avatar}}" mode="aspectFill" />
+    </view>
+
+    <text class="avatar-tip">轻点头像以编辑</text>
+  </view>
+
+  <!-- 昵称：绑定微信后键盘上可一键使用微信昵称 -->
+  <view class="name-block">
+    <text class="field-label">昵称</text>
+    <view class="card name-card">
+      <input
+        class="name-input"
+        type="nickname"
+        value="{{nickname}}"
+        maxlength="12"
+        placeholder="给自己起个名字（最多 12 字）"
+        placeholder-style="color:#8a8f7e;font-size:28rpx;"
+        bindinput="onNicknameInput"
+      />
+    </view>
+  </view>
+
+  <!-- 保存 -->
+  <view class="btn-primary save-btn" bindtap="save">
+    <text>保存</text>
+  </view>
+</view>

@@ -1,0 +1,27 @@
+<nav-bar title="关卡" />
+<view class="page level-page">
+  <text class="muted zone-label">{{zoneTitle}}</text>
+  <text class="level-title">{{levelName}}</text>
+
+  <view class="card level-card">
+    <text class="level-icon">{{icon}}</text>
+    <text class="progress-text">{{progressText}}</text>
+    <view class="dots">
+      <view
+        wx:for="{{dots}}"
+        wx:key="key"
+        class="dot level-dot"
+        style="background-color:{{item.color}}"
+      ></view>
+    </view>
+    <text class="desc">{{descText}}</text>
+  </view>
+
+  <view class="submit-btn {{cleared ? 'submit-cleared' : ''}}" bindtap="submit">
+    <text class="submit-text">{{btnText}}</text>
+  </view>
+
+  <view class="back-row" bindtap="goBack">
+    <text class="back-link">返回闯关地图</text>
+  </view>
+</view>
