@@ -18,6 +18,7 @@ def set_mode(pipeline, mode):
         if mode == pipeline.state['mode']:
             return pipeline.snapshot()
         previous = pipeline.state['mode']
+        if getattr(pipeline,'vision_requests',None): pipeline.vision_requests.cancel()
         pipeline.mode_generation += 1
         pipeline.state['mode'] = mode
         pipeline.state['agent'] = dict(pipeline.state['agent'], mode=mode)

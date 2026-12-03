@@ -9,6 +9,8 @@
 <video id="pose-video" muted playsinline style="width:100%;max-height:240px" hidden></video>
 <img id="pose-preview" alt="人体关键点分析画面，点击人物可重新选择目标" style="width:100%;cursor:crosshair" hidden>
 <p id="pose-question"></p><div id="pose-actions"></div><small>点击分析画面中的人物选择目标。当前判断来自二维画面；停步请求尚未连接机器狗。</small></article>
+<article><strong>按需视觉讲解</strong><p>从上方视频采集当前画面，发送给配置的视觉模型。</p>
+<button id="vision-describe" type="button">讲解当前画面</button> <button id="vision-cancel" type="button">取消讲解</button><p id="vision-reply">等待请求</p></article>
 <article><strong>待确认的长期记忆</strong><div id="proposals">暂无</div></article>
 <details><summary>记忆查找与来源</summary><form id="search"><input id="query" placeholder="输入记忆关键词"><button>查找</button></form><div id="sources"></div></details>
 <details><summary>视觉来源与任务状态</summary><pre id="evidence"></pre></details>
@@ -31,12 +33,17 @@ function renderPose(s){const p=s.pose||{};$('pose-panel').hidden=!p.enabled;if(!
  const c=s.posture_checkin;$('pose-question').textContent=c?`小棘：${c.question}${c.posture_recovered?'（画面姿态已恢复）':''}`:'';$('pose-actions').replaceChildren();if(c?.status==='awaiting-user')for(const [label,response]of [['我没事','okay'],['需要帮助','help']])button(label,async()=>{try{await api('/pose/ack',{incident_id:c.incident_id,response});await refresh();}catch(e){$('pose-status').textContent=e.message;}},$('pose-actions'));
 }
 async function posePreview(){if(!current.pose?.enabled)return;try{const p=await api('/pose/preview');$('pose-preview').hidden=!p.png;if(p.png)$('pose-preview').src='data:image/png;base64,'+p.png;}catch{}}
-function stopPose(){poseCaptureGeneration++;clearInterval(poseTimer);poseTimer=null;for(const t of poseStream?.getTracks()||[])t.stop();poseStream=null;$('pose-video').pause();$('pose-video').srcObject=null;if(poseUrl){URL.revokeObjectURL(poseUrl);poseUrl=null;}}
+function stopPose(){void api('/vision/cancel',{}).catch(()=>{});poseCaptureGeneration++;clearInterval(poseTimer);poseTimer=null;for(const t of poseStream?.getTracks()||[])t.stop();poseStream=null;$('pose-video').pause();$('pose-video').srcObject=null;if(poseUrl){URL.revokeObjectURL(poseUrl);poseUrl=null;}}
 async function startPose(generation){const session=await api('/pose/reset',{});if(generation!==poseCaptureGeneration)return;const v=$('pose-video');await v.play();v.hidden=false;const canvas=document.createElement('canvas');poseTimer=setInterval(async()=>{if(generation!==poseCaptureGeneration||poseSending||v.paused||!v.videoWidth)return;poseSending=true;try{const scale=Math.min(1,960/v.videoWidth);canvas.width=Math.round(v.videoWidth*scale);canvas.height=Math.round(v.videoHeight*scale);canvas.getContext('2d').drawImage(v,0,0,canvas.width,canvas.height);const ts=v.currentTime;const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.85));if(generation!==poseCaptureGeneration)return;const r=await fetch('/frame',{method:'POST',headers:{'Content-Type':'image/jpeg','X-Source-Time':String(ts),'X-Pose-Revision':String(session.revision)},body:blob});if(!r.ok)throw Error((await r.json()).error||'采集失败');}catch(e){$('pose-status').textContent=e.message;stopPose();}finally{poseSending=false;}},200);}
 $('pose-camera').onclick=async()=>{try{stopPose();const generation=poseCaptureGeneration;const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});if(generation!==poseCaptureGeneration){for(const t of stream.getTracks())t.stop();return;}poseStream=stream;$('pose-video').srcObject=poseStream;await startPose(generation);}catch(e){$('pose-status').textContent=e.message;stopPose();}};
 $('pose-file').onchange=async()=>{const file=$('pose-file').files[0];if(!file)return;try{stopPose();poseUrl=URL.createObjectURL(file);$('pose-video').src=poseUrl;await startPose(poseCaptureGeneration);}catch(e){$('pose-status').textContent=e.message;stopPose();}};
 $('pose-stop').onclick=stopPose;$('pose-video').onended=stopPose;
 $('pose-preview').onclick=async e=>{const rect=e.target.getBoundingClientRect();try{await api('/pose/target',{point:[(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height]});}catch(error){$('pose-status').textContent=error.message;}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPose();});window.addEventListener('pagehide',stopPose);
+let visionFrame=0;
+$('vision-describe').onclick=async()=>{try{const v=$('pose-video');if(v.paused||!v.videoWidth)throw Error('请先开启摄像头或播放视频');const canvas=document.createElement('canvas');const scale=Math.min(1,960/v.videoWidth);canvas.width=Math.round(v.videoWidth*scale);canvas.height=Math.round(v.videoHeight*scale);canvas.getContext('2d').drawImage(v,0,0,canvas.width,canvas.height);await api('/vision/request',{task_type:'describe_scene',frame_id:++visionFrame,captured_at:Date.now()/1000,image_base64:canvas.toDataURL('image/jpeg',.8).split(',')[1]});await visionRefresh();}catch(e){$('vision-reply').textContent=e.message;}};
+$('vision-cancel').onclick=async()=>{await api('/vision/cancel',{});await visionRefresh();};
+async function visionRefresh(){try{const s=await api('/vision/state');const labels={idle:'等待请求',queued:'等待分析…',running:'小棘：我看一下…',cancelled:'已取消',expired:'画面已过期，请重新请求',superseded:'画面或目标已切换，请重新请求',error:'这次没看清，请检查视觉模型配置或重试',timeout:'这次分析超时，可以再试一次'};$('vision-reply').textContent=s.result?.description||labels[s.status]||s.status;}catch{}}
+setInterval(()=>void visionRefresh(),700);
 void refresh();void proposals();setInterval(()=>{if(!busy)void refresh();},1000);setInterval(()=>{if(!busy)void proposals();},6000);setInterval(()=>void posePreview(),1000);
 </script></html>

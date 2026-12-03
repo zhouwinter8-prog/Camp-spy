@@ -74,6 +74,8 @@ class Pipeline:
         self.ground_cache = []
         self.state = dict(status='waiting', description='等待视频输入', latest_frame=0, processed=0, failed=0, alert=None, reply='', result=None, backend='Modal / Qwen3-VL-4B-Instruct BF16 / A10G', backend_ready=False, started=time.time(), deadline=time.time() + seconds, scanned=0)
         self.mode_generation = 0
+        from assistant.vision_requests import VisionRequests
+        self.vision_requests = VisionRequests(context=lambda: (self.mode_generation, getattr(getattr(self,'pose_service',None),'revision',None)))
         self.state.update(bridge_session=uuid.uuid4().hex, mode='vision', input_source='live', visual_inflight=0, voice=dict(state='idle',text='',error=None))
         self.agent = Agent(self.memory, self._dialogue, self.state)
         self.state['agent']['mode'] = 'vision'
@@ -116,6 +118,7 @@ class Pipeline:
             if self.backend:
                 self.backend.close()
             self.active = False
+            self.vision_requests.close()
             self.mailbox.close()
             if self.state['status'] != 'error':
                 self.state['status'] = 'stopped'
@@ -208,6 +211,7 @@ class Pipeline:
         return export_service.export(self)
 
     def stop(self):
+        self.vision_requests.close()
         self.active = False
         self.mailbox.close()
         if getattr(self,'pose_service',None):self.pose_service.close()

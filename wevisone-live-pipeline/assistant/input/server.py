@@ -141,6 +141,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         p = self.server.pipeline
+        if path == '/vision/events':
+            with p.vision_requests.cv:
+                return self.send(200,list(p.vision_requests.events))
+        if path == '/vision/state':
+            return self.send(200,p.vision_requests.snapshot())
         if path in ('/','/companion'):
             return self.send(200,(BASE / 'assistant/display/companion.html').read_bytes(),'text/html; charset=utf-8')
         if path == '/state':
@@ -284,10 +289,15 @@ class Handler(BaseHTTPRequestHandler):
             body = self.rfile.read(size)
             path = urlparse(self.path).path
             p = self.server.pipeline
+            if path in ('/vision/request','/vision/cancel'):
+                if path=='/vision/cancel': return self.send(200,p.vision_requests.cancel())
+                if p.state.get('mode')!='vision': return self.send(409,{'error':'vision-disabled'})
+                return self.send(202,p.vision_requests.submit(json.loads(body)))
             if path in ('/pose/observations','/pose/target','/pose/ack','/pose/reset'):
                 service=getattr(p,'pose_service',None)
                 if service is None:return self.send(409,{'error':'pose-disabled'})
                 d=json.loads(body)
+                if path in ('/pose/reset','/pose/target'): p.vision_requests.cancel()
                 if path=='/pose/reset':
                     with p.lock:service.reset()
                     return self.send(200,{'ok':True,'revision':service.revision})
