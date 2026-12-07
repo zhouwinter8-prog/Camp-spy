@@ -51,21 +51,44 @@ CampSpy 是一款面向户外露营场景的 AI 机器狗，提供扎营协助�
 
 光剑模式使用无穿戴动作采集。参与者改变动作时，视觉程序从相机画面中提取人体姿态，机械臂控制程序依据识别结果选择对应动作。现场可以让参与者改变姿态，观察机器人的回应。这条从视觉输入到动作选择的链路体现了 AI 在交互中的实际作用。
 
-RDK 的具体板卡型号、板端运行节点和板间分工待与实机部署记录核对。
+本次上传的 PiperX 源码快照使用 **RDK X5**：板端运行相机、人体姿态与手势识别、机械臂跟随和示教回放；Windows 指挥台通过 HTTP 获取视频与状态，通过 SSH 调度板端任务。机械臂使用 `can1`，配置为 1 Mbps。完整环境与端口说明见 [PiperX 部署说明](PiperX/README.md)。
 
 ## 仓库代码与本地复现
 
-本仓库保留了早期「山友」本地软件原型的视觉、姿态识别与陪伴模块。以下步骤用于复现这些软件模块。现场使用的 Vbot 与机械臂部署步骤及版本仍待补录。
+本仓库包含 **PiperX 机械臂实机源码**与早期「山友」本地软件原型。PiperX 为 2026-12-07 源码快照，包含 Windows 指挥台、RDK X5 板端程序、配置和示教录制数据。两套软件使用各自的启动方式。
 
 ## 目录
 
+- [`PiperX/`](PiperX/)：机械臂源码快照，详见 [运行与部署说明](PiperX/README.md)。
+  - `frontend/`：Node.js 指挥台服务、当前 `v2.html` 及旧版界面。
+  - `rdk/piperx/follow/`：相机、姿态与手势识别、关节跟随、平稳结束、示教录制与回放。
+  - `rdk/piperx/dualview/`、`rdk/systemd/`：双画面页面与 CAN 服务配置。
+  - `SHA256SUMS.txt`：源码包内文件的 SHA-256 校验清单。
 - `wevisone-live-pipeline/`：Python视觉/任务服务、RTMPose、HUD、本机操作页与测试。
 - `companion-demo/`：小棘Node.js陪伴、语音、长期记忆及移动端源码。
 - `SOURCE-PROVENANCE.json`：上游仓库及快照基线。
 
-两个子项目保持相邻目录，通过本机HTTP通信。也保留原项目的应用示例和历史技术文档；山友当前功能以本说明及下面的接入文档为准。
+`wevisone-live-pipeline/` 与 `companion-demo/` 保持相邻目录，通过本机 HTTP 通信。仓库也保留原项目的应用示例和历史技术文档。
 
-## 最短启动
+## PiperX 指挥台启动
+
+Windows 端需要 Node.js 和 OpenSSH，`server.mjs` 仅使用 Node.js 内置模块，无需安装 npm 依赖。
+
+1. 在运行副本的 `PiperX/frontend/server.mjs` 中，将 `DIR` 改为本机 `PiperX/frontend` 的绝对路径，并核对 `RDK_IP`、`S100_IP` 和 `SSH_KEY`。
+2. 确认能通过 SSH 登录板子，且板端 SDK、模型、相机与 CAN 已按 [部署说明](PiperX/README.md)配置。
+3. 从仓库根目录执行：
+
+```powershell
+Set-Location PiperX/frontend
+node --check ./server.mjs
+node ./server.mjs
+```
+
+打开 [本机指挥台](http://127.0.0.1:8096/)，查看双相机、任务状态、跟随及示教回放入口。指挥台按钮可调度实机动作，操作前确认机械臂作业区与设备状态。
+
+源码包未包含模型权重、完整 SDK、系统镜像和黄金基线压缩包；板端需使用已有环境或另行安装所需资源。当前仓库中没有 `rdk/bpu-demo/` 和 `follow/models/`，模型与厂商样例路径见 [PiperX 部署说明](PiperX/README.md)。
+
+## 山友本地原型启动
 
 Windows PowerShell，Node.js 24、Python 3.12：
 
@@ -90,7 +113,7 @@ Pop-Location
 
 打开 http://127.0.0.1:18765/companion ，选择视频或主动开启摄像头。纯本地模式持续运行到手动停止；视觉+云端完整模式需要原项目的Modal环境，并保留计算窗口限制。语音识别、合成和移动端使用各子项目单独的安装说明，不在上述基础安装中自动下载。
 
-## 当前能力
+## 山友本地原型能力
 
 - 陪伴对话、带来源的长期记忆、确认/拒绝、召回与遗忘。
 - 视觉查找任务、候选/确认提示和HUD状态。
@@ -100,7 +123,7 @@ Pop-Location
 
 以上是仓库中本地原型的能力范围。
 
-## 验证
+## 山友本地原型验证
 
 ```powershell
 npm --prefix companion-demo test
@@ -117,7 +140,9 @@ Pop-Location
 
 ## 数据与来源
 
-本仓库不包含API密钥、个人聊天/记忆数据库、模型权重、node_modules、vendor或本机运行日志。换电脑需重新安装依赖、下载模型并配置凭据；个人数据如需迁移应单独私下备份。
+PiperX 源码快照包含配置、初始位与示教录制数据；`PiperX/SHA256SUMS.txt` 提供原始文件校验，子目录的 `.gitattributes` 保留文件字节，避免换行转换影响校验。
+
+本仓库不包含 API 密钥、SSH 私钥、登录密码、个人聊天/记忆数据库、模型权重、node_modules 或本机运行日志。换电脑需重新安装依赖、下载模型并配置凭据；个人数据如需迁移应单独私下备份。
 
 上游：[WeVisOne Live Pipeline](https://github.com/joejoy-oss/wevisone-live-pipeline)、[小棘](https://github.com/zhouwinter8-prog/xiaoj-wechat-companion)、[MMPose / RTMPose](https://github.com/open-mmlab/mmpose)、[rtmlib](https://github.com/Tau-J/rtmlib)。保留各项目现有来源与许可说明；本快照没有为第三方代码、资源或模型增加新的统一授权。
 
