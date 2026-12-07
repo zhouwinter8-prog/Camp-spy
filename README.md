@@ -1,5 +1,7 @@
 # 营地特工 CampSpy
 
+![CampSpy 营地特工封面 · 山野为营，触达无界。](assets/campspy-cover.jpg)
+
 **会自我迭代的 AI 露营助手**  
 Team 地瓜有一手 · DDC2026
 
