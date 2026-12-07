@@ -1,0 +1,17 @@
+[Unit]
+Description=Bring up can1 for PiperX arm (1Mbps, USB-CAN)
+After=multi-user.target systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# 等 USB-CAN 枚举出来（最多 40 秒）
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 40); do /sbin/ip link show can1 >/dev/null 2>&1 && exit 0; sleep 1; done; echo "can1 没出现（USB-CAN 没插？）"; exit 1'
+ExecStart=/bin/sh -c '/sbin/ip link set can1 down 2>/dev/null; /sbin/ip link set can1 type can bitrate 1000000 restart-ms 100; /sbin/ip link set can1 up; /sbin/ip link set can1 txqueuelen 4096; /sbin/ip -brief link show can1'
+ExecStop=/sbin/ip link set can1 down
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

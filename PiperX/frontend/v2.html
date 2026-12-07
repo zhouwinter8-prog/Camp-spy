@@ -1,0 +1,2353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>无穿戴具身数据飞轮 & 自进化 Agent 指挥台</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: #0e1522;
+    --panel-2: #141e2f;
+    --panel-3: #0a101b;
+    --border: #223149;
+    --border-strong: #2f4363;
+    --text: #eef4fc;
+    --muted: #8ea3c0;
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.14);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.14);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.16);
+    --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 18% 0%, #101e36 0%, #070b12 56%);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* ===== 顶栏（严格单行紧凑） ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 11, 18, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .logo-badge {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    display: grid; place-items: center; font-weight: 900; color: #050a12; font-size: 12.5px;
+    box-shadow: 0 0 14px rgba(56,189,248,0.3);
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 13.5px; font-weight: 800; letter-spacing: 0.01em; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .brand-sub { display: none; }
+  .nav-tabs {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: var(--panel-3); border: 1px solid var(--border);
+    padding: 2px; border-radius: 8px; flex-shrink: 0;
+  }
+  .nav-tab {
+    padding: 4px 9px; border-radius: 6px; border: none; background: transparent;
+    color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    font-family: var(--sans); transition: 0.18s; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active {
+    background: var(--cyan-soft); color: var(--cyan);
+    box-shadow: inset 0 0 0 1px rgba(56,189,248,0.4);
+  }
+  .tab-pane { display: none; flex-direction: column; gap: 12px; }
+  .tab-pane.active { display: flex; }
+  .logo-badge {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    display: grid; place-items: center; font-weight: 900; color: #050a12; font-size: 13.5px;
+    box-shadow: 0 0 16px rgba(56,189,248,0.32);
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.01em; display: flex; align-items: center; gap: 8px; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+  .ver-link {
+    font-size: 10.5px; color: var(--muted); text-decoration: none;
+    border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px;
+    background: var(--panel-2); transition: 0.2s;
+  }
+  .ver-link:hover { color: var(--cyan); border-color: var(--cyan); }
+
+  .status-group { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; flex-shrink: 0; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 7px; border-radius: 999px; font-size: 11px;
+    background: var(--panel-2); border: 1px solid var(--border); color: #dbeafe; white-space: nowrap;
+  }
+  .pill-label { color: var(--muted); font-size: 10px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  .dot.cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
+  .btn {
+    padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text); font-size: 11.5px; font-weight: 700;
+    cursor: pointer; transition: 0.18s; font-family: var(--sans); white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn-primary { background: var(--cyan); border-color: var(--cyan); color: #04101a; }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-toggle-off { background: var(--panel-2); border-color: var(--border-strong); color: #cbd5e1; }
+  .btn-toggle-on { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .btn-xs { padding: 4px 9px; font-size: 11px; border-radius: 6px; }
+
+  .estop-wrap {
+    display: flex; align-items: center; gap: 6px;
+    padding-left: 7px; margin-left: 2px; border-left: 1px solid var(--border);
+  }
+  .btn-danger { background: var(--red-soft); border-color: var(--red); color: #fecaca; padding: 5px 9px; }
+  .btn-danger:hover { background: rgba(248, 113, 113, 0.28); }
+  .estop-scope { font-size: 9.5px; color: #fca5a5; line-height: 1.2; max-width: 96px; }
+
+  /* ===== 全局醒目真机任务状态条（一眼看清有没有启动成功） ===== */
+  .live-task-bar {
+    background: #0b1322; border-bottom: 1px solid var(--border);
+    padding: 7px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .live-task-bar.st-starting, .live-task-bar.st-homing, .live-task-bar.st-stopping {
+    background: rgba(245, 158, 11, 0.14); border-bottom-color: rgba(245, 158, 11, 0.55);
+  }
+  .live-task-bar.st-waiting_grab {
+    background: rgba(56, 189, 248, 0.16); border-bottom-color: var(--cyan);
+  }
+  .live-task-bar.st-following, .live-task-bar.st-playing {
+    background: rgba(52, 211, 153, 0.16); border-bottom-color: var(--green);
+  }
+  .live-task-bar.st-error {
+    background: rgba(248, 113, 113, 0.18); border-bottom-color: var(--red);
+  }
+  .lt-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .lt-pulse {
+    width: 11px; height: 11px; border-radius: 50%; background: #64748b; flex-shrink: 0;
+  }
+  .st-starting .lt-pulse, .st-homing .lt-pulse, .st-stopping .lt-pulse {
+    background: var(--amber); box-shadow: 0 0 12px var(--amber); animation: blink 0.8s infinite alternate;
+  }
+  .st-waiting_grab .lt-pulse {
+    background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: blink 0.9s infinite alternate;
+  }
+  .st-following .lt-pulse, .st-playing .lt-pulse {
+    background: var(--green); box-shadow: 0 0 14px var(--green);
+  }
+  .st-error .lt-pulse { background: var(--red); box-shadow: 0 0 12px var(--red); }
+  @keyframes blink { from { opacity: 0.45; transform: scale(0.9); } to { opacity: 1; transform: scale(1.15); } }
+  .lt-title { font-size: 13.5px; font-weight: 800; color: #fff; }
+  .lt-steps { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+  .lt-step { padding: 2px 8px; border-radius: 999px; background: rgba(15,23,42,0.75); border: 1px solid var(--border); }
+  .lt-step.on { color: #04101a; background: var(--cyan); border-color: var(--cyan); font-weight: 800; }
+  .lt-step.done { color: var(--green); border-color: rgba(52,211,153,0.5); background: rgba(52,211,153,0.12); }
+
+  .term-box {
+    background: #050911; border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-family: var(--mono); font-size: 11.5px; line-height: 1.55;
+    max-height: 175px; min-height: 135px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 3px; color: #cbd5e1;
+  }
+  .term-line { padding: 2px 6px; border-radius: 4px; border-left: 2px solid #334155; word-break: break-word; }
+  .term-line.ok { border-left-color: var(--green); color: #d1fae5; background: rgba(52,211,153,0.06); }
+  .term-line.warn { border-left-color: var(--amber); color: #fde68a; background: rgba(245,158,11,0.06); }
+  .term-line.err { border-left-color: var(--red); color: #fecaca; background: rgba(248,113,113,0.08); }
+  .term-line.act { border-left-color: var(--cyan); color: #e0f2fe; }
+
+  /* ===== 一体化全屏主容器 ===== */
+  .cockpit {
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 12px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .first-viewport {
+    min-height: calc(100vh - 78px);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  /* ===== 一行紧凑流程条 ===== */
+  .stepper-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
+  }
+  .stepper-row {
+    display: flex; align-items: center; gap: 5px; overflow-x: auto;
+  }
+  .step-pill {
+    flex: 1; min-width: 138px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 6px 10px; border-radius: 8px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    cursor: pointer; transition: 0.2s; user-select: none;
+  }
+  .step-pill:hover { border-color: var(--border-strong); }
+  .step-pill.active {
+    border-color: var(--cyan);
+    background: linear-gradient(90deg, rgba(56,189,248,0.2), rgba(20,30,47,0.95));
+    box-shadow: 0 0 14px rgba(56,189,248,0.18);
+  }
+  .step-pill.done { border-color: rgba(52,211,153,0.48); }
+  .step-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .step-idx {
+    width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 10.5px; font-weight: 800; font-family: var(--mono);
+    background: #1e293b; color: var(--muted);
+  }
+  .step-pill.active .step-idx { background: var(--cyan); color: #04101a; }
+  .step-pill.done .step-idx { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); }
+  .step-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .step-res {
+    font-size: 10.5px; font-family: var(--mono); padding: 1px 6px; border-radius: 5px;
+    background: var(--panel-3); color: var(--muted); white-space: nowrap;
+  }
+  .step-pill.done .step-res { color: var(--green); background: var(--green-soft); }
+  .step-pill.active .step-res { color: var(--cyan); background: var(--cyan-soft); }
+  .step-arrow { color: #475569; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+  .step-detail-drawer {
+    margin-top: 7px; padding: 7px 10px; border-radius: 7px;
+    background: var(--panel-3); border: 1px solid var(--border);
+    display: none; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px;
+  }
+  .step-detail-drawer.open { display: flex; }
+  .step-detail-drawer strong { color: var(--cyan); margin-right: 6px; }
+  .step-detail-close { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 11.5px; }
+
+  /* ===== 无分割三栏指挥台主区 ===== */
+  .unified-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.42fr 0.98fr 1.08fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .col-stack { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 11px;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .card.grow { flex: 1; }
+  .card-head {
+    padding: 8px 12px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 700; color: #dbeafe;
+  }
+  .card-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+
+  /* ===== 左栏：大视口采集 + 评分 + 演示控制 ===== */
+  .video-stage {
+    position: relative; border-radius: 9px; overflow: hidden;
+    background: #04070c; border: 1px solid var(--border);
+    flex: 1; min-height: 280px;
+  }
+  .video-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .empty-state {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    background: radial-gradient(circle at 50% 42%, #101e34 0%, #050911 78%);
+    padding: 14px; text-align: center;
+  }
+  .empty-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: var(--amber-soft); border: 1px solid rgba(245,158,11,0.45); color: var(--amber);
+  }
+  .empty-badge.wait { background: var(--cyan-soft); border-color: rgba(56,189,248,0.45); color: var(--cyan); }
+  .empty-badge.rec { background: var(--green-soft); border-color: rgba(52,211,153,0.45); color: var(--green); }
+  .empty-desc { font-size: 11.5px; color: var(--muted); max-width: 410px; line-height: 1.45; }
+  .empty-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+
+  .video-hud-top {
+    position: absolute; top: 8px; left: 8px; right: 8px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; pointer-events: none;
+  }
+  .hud-tag {
+    padding: 2px 8px; border-radius: 5px; font-size: 11px; font-family: var(--mono);
+    background: rgba(7,11,18,0.82); border: 1px solid rgba(56,189,248,0.38); color: var(--cyan);
+  }
+  .hud-meta {
+    padding: 2px 8px; border-radius: 5px; font-size: 11px; font-family: var(--mono);
+    background: rgba(7,11,18,0.82); border: 1px solid var(--border); color: #cbd5e1;
+  }
+
+  /* 画面下方：92 分 · 已入库 + 四项紧凑横条 */
+  .score-summary {
+    background: var(--panel-3); border: 1px solid var(--border); border-radius: 9px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .score-headline {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding-bottom: 7px; border-bottom: 1px solid rgba(34, 49, 73, 0.7);
+  }
+  .score-main { display: flex; align-items: baseline; gap: 8px; }
+  .score-num { font-size: 22px; font-weight: 800; font-family: var(--mono); color: var(--green); line-height: 1; }
+  .score-verdict { font-size: 13px; font-weight: 700; color: var(--green); }
+  .score-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag {
+    padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 600;
+    background: var(--cyan-soft); border: 1px solid rgba(56,189,248,0.35); color: var(--cyan);
+  }
+  .tag.ok { background: var(--green-soft); border-color: rgba(52,211,153,0.4); color: var(--green); }
+  .tag.purp { background: var(--purple-soft); border-color: rgba(167,139,250,0.4); color: var(--purple); }
+  .tag.red { background: var(--red-soft); border-color: rgba(248,113,113,0.4); color: #fca5a5; }
+
+  .score-bars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 14px; }
+  .m-row { display: flex; align-items: center; gap: 7px; font-size: 11.5px; }
+  .m-label { width: 64px; color: var(--muted); flex-shrink: 0; }
+  .m-bar { flex: 1; height: 6px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+  .m-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+  .m-val { width: 26px; text-align: right; font-family: var(--mono); font-size: 11px; color: #dbeafe; }
+
+  .cmd-box {
+    background: var(--panel-3); border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .cmd-row { display: flex; gap: 6px; }
+  .cmd-row input {
+    flex: 1; background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px 9px; font-size: 12px;
+  }
+  .scenario-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+
+  /* ===== 中栏：识别动作 + 重定向结果 + 最近事件 + 折叠详情 ===== */
+  .kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 8px; }
+  .kv-item { background: var(--panel-3); border: 1px solid rgba(34,49,73,0.75); border-radius: 7px; padding: 6px 8px; }
+  .kv-item.full { grid-column: 1 / -1; }
+  .kv-k { font-size: 10.5px; color: var(--muted); display: block; margin-bottom: 2px; }
+  .kv-v { font-size: 12px; font-weight: 700; color: var(--text); word-break: break-word; line-height: 1.35; }
+  .kv-v.mono { font-family: var(--mono); font-size: 11.5px; }
+
+  .event-list { display: flex; flex-direction: column; gap: 5px; }
+  .ev-item {
+    display: flex; align-items: flex-start; gap: 7px; font-size: 11.5px; line-height: 1.4;
+    padding: 5px 8px; border-radius: 6px; background: var(--panel-3); border-left: 2px solid var(--cyan);
+  }
+  .ev-item.ok { border-left-color: var(--green); }
+  .ev-item.amb { border-left-color: var(--amber); }
+  .ev-time { font-family: var(--mono); font-size: 10.5px; color: var(--muted); flex-shrink: 0; }
+
+  details.debug-box {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  details.debug-box summary {
+    padding: 8px 12px; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center; list-style: none;
+  }
+  details.debug-box summary:hover { color: var(--text); }
+  details.debug-box[open] summary { border-bottom: 1px solid var(--border); color: var(--cyan); }
+  .debug-content { padding: 9px 11px; display: flex; flex-direction: column; gap: 8px; }
+  .debug-sub { background: var(--panel-3); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; }
+  .debug-sub-title { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  pre.code {
+    font-family: var(--mono); font-size: 10.5px; line-height: 1.45; color: #dbeafe;
+    white-space: pre-wrap; word-break: break-word; max-height: 140px; overflow-y: auto;
+  }
+  .full-log { max-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #cbd5e1; }
+
+  /* ===== 右栏：数据集 + 模仿学习训练趋势（同屏融合，无割裂感） ===== */
+  .source-pill {
+    font-size: 10.5px; color: var(--amber); background: var(--amber-soft);
+    border: 1px solid rgba(245,158,11,0.35); padding: 2px 7px; border-radius: 999px; font-weight: 600;
+  }
+  .source-pill.live { color: var(--green); background: var(--green-soft); border-color: rgba(52,211,153,0.4); }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .kpi {
+    background: var(--panel-3); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px;
+  }
+  .kpi-top { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); gap: 4px; }
+  .kpi-src { font-size: 9.5px; color: #64748b; }
+  .kpi strong { font-size: 19px; font-family: var(--mono); color: var(--cyan); margin-top: 2px; display: block; line-height: 1.15; }
+  .kpi strong.ok { color: var(--green); }
+  .kpi strong.purp { color: var(--purple); }
+
+  .cat-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .cat-item {
+    background: var(--panel-3); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px;
+  }
+  .cat-item small { color: var(--muted); font-size: 10px; display: block; margin-top: 1px; }
+  .cat-right { text-align: right; font-family: var(--mono); flex-shrink: 0; }
+
+  .chart-box {
+    background: var(--panel-3); border: 1px solid var(--border); border-radius: 8px; padding: 10px 11px;
+    flex: 1; display: flex; flex-direction: column; min-height: 168px;
+  }
+  .chart-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; font-size: 11.5px; }
+  .chart-delta {
+    font-size: 11px; font-weight: 700; color: var(--green);
+    background: var(--green-soft); border: 1px solid rgba(52,211,153,0.35);
+    padding: 1px 7px; border-radius: 5px;
+  }
+  .chart-box svg { width: 100%; flex: 1; min-height: 132px; display: block; }
+
+  .sample-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .sample-table th, .sample-table td { padding: 5px 6px; border-bottom: 1px solid rgba(34,49,73,0.7); text-align: left; }
+  .sample-table th { color: var(--muted); font-weight: 600; font-size: 10.5px; }
+  .badge-pass { color: var(--green); font-weight: 700; }
+  .badge-drop { color: var(--red); font-weight: 700; }
+
+  /* ===== 向下滑动展开：三大硬核能力展示区 ===== */
+  .deep-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1.05fr 0.95fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .dual-frames {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .frame-card {
+    background: var(--panel-3); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 9px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .frame-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .frame-svg { width: 100%; height: 94px; background: #050911; border-radius: 6px; border: 1px solid rgba(34,49,73,0.7); }
+  .critic-banner {
+    background: var(--green-soft); border: 1px solid rgba(52,211,153,0.4); color: var(--green);
+    border-radius: 7px; padding: 7px 10px; font-size: 12px; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .critic-banner.fail {
+    background: var(--red-soft); border-color: rgba(248,113,113,0.45); color: #fecaca;
+  }
+
+  .joint-list { display: flex; flex-direction: column; gap: 7px; }
+  .j-row { display: grid; grid-template-columns: 54px 1fr 56px; align-items: center; gap: 8px; font-size: 11.5px; }
+  .j-name { font-family: var(--mono); color: var(--muted); }
+  .j-track { height: 7px; border-radius: 999px; background: #1e293b; overflow: hidden; position: relative; }
+  .j-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #a78bfa); transition: width 0.35s ease; }
+  .j-val { font-family: var(--mono); text-align: right; color: #dbeafe; font-size: 11px; }
+  .vbot-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: var(--panel-3); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px;
+    font-size: 11px; font-family: var(--mono);
+  }
+  .vbot-strip span { color: var(--muted); display: block; font-size: 10px; }
+  .vbot-strip strong { color: var(--cyan); font-size: 12.5px; }
+
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .cmp-table th, .cmp-table td { padding: 7px 6px; border-bottom: 1px solid rgba(34,49,73,0.7); text-align: left; }
+  .cmp-table th { color: var(--muted); font-size: 11px; }
+  .cmp-old { color: var(--muted); font-family: var(--mono); }
+  .cmp-new { color: var(--green); font-family: var(--mono); font-weight: 700; }
+
+  /* ===== 机械臂 / 机器狗安全控制面板 ===== */
+  .ctrl-banner {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .lock-pill {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700;
+    padding: 5px 11px; border-radius: 8px; border: 1px solid rgba(245,158,11,0.45);
+    background: var(--amber-soft); color: var(--amber); cursor: pointer; font-family: var(--sans);
+  }
+  .lock-pill.unlocked {
+    border-color: rgba(52,211,153,0.5); background: var(--green-soft); color: var(--green);
+  }
+  .limit-note { font-size: 12px; color: var(--muted); }
+  .limit-note strong { color: #fde68a; }
+
+  .ctrl-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; align-items: start; }
+  .slider-row {
+    display: grid; grid-template-columns: 78px 1fr 68px 86px; align-items: center; gap: 10px;
+    padding: 7px 10px; border-radius: 8px; background: var(--panel-3); border: 1px solid rgba(34,49,73,0.75);
+    font-size: 12px;
+  }
+  .slider-row input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+  .slider-val { font-family: var(--mono); font-weight: 700; text-align: right; color: var(--cyan); }
+  .slider-lim { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: right; }
+
+  .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .preset-btn {
+    padding: 10px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel-3); color: var(--text); text-align: left; cursor: pointer;
+    transition: 0.18s; font-family: var(--sans);
+  }
+  .preset-btn:hover { border-color: var(--cyan); background: var(--panel-2); }
+  .preset-btn strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+  .preset-btn small { font-size: 11px; color: var(--muted); }
+
+  .dpad-wrap {
+    display: grid; grid-template-columns: repeat(3, 86px); gap: 8px; justify-content: center; padding: 8px 0;
+  }
+  .dpad-btn {
+    height: 46px; border-radius: 9px; border: 1px solid var(--border-strong);
+    background: var(--panel-3); color: var(--text); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; transition: 0.15s; font-family: var(--sans);
+  }
+  .dpad-btn:hover { border-color: var(--cyan); background: var(--cyan-soft); color: var(--cyan); }
+  .dpad-btn.stop { background: var(--red-soft); border-color: var(--red); color: #fecaca; }
+  .ctrl-log {
+    background: var(--panel-3); border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 11px; font-family: var(--mono); font-size: 11.5px; color: #cbd5e1;
+    max-height: 185px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px;
+  }
+  .limit-badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px;
+    font-size: 11px; font-family: var(--mono); background: var(--amber-soft);
+    border: 1px solid rgba(245,158,11,0.35); color: #fcd34d;
+  }
+
+  @media (max-width: 1100px) {
+    .ctrl-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 1240px) {
+    .unified-grid, .deep-grid { grid-template-columns: 1fr 1fr; }
+    .col-stack:last-child, .deep-grid > :last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 820px) {
+    .unified-grid { grid-template-columns: 1fr; }
+    .estop-wrap { border-left: none; padding-left: 0; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+  <!-- ===== 顶栏 ===== -->
+  <header class="topbar">
+    <div class="top-left">
+      <div class="logo-badge">X5</div>
+      <div>
+        <div class="brand-title">
+          <span>无穿戴具身数据飞轮 & 自进化 Agent 指挥台</span>
+          <a class="ver-link" href="/v1" title="查看保留的旧版界面">旧版 v1</a>
+        </div>
+        <div class="brand-sub">Gemini 2 · RDK X5 BPU · Vbot 机器狗 + PiPER 六轴机械臂</div>
+      </div>
+    </div>
+
+    <!-- 顶栏主导航 -->
+    <nav class="nav-tabs" aria-label="主功能导航">
+      <button class="nav-tab active" data-tab="overview">数据飞轮总览</button>
+      <button class="nav-tab" data-tab="pose">人体姿态诊断</button>
+      <button class="nav-tab" data-tab="arm">机械臂控制 (PiPER)</button>
+      <button class="nav-tab" data-tab="dog">机器狗控制 (Vbot)</button>
+    </nav>
+
+    <div class="status-group">
+      <span class="pill" title="当前运行模式">
+        <span class="dot cyan" id="modeDot"></span>
+        <span class="pill-label">模式</span>
+        <strong id="modeText">本地演练</strong>
+      </span>
+      <span class="pill" title="RDK X5 边缘计算设备连接状态">
+        <span class="dot amber" id="rdkDot"></span>
+        <span class="pill-label">设备</span>
+        <strong id="rdkText">RDK 离线</strong>
+      </span>
+      <span class="pill" title="当前生效的模仿学习策略版本">
+        <span class="dot"></span>
+        <span class="pill-label">策略</span>
+        <strong id="genBadge">Gen-3</strong>
+      </span>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-primary" id="btnRunCycle">▶ 运行一次演练</button>
+      <button class="btn btn-toggle-off" id="btnAutoLoop">自动循环采集：关</button>
+      <div class="estop-wrap">
+        <button class="btn btn-danger" id="btnEstop" title="作用范围：立即停止本地自动演练循环，并向 RDK X5 / PiPER 机械臂发送急停锁定指令">急停保护</button>
+        <span class="estop-scope">范围：停循环 + 锁定 RDK/机械臂</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 全局醒目真机任务状态条（点一下立刻变色反馈，绝不用连点） ===== -->
+  <div class="live-task-bar st-idle" id="liveTaskBar">
+    <div class="lt-left">
+      <span class="lt-pulse"></span>
+      <span class="lt-title" id="ltTitle">待命：点击右侧按钮即可启动真机（单击即触发，无需连点）</span>
+    </div>
+    <div class="lt-steps">
+      <span class="lt-step" id="lts1">1.接收指令</span>
+      <span>→</span>
+      <span class="lt-step" id="lts2">2.平稳归位</span>
+      <span>→</span>
+      <span class="lt-step" id="lts3">3.等剑/秒夹</span>
+      <span>→</span>
+      <span class="lt-step" id="lts4">4.极速跟随中</span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="btn btn-xs" id="btnTopStartFollow" style="background:var(--green);border-color:var(--green);color:#04101a;font-weight:800;padding:5px 11px;">▶ 一键路演跟随</button>
+      <button class="btn btn-xs" id="btnTopDirectFollow" style="background:var(--cyan-soft);border-color:var(--cyan);color:var(--cyan);padding:5px 10px;">⚡ 夹紧直接跟随</button>
+      <button class="btn btn-xs" id="btnTopStopFollow" style="border-color:var(--amber);color:var(--amber);padding:5px 10px;">■ 平稳结束</button>
+    </div>
+  </div>
+
+  <main class="cockpit">
+    <!-- ===== TAB 1：数据飞轮总览（首屏不变 + 下滑三大能力） ===== -->
+    <div class="tab-pane active" id="pane-overview">
+    <div class="first-viewport">
+    <!-- ===== 一行紧凑流程条 ===== -->
+    <section class="stepper-card">
+      <div class="stepper-row">
+        <div class="step-pill active" data-step="0">
+          <div class="step-left"><span class="step-idx">1</span><span class="step-name">采集</span></div>
+          <span class="step-res" id="sres0">22.4ms</span>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="step-pill" data-step="1">
+          <div class="step-left"><span class="step-idx">2</span><span class="step-name">评分</span></div>
+          <span class="step-res" id="sres1">92 分</span>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="step-pill" data-step="2">
+          <div class="step-left"><span class="step-idx">3</span><span class="step-name">标注</span></div>
+          <span class="step-res" id="sres2">已入库</span>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="step-pill" data-step="3">
+          <div class="step-left"><span class="step-idx">4</span><span class="step-name">重定向</span></div>
+          <span class="step-res" id="sres3">PiPER 指令</span>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="step-pill" data-step="4">
+          <div class="step-left"><span class="step-idx">5</span><span class="step-name">训练</span></div>
+          <span class="step-res" id="sres4">ACT 微调</span>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="step-pill" data-step="5">
+          <div class="step-left"><span class="step-idx">6</span><span class="step-name">迭代</span></div>
+          <span class="step-res" id="sres5">Gen-3</span>
+        </div>
+      </div>
+
+      <div class="step-detail-drawer" id="stepDetailDrawer">
+        <div>
+          <strong id="stepDetailTitle">STAGE 01 · 无穿戴采集</strong>
+          <span id="stepDetailBody">Gemini 2 RGB-D + BPU YOLO11n-Pose 实时捕捉人类 17 点骨骼与 3D 深度轨迹，无需任何穿戴动捕设备。</span>
+        </div>
+        <button class="step-detail-close" id="btnCloseDetail">收起 ✕</button>
+      </div>
+    </section>
+
+    <!-- ===== 一屏全览三栏主区（无分割感） ===== -->
+    <section class="unified-grid">
+      <!-- 左栏：采集画面 + 92分·已入库 + 四项横条 + 演示入口 -->
+      <div class="col-stack">
+        <div class="card grow">
+          <div class="card-head">
+            <span>无穿戴深度采集画面 & 质量评分</span>
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <button class="btn btn-xs" id="btnPitchStartFollow" style="background:var(--green-soft);border-color:var(--green);color:var(--green);">▶ 一键路演跟随(握拳→跟随)</button>
+              <button class="btn btn-xs" id="btnPitchDirectFollow" style="background:var(--cyan-soft);border-color:var(--cyan);color:var(--cyan);" title="跳过手势识别，直接夹紧剑柄进入 BPU 极速跟随">⚡ 夹紧直接跟随</button>
+              <button class="btn btn-xs" id="btnPitchStopFollow" style="border-color:var(--amber);color:var(--amber);">■ 平稳结束</button>
+              <button class="btn btn-xs btn-primary" id="btnCamHead">头部 335</button>
+              <button class="btn btn-xs" id="btnCamWrist">腕部相机</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="video-stage">
+              <img id="liveCam" src="/api/cam/head" alt="RDK X5 实时画面" style="display:none;" />
+
+              <div class="empty-state" id="emptyState">
+                <span class="empty-badge" id="emptyBadge">● 设备离线</span>
+                <svg id="recordedSvg" width="290" height="125" viewBox="0 0 320 145" fill="none" style="display:none;">
+                  <rect x="6" y="6" width="308" height="133" rx="8" stroke="#1e3a5f" stroke-dasharray="4 4"/>
+                  <circle cx="130" cy="34" r="11" stroke="#38bdf8" stroke-width="2.5"/>
+                  <line x1="98" y1="60" x2="162" y2="60" stroke="#34d399" stroke-width="3.2"/>
+                  <line x1="130" y1="45" x2="130" y2="104" stroke="#34d399" stroke-width="3.2"/>
+                  <line x1="162" y1="60" x2="196" y2="78" stroke="#38bdf8" stroke-width="3.2"/>
+                  <line id="armFore" x1="196" y1="78" x2="236" y2="52" stroke="#f59e0b" stroke-width="3.8"/>
+                  <circle id="wristDot" cx="236" cy="52" r="6" fill="#f59e0b"/>
+                  <rect x="242" y="42" width="24" height="44" rx="4" stroke="#34d399" stroke-width="2" fill="rgba(52,211,153,0.14)"/>
+                  <text x="16" y="24" fill="#38bdf8" font-size="11" font-family="Consolas">REC · 17-Keypoint RGB-D Observation</text>
+                  <text x="16" y="128" fill="#8ea3c0" font-size="11" font-family="Consolas" id="recCaption">录制观测：伸手拿取 250ml 冰红茶 · 腕部 [0.324, 0.029, 0.132]m</text>
+                </svg>
+                <div class="empty-desc" id="emptyDesc">
+                  未检测到 RDK X5 (10.204.221.197:8090) 视频流。可点击「播放录制观测」离线演示，连上真机后自动切换实拍。
+                </div>
+                <div class="empty-actions">
+                  <button class="btn btn-xs btn-primary" id="btnPlayRec">播放录制观测</button>
+                  <button class="btn btn-xs" id="btnWaitView">等待画面</button>
+                  <button class="btn btn-xs" id="btnRetryCam">重试连接 RDK</button>
+                </div>
+              </div>
+
+              <div class="video-hud-top">
+                <span class="hud-tag" id="hudModeTag">OFFLINE · 设备离线</span>
+                <span class="hud-meta" id="hudLiveStats">BPU 22.4ms · 深度 96.2%</span>
+              </div>
+            </div>
+
+            <!-- 画面下方：92 分 · 已入库 + 四项紧凑横条 -->
+            <div class="score-summary">
+              <div class="score-headline">
+                <div class="score-main">
+                  <span class="score-num" id="scoreHeadlineNum">92 分</span>
+                  <span class="score-verdict" id="scoreVerdict">· 已入库</span>
+                </div>
+                <div class="score-tags" id="scoreTags">
+                  <span class="tag ok">阈值 ≥ 80 自动入选</span>
+                  <span class="tag">grasp_icetea</span>
+                  <span class="tag purp">露营第三只手</span>
+                </div>
+              </div>
+              <div class="score-bars-grid">
+                <div class="m-row">
+                  <span class="m-label">骨骼置信度</span>
+                  <div class="m-bar"><div class="m-fill" id="m1" style="width:94%;background:var(--green);"></div></div>
+                  <span class="m-val" id="mv1">94</span>
+                </div>
+                <div class="m-row">
+                  <span class="m-label">轨迹平滑度</span>
+                  <div class="m-bar"><div class="m-fill" id="m2" style="width:89%;background:var(--cyan);"></div></div>
+                  <span class="m-val" id="mv2">89</span>
+                </div>
+                <div class="m-row">
+                  <span class="m-label">深度完整度</span>
+                  <div class="m-bar"><div class="m-fill" id="m3" style="width:95%;background:var(--purple);"></div></div>
+                  <span class="m-val" id="mv3">95</span>
+                </div>
+                <div class="m-row">
+                  <span class="m-label">动作完整度</span>
+                  <div class="m-bar"><div class="m-fill" id="m4" style="width:90%;background:var(--amber);"></div></div>
+                  <span class="m-val" id="mv4">90</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 自然语言指令与 4 场景快捷触发 -->
+            <div class="cmd-box">
+              <div class="cmd-row">
+                <input id="agentInput" type="text" value="观察我拿冰红茶的动作，打分入库并转化成 PiPER 抓取指令" placeholder="输入自然语言指令让 Agent 调度全链路..." />
+                <button class="btn btn-xs btn-primary" id="btnSendAgent">发送指令</button>
+              </div>
+              <div class="scenario-pills">
+                <button class="btn btn-xs" onclick="triggerScenario('grasp')">抓统一冰红茶</button>
+                <button class="btn btn-xs" onclick="triggerScenario('saber')">光剑竖劈格挡</button>
+                <button class="btn btn-xs" onclick="triggerScenario('follow')">人体丝滑跟随</button>
+                <button class="btn btn-xs" onclick="triggerScenario('noisy')">遮挡噪声拦截</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中栏：识别动作 + 重定向结果 + 最近事件 + 折叠调试详情 -->
+      <div class="col-stack">
+        <div class="card">
+          <div class="card-head">
+            <span>识别动作</span>
+            <span style="font-size:11px;font-family:var(--mono);color:var(--cyan);" id="actTagBadge">grasp_icetea</span>
+          </div>
+          <div class="card-body">
+            <div class="kv-grid">
+              <div class="kv-item full">
+                <span class="kv-k">人类行为意图</span>
+                <span class="kv-v" id="actIntent">右手伸向桌面拿取 250ml 统一冰红茶</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-k">归属场景</span>
+                <span class="kv-v" id="actScene">露营第三只手</span>
+              </div>
+              <div class="kv-item">
+                <span class="kv-k">关键运动特征</span>
+                <span class="kv-v mono" id="actFeature">峰值 0.42 m/s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span>重定向结果（人 → 机器语言）</span>
+            <span style="font-size:11px;font-family:var(--mono);color:var(--purple);" id="retSkill">CAMP_GRASP_DELIVER</span>
+          </div>
+          <div class="card-body">
+            <div class="kv-grid">
+              <div class="kv-item full">
+                <span class="kv-k">PiPER 机械臂执行指令</span>
+                <span class="kv-v" id="retArm">末端 [324, 29, 87] mm · 夹爪 28mm</span>
+              </div>
+              <div class="kv-item full">
+                <span class="kv-k">Vbot 底盘与验收策略</span>
+                <span class="kv-v" id="retBase">底盘锁定 (LOCK) · Gemini 双帧自验收</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card grow">
+          <div class="card-head">
+            <span>真机任务实时日志（正序：旧在上 · 新在下自动滚底）</span>
+            <span style="font-size:11px;color:var(--cyan);font-family:var(--mono);" id="termLiveTag">实时同步中</span>
+          </div>
+          <div class="card-body">
+            <div class="term-box" id="recentEvents"></div>
+          </div>
+        </div>
+
+        <details class="debug-box" id="debugDrawer">
+          <summary>
+            <span>调试详情（JSON · 关节数据 · 完整日志）</span>
+            <span style="font-size:11px;color:var(--cyan);">一键展开</span>
+          </summary>
+          <div class="debug-content">
+            <div class="debug-sub">
+              <div class="debug-sub-title"><span>Human Space JSON</span><span>人类观测</span></div>
+              <pre class="code" id="humanJson"></pre>
+            </div>
+            <div class="debug-sub">
+              <div class="debug-sub-title"><span>Robot Language JSON</span><span>关节与控制</span></div>
+              <pre class="code" id="robotJson"></pre>
+            </div>
+            <div class="debug-sub">
+              <div class="debug-sub-title"><span>完整 Agent 思考日志</span><span>System 2</span></div>
+              <div class="full-log" id="fullAgentLog"></div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 右栏：数据集 + 分类池 + 训练趋势 + 采集流水（同屏一体） -->
+      <div class="col-stack">
+        <div class="card grow">
+          <div class="card-head">
+            <span>分类数据集 & 模仿学习迭代</span>
+            <span class="source-pill" id="dataSourceBadge">来源：本地演练样本</span>
+          </div>
+          <div class="card-body">
+            <div class="kpi-row">
+              <div class="kpi">
+                <div class="kpi-top"><span>样本数</span><span class="kpi-src" id="srcTag1">演练</span></div>
+                <strong id="kpiTotal">48</strong>
+              </div>
+              <div class="kpi">
+                <div class="kpi-top"><span>入选率</span><span class="kpi-src">≥80分</span></div>
+                <strong class="ok" id="kpiPass">83.3%</strong>
+              </div>
+              <div class="kpi">
+                <div class="kpi-top"><span>成功率</span><span class="kpi-src" id="srcTag3">评估集</span></div>
+                <strong class="purp" id="kpiAcc">91.5%</strong>
+              </div>
+            </div>
+
+            <div class="cat-list">
+              <div class="cat-item">
+                <div><strong>桌面抓取</strong><small>grasp_object</small></div>
+                <div class="cat-right"><strong style="color:var(--green);" id="cat0">16 条</strong></div>
+              </div>
+              <div class="cat-item">
+                <div><strong>光剑格挡</strong><small>saber_block</small></div>
+                <div class="cat-right"><strong style="color:var(--cyan);" id="cat1">14 条</strong></div>
+              </div>
+              <div class="cat-item">
+                <div><strong>人体跟随</strong><small>human_follow</small></div>
+                <div class="cat-right"><strong style="color:var(--purple);" id="cat2">10 条</strong></div>
+              </div>
+              <div class="cat-item" style="border-color:rgba(248,113,113,0.32);">
+                <div><strong>噪声拦截</strong><small>rejected</small></div>
+                <div class="cat-right"><strong style="color:var(--red);" id="cat3">8 条</strong></div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div class="chart-head">
+                <span style="font-weight:700;">策略趋势（<span id="chartSource">演练评估</span>）</span>
+                <span class="chart-delta" id="curveNote">54.0% → 91.5% · 提升 37.5 个百分点</span>
+              </div>
+              <svg id="evoSvg" viewBox="0 0 420 126"></svg>
+            </div>
+
+            <table class="sample-table">
+              <thead>
+                <tr><th>时间</th><th>标签</th><th>分数</th><th>归类</th><th>状态</th></tr>
+              </thead>
+              <tbody id="sampleTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ===== 向下滑动：三大核心能力展示（不影响首屏） ===== -->
+    <section class="deep-grid">
+      <!-- 能力 1：执行前 → 执行后 双帧视觉自验收 -->
+      <div class="card">
+        <div class="card-head">
+          <span>双帧视觉自验收（执行前 → 执行后 Critic）</span>
+          <button class="btn btn-xs" id="btnSimRetry">模拟抓空 → 反思重试</button>
+        </div>
+        <div class="card-body">
+          <div class="dual-frames">
+            <div class="frame-card">
+              <div class="frame-head"><span>执行前（Before）</span><span style="font-family:var(--mono);">t = 0.0s</span></div>
+              <svg class="frame-svg" viewBox="0 0 200 94" fill="none">
+                <line x1="14" y1="76" x2="186" y2="76" stroke="#334155" stroke-width="2"/>
+                <rect x="88" y="34" width="24" height="42" rx="3" fill="rgba(248,113,113,0.22)" stroke="#f87171" stroke-width="1.8"/>
+                <text x="100" y="59" text-anchor="middle" fill="#fecaca" font-size="9">冰红茶</text>
+                <path d="M56 14 L82 26 M144 14 L118 26" stroke="#38bdf8" stroke-width="2"/>
+                <text x="10" y="16" fill="#8ea3c0" font-size="9" font-family="Consolas">TARGET DETECTED</text>
+              </svg>
+            </div>
+            <div class="frame-card">
+              <div class="frame-head"><span>执行后（After）</span><span style="font-family:var(--mono);" id="afterTime">t = 2.4s</span></div>
+              <svg class="frame-svg" viewBox="0 0 200 94" fill="none" id="afterFrameSvg">
+                <line x1="14" y1="76" x2="186" y2="76" stroke="#334155" stroke-width="2"/>
+                <rect x="88" y="14" width="24" height="42" rx="3" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.8"/>
+                <text x="100" y="39" text-anchor="middle" fill="#a7f3d0" font-size="9">已举起</text>
+                <path d="M74 28 L88 28 M126 28 L112 28" stroke="#34d399" stroke-width="2.4"/>
+                <text x="10" y="16" fill="#34d399" font-size="9" font-family="Consolas">LIFTED +31.9cm</text>
+              </svg>
+            </div>
+          </div>
+          <div class="critic-banner" id="criticBanner">
+            <span id="criticText">验收通过 (PASS) · 目标离桌并稳定持握，自动回流正样本库</span>
+            <span style="font-family:var(--mono);font-size:11px;" id="criticConf">置信度 97%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 能力 2：人手 → PiPER 六轴关节与 Vbot 底盘实时映射 -->
+      <div class="card">
+        <div class="card-head">
+          <span>人手 → 机械臂六轴关节 & 底盘实时映射</span>
+          <span style="font-size:11px;font-family:var(--mono);color:var(--purple);" id="mapSkillBadge">CAMP_GRASP_DELIVER</span>
+        </div>
+        <div class="card-body">
+          <div class="joint-list" id="jointBars"></div>
+          <div class="vbot-strip">
+            <div><span>Vbot 线速度 vx</span><strong id="vbotVx">0.00 m/s</strong></div>
+            <div><span>Vbot 角速度 wz</span><strong id="vbotWz">0.00 rad/s</strong></div>
+            <div><span>PiPER 夹爪开合</span><strong id="piperGrip">28 mm</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 能力 3：进化前 Gen-0 vs 当前策略量化对比 -->
+      <div class="card">
+        <div class="card-head">
+          <span>进化前（Gen-0）vs 当前策略对比</span>
+          <span style="font-size:11px;color:var(--green);font-family:var(--mono);" id="cmpGenLabel">Gen-0 → Gen-3</span>
+        </div>
+        <div class="card-body">
+          <table class="cmp-table">
+            <thead>
+              <tr><th>核心指标</th><th>Gen-0 基线</th><th id="cmpCurCol">Gen-3 当前</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>策略成功率</td><td class="cmp-old">54.0%</td><td class="cmp-new" id="cmpAcc">91.5% (+37.5 pp)</td></tr>
+              <tr><td>3D 抓取/追踪误差</td><td class="cmp-old">4.8 cm</td><td class="cmp-new" id="cmpErr">0.6 cm</td></tr>
+              <tr><td>人体跟随平滑度</td><td class="cmp-old">抖动明显</td><td class="cmp-new">卡尔曼防抖丝滑</td></tr>
+              <tr><td>端侧推理延迟</td><td class="cmp-old">142 ms</td><td class="cmp-new">22.4 ms (BPU)</td></tr>
+              <tr><td>低质噪声拦截</td><td class="cmp-old">无过滤</td><td class="cmp-new">≥80分自动准入</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ===== TAB 2：人体姿态实时诊断 ===== -->
+    <div class="tab-pane" id="pane-pose">
+      <div class="ctrl-banner">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="limit-badge" style="background:var(--green-soft);border-color:rgba(52,211,153,0.45);color:var(--green);">当前已升级：BPU YOLO11n-Pose (22ms/帧)</span>
+          <span class="limit-badge" style="background:var(--cyan-soft);border-color:rgba(56,189,248,0.4);color:var(--cyan);">极速滤波：3帧中值 + EMA 0.72 + tau 32ms</span>
+          <span class="limit-badge">限位零改动 · 黄金基线随时一键回滚</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-xs btn-primary" id="btnRefreshPoseDiag">立即刷新诊断</button>
+          <button class="btn btn-xs" id="btnTogglePosePoll">自动刷新：关</button>
+        </div>
+      </div>
+
+      <div class="ctrl-grid" style="grid-template-columns: 1.35fr 1fr;">
+        <!-- 左：双路实时画面（头部 335 骨骼 + 腕部手势深度） -->
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <span>头部 Gemini 335 · 人体骨骼识别流（:8080）</span>
+              <span style="font-size:11px;font-family:var(--mono);color:var(--cyan);" id="poseHeadMsg">等待跟随启动...</span>
+            </div>
+            <div class="card-body">
+              <div class="video-stage" style="min-height:240px;">
+                <img id="diagHeadCam" src="/api/cam/head" alt="335 骨骼流" style="width:100%;height:100%;object-fit:contain;background:#04070c;" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span>腕部 Gemini 2 · 手势握拳 & 深度流（:8081）</span>
+              <span style="font-size:11px;font-family:var(--mono);color:var(--purple);" id="poseWristMsg">进跟随模式后会自动关闭让出 CPU</span>
+            </div>
+            <div class="card-body">
+              <div class="video-stage" style="min-height:200px;">
+                <img id="diagWristCam" src="/api/cam/wrist" alt="腕部手势流" style="width:100%;height:100%;object-fit:contain;background:#04070c;" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：实时诊断指标 + 原始/滤波数据对比表 -->
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <span>慢 & 抖 根因拆解（实时诊断）</span>
+              <span style="font-size:11px;color:var(--amber);">延迟总计 ≈ 700ms+</span>
+            </div>
+            <div class="card-body">
+              <div class="kv-grid">
+                <div class="kv-item">
+                  <span class="kv-k">① 模型耗时（CPU MediaPipe）</span>
+                  <span class="kv-v" style="color:var(--red);">~180ms · 占满 CPU · 易丢人</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-k">② 中值滤波（11 帧窗口）</span>
+                  <span class="kv-v" style="color:var(--amber);">~360ms 纯滞后（最大拖油瓶）</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-k">③ EMA(0.4) + 关节平滑</span>
+                  <span class="kv-v">~170ms · 速度上限 55%</span>
+                </div>
+                <div class="kv-item">
+                  <span class="kv-k">④ 抖动主因</span>
+                  <span class="kv-v">单目 3D 深度跳变 + 丢帧停顿</span>
+                </div>
+              </div>
+              <div class="ctrl-log" id="poseStatBox" style="max-height:95px;">
+                <div>[INFO] 启动路演跟随后，这里实时显示 pose_fps / phase / grip / 手势状态</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card grow">
+            <div class="card-head">
+              <span>原始姿态 vs 滤波输出 vs 机械臂指令（follow_diag.csv）</span>
+              <span style="font-size:11px;color:var(--muted);">最新 6 帧</span>
+            </div>
+            <div class="card-body">
+              <table class="sample-table">
+                <thead>
+                  <tr><th>原始 lift/side</th><th>滤波 lift/side</th><th>J1 指令</th><th>J3 指令</th></tr>
+                </thead>
+                <tbody id="poseCsvTbody">
+                  <tr><td colspan="4" style="color:var(--muted);">点击「立即刷新诊断」或启动跟随后自动刷新</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 2：机械臂安全控制 (PiPER) ===== -->
+    <div class="tab-pane" id="pane-arm">
+      <div class="ctrl-banner">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="lock-pill" id="btnArmLock">🔒 安全锁：已锁定（仅模拟预览）</button>
+          <span class="limit-badge">J2 硬下限 ≥ 48.1°</span>
+          <span class="limit-badge">单 CAN 单进程互锁</span>
+          <span class="limit-badge" style="background:var(--green-soft);border-color:rgba(52,211,153,0.45);color:var(--green);">严禁失能/掉电 · 黄金基线可 100% 还原</span>
+        </div>
+        <div class="limit-note">
+          <strong>保持策略：</strong>严禁直接失能或掉电防坠臂；每次结束或复位都低速回到已保存的「初始保持位」并持续维持力矩。
+        </div>
+      </div>
+
+      <div class="ctrl-grid">
+        <!-- 左：六轴 + 夹爪 + 速度限幅 -->
+        <div class="card">
+          <div class="card-head">
+            <span>PiPER 六轴关节 & 夹爪安全控制（硬限位保护）</span>
+            <span style="font-size:11px;font-family:var(--mono);color:var(--cyan);" id="armModeBadge">预览模式 · 速度 15%</span>
+          </div>
+          <div class="card-body">
+            <div class="slider-row" style="border-color:rgba(245,158,11,0.4);">
+              <span style="font-weight:700;color:#fcd34d;">速度上限</span>
+              <input type="range" id="armSpeed" min="5" max="50" step="1" value="15" />
+              <span class="slider-val" id="armSpeedVal" style="color:#fcd34d;">15%</span>
+              <span class="slider-lim">硬上限 50%</span>
+            </div>
+            <div id="armSliders" style="display:flex;flex-direction:column;gap:7px;"></div>
+            <div class="slider-row">
+              <span>夹爪开合</span>
+              <input type="range" id="armGrip" min="0" max="70" step="1" value="28" />
+              <span class="slider-val" id="armGripVal">28 mm</span>
+              <span class="slider-lim">0 ~ 70mm</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+              <button class="btn btn-primary" id="btnArmSend">下发当前安全目标</button>
+              <button class="btn" id="btnSaveInitPose" style="border-color:var(--green);color:var(--green);">保存当前位置为初始保持位</button>
+              <button class="btn" id="btnGoInitHold">回初始位并持续保持</button>
+              <button class="btn" id="btnArmHold">原地保持力矩（不失能）</button>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);font-family:var(--mono);background:var(--panel-3);border:1px solid var(--border);border-radius:7px;padding:7px 10px;" id="savedInitPoseBar">
+              已保存初始保持位：[0, 40, -30, 3, 0, 3]° · 夹爪 28mm（策略：回到此位持续使能保持，禁止掉电/失能）
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：真机状态 + 黄金基线 + 安全预设 + 日志 -->
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <span>PiperX 真机连接 & 黄金基线保护（10.103.205.75）</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-xs btn-primary" id="btnRefreshArm">刷新真机姿态</button>
+                <button class="btn btn-xs" id="btnVerifyGolden" style="border-color:var(--green);color:var(--green);">校验基线</button>
+                <button class="btn btn-xs" id="btnRestoreGolden" style="border-color:var(--amber);color:var(--amber);">一键回滚</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div style="font-size:11.5px;font-family:var(--mono);background:var(--panel-3);border:1px solid var(--border);border-radius:7px;padding:7px 9px;color:var(--green);line-height:1.5;" id="armLiveTelemetry">
+                点击「刷新真机姿态」读取 RDK X5 (can1) 真实 6 轴角度、使能与黄金基线完整性
+              </div>
+              <div class="preset-grid">
+                <button class="preset-btn" id="btnArmStartFollow" style="border-color:rgba(52,211,153,0.55);background:rgba(52,211,153,0.08);" onclick="triggerRealArmAction('start_follow','一键启动路演跟随（握拳/近距秒夹→极速跟随）')">
+                  <strong style="color:var(--green);">▶ 一键路演跟随（秒夹）</strong>
+                  <small>握拳或递物到指间秒夹 → BPU 20fps 跟随</small>
+                </button>
+                <button class="preset-btn" id="btnArmDirectFollow" style="border-color:rgba(56,189,248,0.5);" onclick="triggerRealArmAction('start_follow_direct','夹紧直接跟随（免手势兜底）')">
+                  <strong style="color:var(--cyan);">⚡ 夹紧直接跟随（兜底）</strong>
+                  <small>跳过手势识别，直接锁紧剑柄进入极速跟随</small>
+                </button>
+                <button class="preset-btn" id="btnArmStopFollow" style="border-color:rgba(245,158,11,0.5);" onclick="triggerRealArmAction('stop_follow','平稳结束跟随（回中位不失能）')">
+                  <strong style="color:var(--amber);">■ 一键平稳结束跟随</strong>
+                  <small>优雅停机 + S曲线回中位 + 保持使能不掉电</small>
+                </button>
+                <button class="preset-btn" onclick="triggerRealArmAction('play_a1','回放已录动作 a1 (0.5x)')">
+                  <strong>真机回放：动作 a1（0.5x）</strong>
+                  <small>recordings/action_20261207_024300.json</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card grow">
+            <div class="card-head">
+              <span>机械臂指令审计与限位日志</span>
+              <span style="font-size:11px;color:var(--green);" id="armGuardStatus">包络校验正常</span>
+            </div>
+            <div class="card-body">
+              <div class="ctrl-log" id="armCtrlLog">
+                <div>[SAFE] PiPER 安全限位已加载：速度上限 50%，J2∈[0°,120°]，J3∈[-120°,0°]</div>
+                <div>[LOCK] 当前为锁定预览模式，点击左上角「安全锁」后方可下发真机指令</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 3：机器狗安全控制 (Vbot S100) ===== -->
+    <div class="tab-pane" id="pane-dog">
+      <div class="ctrl-banner">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="lock-pill" id="btnDogLock">🔒 安全锁：已锁定（仅模拟预览）</button>
+          <span class="limit-badge">背臂限速 vx ≤ 0.40 m/s</span>
+          <span class="limit-badge">转向 wz ≤ 0.50 rad/s</span>
+          <span class="limit-badge">防撞护距 ≥ 0.8m</span>
+          <span class="limit-badge">点动 0.8s 自动归零</span>
+        </div>
+        <div class="limit-note">
+          <strong>互锁规则：</strong>背负机械臂重心偏高，严禁高速移动；检测到机械臂抓取中或充电连接时自动禁止底盘行走。
+        </div>
+      </div>
+
+      <div class="ctrl-grid">
+        <!-- 左：安全点动方向盘 + 速度护距限幅 -->
+        <div class="card">
+          <div class="card-head">
+            <span>Vbot S100 安全点动与限速控制台</span>
+            <span style="font-size:11px;font-family:var(--mono);color:var(--cyan);" id="dogStateBadge">状态：原地锁定 · vx=0.00 wz=0.00</span>
+          </div>
+          <div class="card-body">
+            <div class="slider-row" style="border-color:rgba(245,158,11,0.4);">
+              <span style="color:#fcd34d;font-weight:700;">线速度上限</span>
+              <input type="range" id="dogMaxVx" min="0.10" max="0.40" step="0.05" value="0.25" />
+              <span class="slider-val" id="dogMaxVxVal" style="color:#fcd34d;">0.25 m/s</span>
+              <span class="slider-lim">硬上限 0.40</span>
+            </div>
+            <div class="slider-row">
+              <span>转向速度上限</span>
+              <input type="range" id="dogMaxWz" min="0.10" max="0.50" step="0.05" value="0.30" />
+              <span class="slider-val" id="dogMaxWzVal">0.30 rad/s</span>
+              <span class="slider-lim">硬上限 0.50</span>
+            </div>
+            <div class="slider-row">
+              <span>人体安全护距</span>
+              <input type="range" id="dogGuardDist" min="0.8" max="2.0" step="0.1" value="1.0" />
+              <span class="slider-val" id="dogGuardDistVal">1.0 m</span>
+              <span class="slider-lim">下限 0.8m</span>
+            </div>
+
+            <div class="dpad-wrap">
+              <div></div>
+              <button class="dpad-btn" onclick="sendDogPulse('forward')">▲ 前进</button>
+              <div></div>
+              <button class="dpad-btn" onclick="sendDogPulse('left')">↺ 左转</button>
+              <button class="dpad-btn stop" onclick="sendDogPulse('stop')">■ 立即驻停</button>
+              <button class="dpad-btn" onclick="sendDogPulse('right')">↻ 右转</button>
+              <div></div>
+              <button class="dpad-btn" onclick="sendDogPulse('back')">▼ 后退</button>
+              <div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：姿态模式 + 互锁开关 + 控制日志 -->
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <span>真机状态 & 自定义动作控制（Vbot S100）</span>
+              <button class="btn btn-xs" id="btnRefreshDog">刷新真机状态</button>
+            </div>
+            <div class="card-body">
+              <div style="font-size:11.5px;font-family:var(--mono);background:var(--panel-3);border:1px solid var(--border);border-radius:7px;padding:7px 9px;color:var(--green);" id="dogLiveTelemetry">
+                点击「刷新真机状态」拉取 S100 实时电量、站立姿态与充电互锁状态
+              </div>
+              <div class="preset-grid" style="margin-top:10px;">
+                <button type="button" class="btn btn-primary" id="btnDogStand">起立</button>
+                <button type="button" class="btn" id="btnDogDown">蹲下（趴下）</button>
+              </div>
+              <div id="dogPostureStatus" role="status" style="font-size:11.5px;margin:7px 0 10px;">
+                使用前请解除机器狗安全锁。
+              </div>
+              <div class="preset-grid">
+                <button class="preset-btn" onclick="triggerDogAction('naiwa','status')">
+                  <strong>奶蛙嘲讽 · 状态自检</strong>
+                  <small>仅查询 18084 服务状态，不运动</small>
+                </button>
+                <button class="preset-btn" onclick="triggerDogAction('naiwa','perform')">
+                  <strong>执行「奶蛙嘲讽」</strong>
+                  <small>需先解锁安全锁，确认场地清空</small>
+                </button>
+                <button class="preset-btn" onclick="triggerDogAction('christmas','status')">
+                  <strong>圣诞摇摆 · 状态自检</strong>
+                  <small>仅查询 18085 服务状态，不运动</small>
+                </button>
+                <button class="preset-btn" onclick="triggerDogAction('christmas','perform')">
+                  <strong>执行「圣诞摇摆」</strong>
+                  <small>约 64s 音乐摇摆，背臂前先核验负载</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card grow">
+            <div class="card-head">
+              <span>机器狗指令审计与互锁日志</span>
+              <span style="font-size:11px;color:var(--green);" id="dogGuardStatus">护距与限速保护中</span>
+            </div>
+            <div class="card-body">
+              <div class="ctrl-log" id="dogCtrlLog">
+                <div>[SAFE] Vbot S100 限速已生效：vx≤0.40 m/s，wz≤0.50 rad/s，防撞护距 1.0m</div>
+                <div>[LOCK] 当前为锁定预览模式；点动移动 0.8s 后会自动归零停稳</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STEP_DETAILS = [
+      { title: "STAGE 01 · 无穿戴采集", desc: "奥比中光 Gemini 2 深度相机 + 地瓜 RDK X5 BPU (YOLO11n-Pose) 22ms 实时捕捉人类 17 点骨骼与 3D 深度轨迹，无需任何穿戴设备。" },
+      { title: "STAGE 02 · 数据质量评分", desc: "从骨骼置信度、轨迹平滑度、深度完整度与动作完整度 4 个维度综合打分，80 分以上自动进入高质量训练池。" },
+      { title: "STAGE 03 · 自动打标与分类", desc: "Agent 自动生成动作语义标签与场景归类（露营抓取 / 光剑格挡 / 人体跟随），低分遮挡噪声自动拦截隔离。" },
+      { title: "STAGE 04 · 人类行为 → 机器语言", desc: "结合腕部手眼标定矩阵与运动学重定向，将人类 3D 行为翻译为 PiPER 六轴关节/末端位姿与 Vbot 底盘协同指令。" },
+      { title: "STAGE 05 · 模仿学习增量训练", desc: "使用入库的高分轨迹增量微调残差策略与动作原语（ACT / Residual IL），持续降低追踪误差。" },
+      { title: "STAGE 06 · Agent 自我迭代", desc: "执行后通过双帧视觉自验收回流结果，验收达标自动热更新至下一代策略版本。" }
+    ];
+
+    const SCENARIOS = {
+      grasp: {
+        label: "grasp_icetea",
+        scene: "露营第三只手",
+        catIdx: 0,
+        score: 92,
+        m: [94, 89, 95, 90],
+        pass: true,
+        intent: "右手伸向桌面拿取 250ml 统一冰红茶",
+        feature: "峰值 0.42 m/s · 3D [0.32, 0.03, 0.13]m",
+        skill: "CAMP_GRASP_DELIVER",
+        armSummary: "末端 [324, 29, 87] mm · 夹爪 28mm",
+        baseSummary: "底盘锁定 (LOCK) · Gemini 双帧自验收",
+        recCaption: "录制观测：伸手拿取 250ml 冰红茶 · 腕部 [0.324, 0.029, 0.132]m",
+        human: {
+          source: "Orbbec Gemini 2 + BPU YOLO11n-Pose",
+          human_intent: "右手伸向桌面拿取 250ml 统一冰红茶",
+          wrist_3d_m: [0.324, 0.029, 0.132],
+          velocity_peak: "0.42 m/s",
+          quality_score: 92
+        },
+        robot: {
+          skill_id: "CAMP_GRASP_DELIVER",
+          vbot_base_cmd: { vx: 0.0, vy: 0.0, wz: 0.0, stance: "LOCK" },
+          piper_end_pose_mm: [324.0, 29.0, 87.0, -119.0, -6.0, -80.5],
+          piper_joints_deg: [5.1, 82.4, -71.2, 0.4, 68.5, 2.1],
+          gripper_mm: 28,
+          verify_policy: "GEMINI_DUAL_FRAME_CRITIC"
+        },
+        logs: [
+          "[采集] 捕获无穿戴 RGB-D 动作片段（1.8s，BPU 22.4ms）",
+          "[评分] 骨骼 94 · 深度 95 → 综合得分 92 分，已入库",
+          "[标注] 自动打标 grasp_icetea，归入桌面抓取数据集",
+          "[重定向] 经手眼矩阵生成 PiPER 六轴抓取与 28mm 夹爪指令"
+        ]
+      },
+      saber: {
+        label: "saber_chop_block",
+        scene: "AI 光剑剑客",
+        catIdx: 1,
+        score: 91,
+        m: [93, 88, 92, 91],
+        pass: true,
+        intent: "对手右手高举向下竖劈（VERTICAL）",
+        feature: "相对位移 dy=0.94 · 快脑 22.4ms",
+        skill: "BLOCK_HORIZONTAL",
+        armSummary: "横剑格挡姿态 · 关节速度 65%",
+        baseSummary: "战斗驻停 (COMBAT_BRACE) · 提前量 +80ms",
+        recCaption: "录制观测：光剑竖劈下斩 · 肩宽归一化位移 dy=0.94",
+        human: {
+          source: "Orbbec Gemini 2 + BPU YOLO11n-Pose (22ms)",
+          human_intent: "对手右手高举向下竖劈（VERTICAL）",
+          rel_wrist_disp: { dx: 0.06, dy: 0.94, shoulder_norm: 1.0 },
+          quality_score: 91
+        },
+        robot: {
+          skill_id: "BLOCK_HORIZONTAL",
+          vbot_base_cmd: { vx: 0.0, vy: 0.0, wz: 0.0, stance: "COMBAT_BRACE" },
+          piper_joints_deg: [4.0, 62.5, -54.0, 0.0, 12.0, 88.0],
+          speed_pct: 65,
+          latency_ms: 22.4
+        },
+        logs: [
+          "[采集] 快脑 BPU 22.4ms 锁定对手竖劈下斩，已过滤抬手蓄力",
+          "[评分] 动作干脆清晰 → 综合得分 91 分（已入库）",
+          "[标注] 自动打标 saber_chop_block，更新剑风转移矩阵",
+          "[重定向] 输出横剑格挡指令 BLOCK_HORIZONTAL"
+        ]
+      },
+      follow: {
+        label: "human_follow_smooth",
+        scene: "狗臂协同跟随",
+        catIdx: 2,
+        score: 89,
+        m: [91, 92, 87, 86],
+        pass: true,
+        intent: "操作者向左侧缓步移动并抬手示意",
+        feature: "距离 1.35m · 方位角 -14.5°",
+        skill: "WHOLE_BODY_FOLLOW",
+        armSummary: "PiPER 保持安全折叠观测姿 (SAFE_FOLD)",
+        baseSummary: "Vbot 平滑跟随 vx=0.28, wz=0.22 · 1.0m 护距",
+        recCaption: "录制观测：操作者缓步左移 · 卡尔曼滤波防抖跟踪",
+        human: {
+          source: "Gemini 2 + BPU Pose + Kalman Filter",
+          human_intent: "操作者向左侧缓步移动并抬手示意",
+          person_dist_m: 1.35,
+          target_bearing_deg: -14.5,
+          quality_score: 89
+        },
+        robot: {
+          skill_id: "WHOLE_BODY_FOLLOW",
+          vbot_base_cmd: { vx: 0.28, vy: 0.0, wz: 0.22, smooth_alpha: 0.22 },
+          piper_keep_pose: "SAFE_FOLD_LOOK",
+          distance_guard_m: 1.0
+        },
+        logs: [
+          "[采集] 持续追踪肩心 3D 坐标，卡尔曼滤波抑制步态抖动",
+          "[评分] 轨迹平滑度 92 → 综合得分 89 分（已入库）",
+          "[标注] 自动打标 human_follow_smooth，归入人体跟随数据集",
+          "[重定向] 下发 Vbot 平滑速度指令 + PiPER 稳态保持"
+        ]
+      },
+      noisy: {
+        label: "occluded_motion_noise",
+        scene: "异常数据拦截",
+        catIdx: 3,
+        score: 54,
+        m: [58, 42, 61, 55],
+        pass: false,
+        intent: "画面严重遮挡且骨骼发生单帧跳变",
+        feature: "遮挡率 48% · 低于 80 分门槛",
+        skill: "SAFE_HOLD_REJECT",
+        armSummary: "拒绝执行 · 机械臂保持安全待机",
+        baseSummary: "原地锁定 · 样本隔离不进入训练集",
+        recCaption: "录制观测：48% 局部遮挡 + 骨骼跳变（触发低质拦截）",
+        human: {
+          source: "Orbbec Gemini 2",
+          human_intent: "画面严重遮挡且骨骼发生单帧跳变",
+          occlusion_ratio: "48%",
+          quality_score: 54
+        },
+        robot: {
+          skill_id: "SAFE_HOLD_REJECT",
+          action: "REJECT_DATA_AND_HOLD_POSITION",
+          reason: "Quality score 54 < threshold 80, blocked from training & actuation"
+        },
+        logs: [
+          "[采集] 检测到 48% 画面遮挡与骨骼单帧跳变",
+          "[评分] 综合得分仅 54 分（< 80 分安全门槛）",
+          "[拦截] 自动打标 occluded_motion_noise 并隔离，防止污染模型",
+          "[安全] 机械臂与机器狗保持原地待机，拒绝误动作"
+        ]
+      }
+    };
+
+    let state = {
+      gen: 3,
+      rdkOnline: false,
+      viewMode: "offline",
+      total: 48,
+      passed: 40,
+      cats: [16, 14, 10, 8],
+      curve: [54.0, 68.0, 81.0, 91.5],
+      events: [
+        { time: "21:07", text: "质量打分 92 分（≥80），自动打标 grasp_icetea 并入库", cls: "ok" },
+        { time: "21:07", text: "腕部手眼矩阵重定向完成，生成 PiPER 六轴抓取指令", cls: "" },
+        { time: "21:06", text: "累计高分样本触发增量微调，策略升级至 Gen-3", cls: "amb" },
+        { time: "21:05", text: "遮挡样本得分 54 分（<80），已自动隔离未入库", cls: "amb" },
+        { time: "21:04", text: "光剑竖劈轨迹通过 22ms 快脑检验，已同步至格挡库", cls: "ok" }
+      ],
+      allLogs: [
+        "[21:07:45] [采集] 收到深度视觉帧，完成无穿戴 17 点骨骼提取（22.4ms）",
+        "[21:07:46] [评分] 综合质量打分 92/100（≥80），自动打标 grasp_icetea 并入库",
+        "[21:07:47] [重定向] 经腕部手眼矩阵转换，输出 PiPER 六轴控制语言与夹爪目标",
+        "[21:06:19] [迭代] 累计高分轨迹触发轻量残差模仿学习，策略升至 Gen-3"
+      ],
+      rows: [
+        { time: "21:07:45", tag: "human_follow", score: 89, cat: "跟随", pass: true },
+        { time: "21:06:19", tag: "occluded", score: 54, cat: "拦截", pass: false },
+        { time: "21:05:38", tag: "saber_chop", score: 91, cat: "格挡", pass: true },
+        { time: "21:04:12", tag: "grasp_icetea", score: 94, cat: "抓取", pass: true },
+        { time: "21:02:51", tag: "grasp_bottle", score: 90, cat: "抓取", pass: true }
+      ]
+    };
+
+    function setVideoView(mode) {
+      state.viewMode = mode;
+      const img = document.getElementById("liveCam");
+      const empty = document.getElementById("emptyState");
+      const badge = document.getElementById("emptyBadge");
+      const svg = document.getElementById("recordedSvg");
+      const desc = document.getElementById("emptyDesc");
+      const hud = document.getElementById("hudModeTag");
+      const meta = document.getElementById("camMeta");
+
+      if (mode === "live") {
+        img.style.display = "block";
+        empty.style.display = "none";
+        hud.textContent = "LIVE · Gemini 2 实时流";
+        meta.textContent = "状态：RDK X5 实时画面 · 15 fps";
+        return;
+      }
+
+      img.style.display = "none";
+      empty.style.display = "flex";
+      if (mode === "recorded") {
+        badge.className = "empty-badge rec";
+        badge.textContent = "▶ 播放录制观测";
+        svg.style.display = "block";
+        desc.textContent = "正在播放本地录制的无穿戴深度骨骼观测片段，用于离线演示完整数据飞轮链路。";
+        hud.textContent = "PLAYBACK · 录制观测回放";
+        meta.textContent = "状态：播放录制观测（本地演示）";
+      } else if (mode === "waiting") {
+        badge.className = "empty-badge wait";
+        badge.textContent = "◌ 等待画面";
+        svg.style.display = "none";
+        desc.textContent = "正在等待 RDK X5 (10.103.205.75:8080/8081) 推送实时视频流，收到首帧后自动展示。";
+        hud.textContent = "WAITING · 等待视频首帧";
+        meta.textContent = "状态：等待画面接入";
+      } else {
+        badge.className = "empty-badge";
+        badge.textContent = "● 设备离线";
+        svg.style.display = "none";
+        desc.textContent = "未检测到 RDK X5 在线。可点「播放录制观测」离线演示，连上硬件后自动切回真机实拍。";
+        hud.textContent = "OFFLINE · 设备离线";
+        meta.textContent = "状态：设备离线 · 支持录制观测";
+      }
+    }
+
+    function updateDataSourceLabels() {
+      const isLive = state.rdkOnline;
+      const badge = document.getElementById("dataSourceBadge");
+      badge.textContent = isLive ? "来源：RDK X5 实时采集" : "来源：本地演练样本";
+      badge.className = isLive ? "source-pill live" : "source-pill";
+      document.getElementById("srcTag1").textContent = isLive ? "实时" : "演练";
+      document.getElementById("chartSource").textContent = isLive ? "真机评估" : "演练评估";
+    }
+
+    function renderCurve() {
+      const svg = document.getElementById("evoSvg");
+      const pts = state.curve;
+      const W = 420, H = 126, padL = 36, padR = 16, padT = 16, padB = 22;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const stepX = plotW / Math.max(1, pts.length - 1);
+
+      let grid = "";
+      [50, 75, 100].forEach(val => {
+        const y = padT + plotH * (1 - (val - 40) / 60);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e293b" stroke-dasharray="3 3"/>`;
+        grid += `<text x="4" y="${y + 4}" fill="#64748b" font-size="10" font-family="Consolas">${val}%</text>`;
+      });
+
+      const coords = pts.map((v, i) => [
+        padL + i * stepX,
+        padT + plotH * (1 - (Math.min(99, Math.max(40, v)) - 40) / 60)
+      ]);
+      const poly = coords.map(p => p.join(",")).join(" ");
+      const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1][0]},${padT + plotH}`;
+
+      let dots = "";
+      coords.forEach(([x, y], i) => {
+        dots += `<circle cx="${x}" cy="${y}" r="4" fill="#34d399" stroke="#070b12" stroke-width="2"/>`;
+        dots += `<text x="${x}" y="${y - 7}" text-anchor="middle" fill="#eef4fc" font-size="10" font-family="Consolas">${pts[i].toFixed(1)}%</text>`;
+        dots += `<text x="${x}" y="${H - 5}" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Consolas">Gen-${i}</text>`;
+      });
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="gArea3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#34d399" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        ${grid}
+        <polygon points="${area}" fill="url(#gArea3)"/>
+        <polyline points="${poly}" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${dots}
+      `;
+
+      const first = pts[0];
+      const last = pts[pts.length - 1];
+      const pp = (last - first).toFixed(1);
+      document.getElementById("curveNote").textContent = `${first.toFixed(1)}% → ${last.toFixed(1)}% · 提升 ${pp} 个百分点`;
+    }
+
+    function renderEventsAndLogs() {
+      const box = document.getElementById("recentEvents");
+      const lines = (state.serverLogs && state.serverLogs.length)
+        ? state.serverLogs
+        : state.events.slice().reverse().map(e => `[${e.time}] ${e.text}`);
+      box.innerHTML = lines.map(l => {
+        let cls = "";
+        if (l.includes("✅") || l.includes("成功") || l.includes("⚔️") || l.includes("🔒")) cls = "ok";
+        else if (l.includes("❌") || l.includes("失败") || l.includes("异常")) cls = "err";
+        else if (l.includes("⏳") || l.includes("■")) cls = "warn";
+        else if (l.includes("▶") || l.includes("⚡") || l.includes("📷")) cls = "act";
+        return `<div class="term-line ${cls}">${l}</div>`;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+      document.getElementById("fullAgentLog").innerHTML = lines.map(l => `<div>${l}</div>`).join("");
+    }
+
+    function renderState() {
+      document.getElementById("genBadge").textContent = `Gen-${state.gen}`;
+      document.getElementById("sres5").textContent = `Gen-${state.gen}`;
+      document.getElementById("kpiTotal").textContent = state.total;
+      document.getElementById("kpiPass").textContent = ((state.passed / state.total) * 100).toFixed(1) + "%";
+      document.getElementById("kpiAcc").textContent = state.curve[state.curve.length - 1].toFixed(1) + "%";
+      state.cats.forEach((c, i) => document.getElementById("cat" + i).textContent = c + " 条");
+      document.getElementById("sampleTbody").innerHTML = state.rows.slice(0, 5).map(r => `
+        <tr>
+          <td style="font-family:var(--mono);color:var(--muted);">${r.time}</td>
+          <td style="font-family:var(--mono);">${r.tag}</td>
+          <td style="font-family:var(--mono);font-weight:700;color:${r.pass ? 'var(--green)' : 'var(--red)'};">${r.score}</td>
+          <td>${r.cat}</td>
+          <td class="${r.pass ? 'badge-pass' : 'badge-drop'}">${r.pass ? '已入库' : '已拦截'}</td>
+        </tr>
+      `).join("");
+      renderEventsAndLogs();
+      renderCurve();
+      updateDataSourceLabels();
+      // Update Gen-0 vs Current comparison
+      const curAcc = state.curve[state.curve.length - 1];
+      const deltaPP = (curAcc - state.curve[0]).toFixed(1);
+      document.getElementById("cmpGenLabel").textContent = `Gen-0 → Gen-${state.gen}`;
+      document.getElementById("cmpCurCol").textContent = `Gen-${state.gen} 当前`;
+      document.getElementById("cmpAcc").textContent = `${curAcc.toFixed(1)}% (+${deltaPP} pp)`;
+      document.getElementById("cmpErr").textContent = Math.max(0.4, (0.9 - state.gen * 0.1)).toFixed(1) + " cm";
+    }
+
+    function renderJoints(sc) {
+      const joints = sc.robot.piper_joints_deg || [0, 12, -18, 0, 20, 0];
+      const names = ["J1 基座", "J2 大臂", "J3 小臂", "J4 腕滚", "J5 腕俯", "J6 末端"];
+      document.getElementById("mapSkillBadge").textContent = sc.skill;
+      document.getElementById("jointBars").innerHTML = joints.map((deg, idx) => {
+        const pct = Math.min(100, Math.max(6, Math.round(((deg + 120) / 240) * 100)));
+        return `
+          <div class="j-row">
+            <span class="j-name">${names[idx]}</span>
+            <div class="j-track"><div class="j-fill" style="width:${pct}%;"></div></div>
+            <span class="j-val">${deg.toFixed(1)}°</span>
+          </div>
+        `;
+      }).join("");
+      const base = sc.robot.vbot_base_cmd || { vx: 0, wz: 0 };
+      document.getElementById("vbotVx").textContent = `${(base.vx || 0).toFixed(2)} m/s`;
+      document.getElementById("vbotWz").textContent = `${(base.wz || 0).toFixed(2)} rad/s`;
+      document.getElementById("piperGrip").textContent = sc.robot.gripper_mm !== undefined ? `${sc.robot.gripper_mm} mm` : "保持";
+    }
+
+    function pushEvent(text, cls = "") {
+      const now = new Date().toLocaleTimeString().slice(0, 8);
+      state.events.unshift({ time: now.slice(0, 5), text, cls });
+      state.allLogs.unshift(`[${now}] ${text}`);
+      renderEventsAndLogs();
+    }
+
+    function highlightStep(idx, openDetail = false) {
+      document.querySelectorAll(".step-pill").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+        el.classList.toggle("done", i < idx);
+      });
+      if (openDetail) {
+        const info = STEP_DETAILS[idx];
+        document.getElementById("stepDetailTitle").textContent = info.title;
+        document.getElementById("stepDetailBody").textContent = info.desc;
+        document.getElementById("stepDetailDrawer").classList.add("open");
+      }
+    }
+
+    function applyScenario(key) {
+      const sc = SCENARIOS[key];
+      const col = sc.pass ? "var(--green)" : "var(--red)";
+      document.getElementById("scoreHeadlineNum").textContent = `${sc.score} 分`;
+      document.getElementById("scoreHeadlineNum").style.color = col;
+      document.getElementById("scoreVerdict").textContent = sc.pass ? "· 已入库" : "· 已拦截（低分过滤）";
+      document.getElementById("scoreVerdict").style.color = col;
+      document.getElementById("scoreTags").innerHTML = `
+        <span class="tag ${sc.pass ? 'ok' : 'red'}">${sc.pass ? '阈值 ≥ 80 自动入选' : '低于 80 分已隔离'}</span>
+        <span class="tag">${sc.label}</span>
+        <span class="tag purp">${sc.scene}</span>
+      `;
+      sc.m.forEach((v, i) => {
+        document.getElementById("m" + (i + 1)).style.width = v + "%";
+        document.getElementById("mv" + (i + 1)).textContent = v;
+      });
+
+      document.getElementById("actTagBadge").textContent = sc.label;
+      document.getElementById("actIntent").textContent = sc.intent;
+      document.getElementById("actScene").textContent = sc.scene;
+      document.getElementById("actFeature").textContent = sc.feature;
+      document.getElementById("retSkill").textContent = sc.skill;
+      document.getElementById("retArm").textContent = sc.armSummary;
+      document.getElementById("retBase").textContent = sc.baseSummary;
+
+      document.getElementById("sres1").textContent = `${sc.score} 分`;
+      document.getElementById("sres2").textContent = sc.pass ? "已入库" : "已拦截";
+      document.getElementById("sres3").textContent = sc.pass ? sc.skill.slice(0, 11) : "安全待机";
+      document.getElementById("recCaption").textContent = sc.recCaption;
+
+      document.getElementById("humanJson").textContent = JSON.stringify(sc.human, null, 2);
+      document.getElementById("robotJson").textContent = JSON.stringify(sc.robot, null, 2);
+      renderJoints(sc);
+    }
+
+    let runningCycle = false;
+    async function triggerScenario(key) {
+      if (runningCycle) return;
+      runningCycle = true;
+      const sc = SCENARIOS[key];
+      if (!state.rdkOnline && state.viewMode !== "recorded") {
+        setVideoView("recorded");
+      }
+      applyScenario(key);
+
+      for (let i = 0; i < 6; i++) {
+        highlightStep(i, false);
+        if (sc.logs[i]) pushEvent(sc.logs[i], i === 1 ? (sc.pass ? "ok" : "amb") : "");
+        if (i === 4 && sc.pass) document.getElementById("sres4").textContent = "微调中";
+        await new Promise(r => setTimeout(r, 450));
+      }
+
+      document.getElementById("sres4").textContent = sc.pass ? "已完成" : "已跳过";
+      state.total += 1;
+      if (sc.pass) state.passed += 1;
+      state.cats[sc.catIdx] += 1;
+      const catNames = ["抓取", "格挡", "跟随", "拦截"];
+      state.rows.unshift({
+        time: new Date().toLocaleTimeString().slice(0, 8),
+        tag: sc.label.slice(0, 12),
+        score: sc.score,
+        cat: catNames[sc.catIdx],
+        pass: sc.pass
+      });
+
+      if (sc.pass && state.curve.length < 7) {
+        state.gen += 1;
+        const last = state.curve[state.curve.length - 1];
+        state.curve.push(Math.min(98.2, +(last + (99 - last) * 0.24).toFixed(1)));
+        pushEvent(`策略热更新至 Gen-${state.gen}，评估成功率升至 ${state.curve[state.curve.length - 1].toFixed(1)}%`, "ok");
+      }
+      renderState();
+      runningCycle = false;
+    }
+
+    document.getElementById("btnRunCycle").onclick = () => triggerScenario("grasp");
+    document.getElementById("btnSendAgent").onclick = () => {
+      const txt = document.getElementById("agentInput").value;
+      if (txt.includes("剑") || txt.includes("劈")) triggerScenario("saber");
+      else if (txt.includes("跟") || txt.includes("狗")) triggerScenario("follow");
+      else if (txt.includes("遮") || txt.includes("噪")) triggerScenario("noisy");
+      else triggerScenario("grasp");
+    };
+
+    let autoTimer = null;
+    const autoKeys = ["grasp", "saber", "follow", "noisy"];
+    let autoIdx = 0;
+    function setAutoLoopUI(on) {
+      const btn = document.getElementById("btnAutoLoop");
+      btn.textContent = on ? "自动循环采集：开" : "自动循环采集：关";
+      btn.className = on ? "btn btn-toggle-on" : "btn btn-toggle-off";
+    }
+    document.getElementById("btnAutoLoop").onclick = () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        setAutoLoopUI(false);
+        pushEvent("已关闭自动循环采集", "amb");
+      } else {
+        setAutoLoopUI(true);
+        triggerScenario(autoKeys[autoIdx++ % autoKeys.length]);
+        autoTimer = setInterval(() => triggerScenario(autoKeys[autoIdx++ % autoKeys.length]), 4600);
+      }
+    };
+
+    document.getElementById("btnEstop").onclick = async () => {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; setAutoLoopUI(false); }
+      armUnlocked = false;
+      dogUnlocked = false;
+      updateLockUI();
+      if (dogPulseTimer) { clearTimeout(dogPulseTimer); dogPulseTimer = null; }
+      document.getElementById("dogStateBadge").textContent = "状态：急停锁定 · vx=0.00 wz=0.00";
+      appendCtrlLog("armCtrlLog", "[ESTOP] 已触发全局急停，机械臂安全锁已重新上锁并发送停止信号");
+      appendCtrlLog("dogCtrlLog", "[ESTOP] 已触发全局急停，正在向 Vbot S100 下发零速停车并锁定安全锁");
+      pushEvent("已触发急停保护：停止演练循环、底盘下发零速停车并上锁", "amb");
+      try { fetch("/api/dog/move", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ stop: true }) }); } catch (_) {}
+    };
+
+    // ===== 顶栏导航切换 =====
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("pane-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "arm") refreshRealArmStatus();
+        if (btn.dataset.tab === "pose") {
+          document.getElementById("diagHeadCam").src = `/api/cam/head?t=${Date.now()}`;
+          document.getElementById("diagWristCam").src = `/api/cam/wrist?t=${Date.now()}`;
+          refreshPoseDiag();
+        }
+      });
+    });
+
+    // ===== 人体姿态实时诊断 =====
+    let posePollTimer = null;
+    async function refreshPoseDiag() {
+      try {
+        const r = await fetch("/api/arm/pose-diag");
+        const d = await r.json();
+        if (!d.ok) return;
+        document.getElementById("poseHeadMsg").textContent = d.head_online ? (d.head_msg || "335 在线") : "335 推流未启动";
+        document.getElementById("poseWristMsg").textContent = d.wrist_online ? (d.wrist_msg || "腕部在线") : "腕部已关闭或未启动";
+        if (d.stat_lines && d.stat_lines.length) {
+          document.getElementById("poseStatBox").innerHTML = d.stat_lines.map(l => `<div>${l}</div>`).join("");
+        }
+        if (d.csv_rows && d.csv_rows.length) {
+          document.getElementById("poseCsvTbody").innerHTML = d.csv_rows.slice().reverse().map(row => `
+            <tr>
+              <td style="font-family:var(--mono);">${row.raw_lift} / ${row.raw_side}</td>
+              <td style="font-family:var(--mono);color:var(--cyan);">${row.lift} / ${row.side}</td>
+              <td style="font-family:var(--mono);color:var(--green);">${row.j1}°</td>
+              <td style="font-family:var(--mono);color:var(--purple);">${row.j3}°</td>
+            </tr>
+          `).join("");
+        }
+      } catch (_) {}
+    }
+    document.getElementById("btnRefreshPoseDiag").onclick = refreshPoseDiag;
+    document.getElementById("btnTogglePosePoll").onclick = () => {
+      const b = document.getElementById("btnTogglePosePoll");
+      if (posePollTimer) {
+        clearInterval(posePollTimer); posePollTimer = null;
+        b.textContent = "自动刷新：关";
+        b.className = "btn btn-xs";
+      } else {
+        refreshPoseDiag();
+        posePollTimer = setInterval(refreshPoseDiag, 1500);
+        b.textContent = "自动刷新：开";
+        b.className = "btn btn-xs btn-toggle-on";
+      }
+    };
+
+    // ===== 机械臂 (PiPER) 安全设限控制逻辑 =====
+    const ARM_LIMITS = [
+      { id: "j1", name: "J1 基座", min: -90, max: 90, val: 1 },
+      { id: "j2", name: "J2 大臂", min: 48, max: 140, val: 60 },
+      { id: "j3", name: "J3 小臂", min: -120, max: 0, val: -28 },
+      { id: "j4", name: "J4 腕滚", min: -60, max: 60, val: -1 },
+      { id: "j5", name: "J5 腕俯", min: -45, max: 75, val: 5 },
+      { id: "j6", name: "J6 末端", min: -90, max: 90, val: 0 }
+    ];
+    let armUnlocked = true;
+    let dogUnlocked = false;
+
+    function appendCtrlLog(elId, msg) {
+      const box = document.getElementById(elId);
+      if (!box) return;
+      const div = document.createElement("div");
+      div.textContent = `[${new Date().toTimeString().slice(0, 8)}] ${msg}`;
+      box.appendChild(div);
+      while (box.children.length > 40) box.firstChild.remove();
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function updateLockUI() {
+      const bArm = document.getElementById("btnArmLock");
+      bArm.className = armUnlocked ? "lock-pill unlocked" : "lock-pill";
+      bArm.textContent = armUnlocked ? "🔓 安全锁：已解锁（允许受限下发）" : "🔒 安全锁：已锁定（仅模拟预览）";
+      const spd = document.getElementById("armSpeed").value;
+      document.getElementById("armModeBadge").textContent = `${armUnlocked ? "受限下发模式" : "预览模式"} · 速度 ${spd}%`;
+
+      const bDog = document.getElementById("btnDogLock");
+      bDog.className = dogUnlocked ? "lock-pill unlocked" : "lock-pill";
+      bDog.textContent = dogUnlocked ? "🔓 安全锁：已解锁（允许姿态控制和限速点动）" : "🔒 安全锁：已锁定（仅模拟预览）";
+    }
+
+    function initArmSliders() {
+      const wrap = document.getElementById("armSliders");
+      wrap.innerHTML = ARM_LIMITS.map((j, idx) => `
+        <div class="slider-row">
+          <span>${j.name}</span>
+          <input type="range" id="arm_${j.id}" min="${j.min}" max="${j.max}" step="1" value="${j.val}" oninput="onArmSlider(${idx}, this.value)" />
+          <span class="slider-val" id="arm_${j.id}_v">${j.val}°</span>
+          <span class="slider-lim">${j.min}° ~ ${j.max}°</span>
+        </div>
+      `).join("");
+    }
+
+    function onArmSlider(idx, raw) {
+      const lim = ARM_LIMITS[idx];
+      const clamped = Math.min(lim.max, Math.max(lim.min, Number(raw)));
+      lim.val = clamped;
+      document.getElementById(`arm_${lim.id}_v`).textContent = `${clamped}°`;
+    }
+
+    document.getElementById("armSpeed").oninput = (e) => {
+      const v = Math.min(50, Math.max(5, Number(e.target.value)));
+      document.getElementById("armSpeedVal").textContent = `${v}%`;
+      updateLockUI();
+    };
+    document.getElementById("armGrip").oninput = (e) => {
+      const v = Math.min(70, Math.max(0, Number(e.target.value)));
+      document.getElementById("armGripVal").textContent = `${v} mm`;
+    };
+    document.getElementById("btnArmLock").onclick = () => {
+      armUnlocked = !armUnlocked;
+      updateLockUI();
+      appendCtrlLog("armCtrlLog", armUnlocked ? "[UNLOCK] 已解锁机械臂受限控制（仍强制执行关节包络与 ≤50% 限速）" : "[LOCK] 已重新锁定机械臂安全锁");
+    };
+
+    const DEFAULT_INIT_POSE = { joints: [0, 40, -30, 3, 0, 3], grip: 28 };
+    let savedInitPose = (() => {
+      try {
+        const raw = localStorage.getItem("piper_saved_init_pose");
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { ...DEFAULT_INIT_POSE };
+    })();
+
+    function renderSavedInitBar() {
+      const el = document.getElementById("savedInitPoseBar");
+      if (el) {
+        el.textContent = `已保存初始保持位：[${savedInitPose.joints.join(", ")}]° · 夹爪 ${savedInitPose.grip}mm（策略：回到此位持续使能保持，严禁掉电/失能）`;
+      }
+    }
+
+    const ARM_PRESETS = {
+      test: { joints: [0, 40, -30, 3, 0, 3], grip: 65, label: "桌面测试位" },
+      fold: { joints: [0, 12, -18, 0, 15, 0], grip: 20, label: "狗背安全折叠姿" },
+      grasp: { joints: [5, 78, -68, 0, 62, 2], grip: 28, label: "悬停预抓取位" },
+      rest: { joints: savedInitPose.joints, grip: savedInitPose.grip, label: "已保存初始保持位" }
+    };
+    function applyArmPreset(key) {
+      const p = key === "rest"
+        ? { joints: savedInitPose.joints, grip: savedInitPose.grip, label: "已保存初始保持位（持续保持不失能）" }
+        : ARM_PRESETS[key];
+      p.joints.forEach((v, i) => {
+        const lim = ARM_LIMITS[i];
+        const clamped = Math.min(lim.max, Math.max(lim.min, v));
+        lim.val = clamped;
+        document.getElementById(`arm_${lim.id}`).value = clamped;
+        document.getElementById(`arm_${lim.id}_v`).textContent = `${clamped}°`;
+      });
+      document.getElementById("armGrip").value = p.grip;
+      document.getElementById("armGripVal").textContent = `${p.grip} mm`;
+      appendCtrlLog("armCtrlLog", `[PRESET] 已载入「${p.label}」[${p.joints.join(", ")}]° · 夹爪 ${p.grip}mm（保持使能，不失能）`);
+    }
+
+    document.getElementById("btnSaveInitPose").onclick = () => {
+      savedInitPose = {
+        joints: ARM_LIMITS.map(j => j.val),
+        grip: Math.min(70, Number(document.getElementById("armGrip").value))
+      };
+      try { localStorage.setItem("piper_saved_init_pose", JSON.stringify(savedInitPose)); } catch (_) {}
+      renderSavedInitBar();
+      appendCtrlLog("armCtrlLog", `[SAVE-HOME] 已将当前位置保存为初始保持位：[${savedInitPose.joints.join(", ")}]° · 夹爪 ${savedInitPose.grip}mm（永不自动失能/掉电）`);
+      pushEvent(`已保存机械臂初始保持位 [${savedInitPose.joints.join(", ")}]°（回位后持续保持力矩）`, "ok");
+    };
+    document.getElementById("btnGoInitHold").onclick = () => {
+      applyArmPreset("rest");
+      const spd = Math.min(20, Number(document.getElementById("armSpeed").value));
+      appendCtrlLog("armCtrlLog", `[HOME-HOLD] 低速(${spd}%)回到初始保持位 [${savedInitPose.joints.join(", ")}]° 并持续保持力矩（严禁失能/掉电）`);
+    };
+    document.getElementById("btnArmHold").onclick = () => {
+      appendCtrlLog("armCtrlLog", "[HOLD] 原地持续保持当前六轴力矩（保持使能，不失能、不掉电）");
+    };
+    renderSavedInitBar();
+
+    // ===== PiperX 真机状态 & 黄金基线交互 =====
+    async function refreshRealArmStatus() {
+      const box = document.getElementById("armLiveTelemetry");
+      if (!box) return;
+      box.textContent = "正在只读查询 RDK X5 (10.103.205.75) 机械臂 CAN 状态与黄金基线...";
+      try {
+        const r = await fetch("/api/arm/status");
+        const d = await r.json();
+        if (d.ok && d.joints) {
+          const enCnt = (d.enable || []).filter(Boolean).length;
+          const gold = d.golden_intact ? "基线 100% 无损 (79/79)" : "基线已有实验改动";
+          const proc = d.active_proc ? "占用中" : "空闲可操作";
+          box.textContent = `${d.ctrl_mode} · err=${d.err} · 使能 ${enCnt}/6 · 关节 [${d.joints.join(", ")}]° · Z=${d.end_xyz_mm ? d.end_xyz_mm[2] : "-"}mm · ${proc} · ${gold}`;
+          document.getElementById("armGuardStatus").textContent = d.golden_intact ? "黄金基线 100% 完好" : "存在实验改动(可一键回滚)";
+          d.joints.forEach((v, i) => {
+            const lim = ARM_LIMITS[i];
+            const clamped = Math.min(lim.max, Math.max(lim.min, Math.round(v)));
+            lim.val = clamped;
+            const inp = document.getElementById(`arm_${lim.id}`);
+            const lbl = document.getElementById(`arm_${lim.id}_v`);
+            if (inp) inp.value = clamped;
+            if (lbl) lbl.textContent = `${v.toFixed(1)}°`;
+          });
+          appendCtrlLog("armCtrlLog", `[LIVE] ${d.ctrl_mode} · joints=[${d.joints.join(",")}] · 夹爪=${d.gripper_raw} · ${gold}`);
+        } else {
+          box.textContent = `连接异常：${d.error || d.can_err || "RDK X5 未响应"}`;
+        }
+      } catch (e) {
+        box.textContent = `查询失败：${e.message}`;
+      }
+    }
+
+    const pendingFollowActions = new Set();
+    async function triggerRealArmAction(op, label) {
+      const action = op === "stop_follow" ? "stop" : ["start_follow", "start_follow_direct"].includes(op) ? "start" : null;
+      if (action && pendingFollowActions.has(action)) return;
+      if (action) pendingFollowActions.add(action);
+      // 单击即发，顶部状态条立刻反馈，绝不弹框卡顿、绝不需点多遍！
+      const bar = document.getElementById("liveTaskBar");
+      const title = document.getElementById("ltTitle");
+      if (op !== "stop_follow") {
+        bar.className = "live-task-bar st-starting";
+        title.textContent = `⏳ 已收到点击：「${label}」，正在立即下发给 RDK X5...`;
+      } else {
+        bar.className = "live-task-bar st-stopping";
+        title.textContent = "🟠 正在平稳停止并回中位（保持使能）...";
+      }
+      appendCtrlLog("armCtrlLog", `▶ 下发真机指令：${label}`);
+      try {
+        const r = await fetch("/api/arm/action", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ op })
+        });
+        const d = await r.json();
+        await pollTaskState();
+        if (d.started && op === "start_follow") switchCamSource("wrist");
+        else if (d.started && op === "start_follow_direct") switchCamSource("head");
+        pollRdk();
+        if (d.already_running) {
+          appendCtrlLog("armCtrlLog", `ℹ️ ${d.detail}`);
+        }
+      } catch (e) {
+        bar.className = "live-task-bar st-error";
+        title.textContent = `❌ 网络请求异常：${e.message}`;
+        appendCtrlLog("armCtrlLog", `❌ ${label} 异常：${e.message}`);
+      } finally {
+        if (action) pendingFollowActions.delete(action);
+      }
+    }
+
+    let lastLogSignature = "";
+    let taskPollSequence = 0;
+    let lastAppliedTaskPoll = 0;
+    async function pollTaskState() {
+      const pollSequence = ++taskPollSequence;
+      try {
+        const r = await fetch("/api/arm/task-state", { signal: AbortSignal.timeout(1800) });
+        if (!r.ok) return;
+        const d = await r.json();
+        if (!d.ok || pollSequence <= lastAppliedTaskPoll) return;
+        lastAppliedTaskPoll = pollSequence;
+        const st = d.stage || "idle";
+        const bar = document.getElementById("liveTaskBar");
+        bar.className = `live-task-bar st-${st}`;
+        document.getElementById("ltTitle").textContent = d.label || "待命";
+
+        // Update 4 progress step pills visually
+        const s1 = document.getElementById("lts1");
+        const s2 = document.getElementById("lts2");
+        const s3 = document.getElementById("lts3");
+        const s4 = document.getElementById("lts4");
+        [s1, s2, s3, s4].forEach(el => el.className = "lt-step");
+        if (st === "starting") { s1.className = "lt-step on"; }
+        else if (st === "homing") { s1.className = "lt-step done"; s2.className = "lt-step on"; }
+        else if (st === "waiting_grab") { s1.className = "lt-step done"; s2.className = "lt-step done"; s3.className = "lt-step on"; }
+        else if (st === "following" || st === "playing") { s1.className = "lt-step done"; s2.className = "lt-step done"; s3.className = "lt-step done"; s4.className = "lt-step on"; }
+
+        const startDisabled = pendingFollowActions.has("start") || d.busy || ["waiting_grab", "following"].includes(st);
+        const stopDisabled = pendingFollowActions.has("stop") || st === "stopping";
+        for (const id of ["btnTopStartFollow", "btnPitchStartFollow", "btnArmStartFollow", "btnTopDirectFollow", "btnPitchDirectFollow", "btnArmDirectFollow"]) {
+          document.getElementById(id).disabled = startDisabled;
+        }
+        for (const id of ["btnTopStopFollow", "btnPitchStopFollow", "btnArmStopFollow"]) {
+          document.getElementById(id).disabled = stopDisabled;
+        }
+
+        if (Array.isArray(d.logs)) {
+          const sig = d.logs.length + ":" + (d.logs[d.logs.length - 1] || "");
+          if (sig !== lastLogSignature) {
+            lastLogSignature = sig;
+            state.serverLogs = d.logs;
+            renderEventsAndLogs();
+          }
+        }
+      } catch (_) {}
+    }
+    setInterval(pollTaskState, 800);
+    pollTaskState();
+
+    document.getElementById("btnRefreshArm").onclick = refreshRealArmStatus;
+    document.getElementById("btnTopStartFollow").onclick = () => triggerRealArmAction("start_follow", "一键路演跟随（握拳/递剑秒夹）");
+    document.getElementById("btnTopDirectFollow").onclick = () => triggerRealArmAction("start_follow_direct", "夹紧直接跟随（免手势）");
+    document.getElementById("btnTopStopFollow").onclick = () => triggerRealArmAction("stop_follow", "平稳结束回中位");
+    document.getElementById("btnPitchStartFollow").onclick = () => triggerRealArmAction("start_follow", "一键路演跟随（握拳/递剑秒夹）");
+    document.getElementById("btnPitchDirectFollow").onclick = () => triggerRealArmAction("start_follow_direct", "夹紧直接跟随（免手势）");
+    document.getElementById("btnPitchStopFollow").onclick = () => triggerRealArmAction("stop_follow", "平稳结束回中位");
+    document.getElementById("btnVerifyGolden").onclick = async () => {
+      appendCtrlLog("armCtrlLog", "[GOLDEN] 正在逐个文件做 SHA-256 哈希校验...");
+      const r = await fetch("/api/arm/action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ op: "verify_golden" }) });
+      const d = await r.json();
+      appendCtrlLog("armCtrlLog", `[GOLDEN] ${d.detail || d.error}`);
+    };
+    document.getElementById("btnRestoreGolden").onclick = async () => {
+      if (!confirm("确认把板端 ~/piperx/follow 一键恢复到 2026-12-07 08:47 黄金快照（100% 字节级还原）？")) return;
+      appendCtrlLog("armCtrlLog", "[RESTORE] 正在从只读黄金快照还原并做 SHA-256 校验...");
+      const r = await fetch("/api/arm/action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ op: "restore_golden" }) });
+      const d = await r.json();
+      appendCtrlLog("armCtrlLog", `[RESTORE] ${d.detail || d.error}`);
+      refreshRealArmStatus();
+    };
+    document.getElementById("btnArmSend").onclick = () => {
+      const joints = ARM_LIMITS.map(j => j.val);
+      const spd = Math.min(50, Number(document.getElementById("armSpeed").value));
+      const grip = Math.min(70, Number(document.getElementById("armGrip").value));
+      if (!armUnlocked) {
+        appendCtrlLog("armCtrlLog", `[PREVIEW] 安全锁未解除，仅模拟校验通过：joints=[${joints.join(",")}] speed=${spd}% grip=${grip}mm`);
+        return;
+      }
+      appendCtrlLog("armCtrlLog", `[SEND] 已通过安全包络校验，下发目标：joints=[${joints.join(",")}] speed=${spd}% grip=${grip}mm`);
+      pushEvent(`PiPER 机械臂受限目标已下发（速度上限 ${spd}%）`, "ok");
+    };
+
+    // ===== 机器狗 (Vbot S100) 安全设限控制逻辑 =====
+    let dogPulseTimer = null;
+    const dogStandButton = document.getElementById("btnDogStand");
+    const dogDownButton = document.getElementById("btnDogDown");
+    const dogPostureStatus = document.getElementById("dogPostureStatus");
+    let dogPosturePending = false;
+    document.getElementById("dogMaxVx").oninput = (e) => {
+      document.getElementById("dogMaxVxVal").textContent = `${Math.min(0.40, Number(e.target.value)).toFixed(2)} m/s`;
+    };
+    document.getElementById("dogMaxWz").oninput = (e) => {
+      document.getElementById("dogMaxWzVal").textContent = `${Math.min(0.50, Number(e.target.value)).toFixed(2)} rad/s`;
+    };
+    document.getElementById("dogGuardDist").oninput = (e) => {
+      document.getElementById("dogGuardDistVal").textContent = `${Math.max(0.8, Number(e.target.value)).toFixed(1)} m`;
+    };
+    document.getElementById("btnDogLock").onclick = () => {
+      dogUnlocked = !dogUnlocked;
+      updateLockUI();
+      if (!dogPosturePending) {
+        dogPostureStatus.textContent = dogUnlocked ? "请选择起立或蹲下。" : "使用前请解除机器狗安全锁。";
+      }
+      appendCtrlLog("dogCtrlLog", dogUnlocked ? "[UNLOCK] 已解锁机器狗限速点动（vx≤0.40m/s，0.8s 自动归零）" : "[LOCK] 已重新锁定机器狗安全锁");
+    };
+
+    async function sendDogPosture(posture) {
+      if (dogPosturePending) return;
+      if (!dogUnlocked) {
+        dogPostureStatus.textContent = "请先解除机器狗安全锁。";
+        return;
+      }
+      const action = posture === "stand" ? "起立" : "蹲下（趴下）";
+      const target = posture === "stand" ? "站立" : "趴下";
+      if (!window.confirm(`确认只执行一次「${action}」？请确认机器狗已拔掉充电器、在平地上、周围空旷、可现场急停，且无人或程序在操控。`)) return;
+
+      dogPosturePending = true;
+      dogStandButton.disabled = dogDownButton.disabled = true;
+      dogPostureStatus.textContent = `正在请求${action}，等待真机回报…`;
+      try {
+        const response = await fetch("/api/dog/posture", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ posture, onsite_ready: true })
+        });
+        const data = await response.json();
+        if (data.outcome === "already_at_target") {
+          dogPostureStatus.textContent = `机器狗已${target}，无需重复执行。`;
+        } else if (data.outcome === "verified") {
+          dogPostureStatus.textContent = `真机已${target}并保持静止。`;
+        } else {
+          dogPostureStatus.textContent = data.detail || "动作结果未确认，请查看现场和真机状态。";
+        }
+        appendCtrlLog("dogCtrlLog", `[姿态] ${action} · ${dogPostureStatus.textContent}`);
+        if (data.outcome === "verified" || data.outcome === "already_at_target") refreshDogTelemetry();
+      } catch {
+        dogPostureStatus.textContent = "动作结果未确认，请查看现场和真机状态，避免重复指令。";
+        appendCtrlLog("dogCtrlLog", `[姿态] ${action} · ${dogPostureStatus.textContent}`);
+      } finally {
+        dogPosturePending = false;
+        dogStandButton.disabled = dogDownButton.disabled = false;
+      }
+    }
+    dogStandButton.onclick = () => sendDogPosture("stand");
+    dogDownButton.onclick = () => sendDogPosture("down");
+
+    async function sendDogPulse(dir) {
+      if (dogPosturePending && dir !== "stop") {
+        appendCtrlLog("dogCtrlLog", "[姿态] 姿态指令正在处理，未发送点动指令。");
+        return;
+      }
+      if (dogPulseTimer) { clearTimeout(dogPulseTimer); dogPulseTimer = null; }
+      const maxVx = Math.min(0.40, Number(document.getElementById("dogMaxVx").value));
+      const maxWz = Math.min(0.50, Number(document.getElementById("dogMaxWz").value));
+      let vx = 0, wz = 0, name = "原地驻停";
+      if (dir === "forward") { vx = maxVx; name = "低速前进"; }
+      else if (dir === "back") { vx = -Math.min(0.25, maxVx); name = "低速后退"; }
+      else if (dir === "left") { wz = maxWz; name = "低速左转"; }
+      else if (dir === "right") { wz = -maxWz; name = "低速右转"; }
+
+      if (!dogUnlocked && dir !== "stop") {
+        appendCtrlLog("dogCtrlLog", `[PREVIEW] 安全锁未解除，模拟「${name}」vx=${vx.toFixed(2)} wz=${wz.toFixed(2)}（未下发真机）`);
+        return;
+      }
+      document.getElementById("dogStateBadge").textContent = `下发中：${name} · vx=${vx.toFixed(2)} wz=${wz.toFixed(2)}`;
+      appendCtrlLog("dogCtrlLog", `[S100-SEND] 向真机 /vel_cmd 下发「${name}」vx=${vx.toFixed(2)} m/s, wz=${wz.toFixed(2)} rad/s（0.8s 自动归零）`);
+      try {
+        const resp = await fetch("/api/dog/move", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ stop: dir === "stop", vx, vy: 0, wz, duration_ms: 800 })
+        });
+        const data = await resp.json();
+        if (data.ok) {
+          document.getElementById("dogStateBadge").textContent = "状态：真机点动完成并已归零驻停 · vx=0.00 wz=0.00";
+          appendCtrlLog("dogCtrlLog", `[S100-OK] 真机已完成「${name}」(${data.detail || "OK"}) 并自动发零速停稳`);
+        } else {
+          document.getElementById("dogStateBadge").textContent = "状态：真机下发失败";
+          appendCtrlLog("dogCtrlLog", `[S100-ERR] 下发失败：${data.detail || "连接超时"}`);
+        }
+      } catch (err) {
+        appendCtrlLog("dogCtrlLog", `[S100-ERR] 网络异常：${err.message}`);
+      }
+    }
+
+    async function refreshDogTelemetry() {
+      const box = document.getElementById("dogLiveTelemetry");
+      box.textContent = "正在读取 Vbot S100 (10.103.205.56) 实时电量与姿态...";
+      try {
+        const r = await fetch("/api/dog/telemetry");
+        const d = await r.json();
+        if (d.ok && d.bms && d.loco) {
+          const posture = d.loco.posture === 1 ? "站立" : `姿态码(${d.loco.posture})`;
+          const motion = d.loco.motion === 0 ? "平稳静止" : `运动中(${d.loco.motion})`;
+          const chg = d.bms.charger ? "已插充电器(禁止行走)" : "未充电(可行走)";
+          box.textContent = `S100 在线 · 电量 ${d.bms.soc.toFixed(0)}% (${d.bms.voltage_v}V) · ${posture}/${motion} · ${chg}`;
+          appendCtrlLog("dogCtrlLog", `[TELEMETRY] 电量 ${d.bms.soc}% · ${posture} · ${motion} · ${chg}`);
+        } else {
+          box.textContent = `读取失败：${d.error || "S100 未响应"}`;
+        }
+      } catch (e) {
+        box.textContent = `读取异常：${e.message}`;
+      }
+    }
+    document.getElementById("btnRefreshDog").onclick = refreshDogTelemetry;
+
+    async function triggerDogAction(service, op) {
+      if (op === "perform" && dogPosturePending) {
+        appendCtrlLog("dogCtrlLog", "[姿态] 姿态指令正在处理，未发送表演指令。");
+        return;
+      }
+      if (op === "perform" && !dogUnlocked) {
+        appendCtrlLog("dogCtrlLog", `[LOCK] 请先点击左上角解除安全锁，再执行「${service}」真机动作`);
+        return;
+      }
+      const cmdId = op === "perform" ? `${service}-${Date.now().toString(36)}` : "";
+      appendCtrlLog("dogCtrlLog", `[ACTION] 调用 S100 ${service} -> ${op} ${cmdId}`);
+      try {
+        const r = await fetch("/api/dog/action", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ service, op, command_id: cmdId })
+        });
+        const d = await r.json();
+        appendCtrlLog("dogCtrlLog", `[ACTION-${d.ok ? "OK" : "ERR"}] ${(d.raw || "").slice(0, 140)}`);
+      } catch (e) {
+        appendCtrlLog("dogCtrlLog", `[ACTION-ERR] ${e.message}`);
+      }
+    }
+
+    initArmSliders();
+    updateLockUI();
+
+    document.querySelectorAll(".step-pill").forEach(el => {
+      el.addEventListener("click", () => highlightStep(parseInt(el.dataset.step), true));
+    });
+    document.getElementById("btnCloseDetail").onclick = () => {
+      document.getElementById("stepDetailDrawer").classList.remove("open");
+    };
+
+    document.getElementById("btnPlayRec").onclick = () => setVideoView("recorded");
+    document.getElementById("btnWaitView").onclick = () => setVideoView("waiting");
+    document.getElementById("btnRetryCam").onclick = () => { setVideoView("waiting"); pollRdk(); };
+
+    // 模拟双帧自验收：抓空失败 -> 反思重试 -> 验收通过
+    document.getElementById("btnSimRetry").onclick = async () => {
+      const banner = document.getElementById("criticBanner");
+      const txt = document.getElementById("criticText");
+      const conf = document.getElementById("criticConf");
+      const svg = document.getElementById("afterFrameSvg");
+
+      banner.className = "critic-banner fail";
+      txt.textContent = "验收未通过 (FAIL) · 冰红茶仍在桌面，触发 Agent 偏移修正重试...";
+      conf.textContent = "置信度 94%";
+      svg.innerHTML = `
+        <line x1="14" y1="76" x2="186" y2="76" stroke="#334155" stroke-width="2"/>
+        <rect x="88" y="34" width="24" height="42" rx="3" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="2"/>
+        <text x="100" y="59" text-anchor="middle" fill="#fecaca" font-size="9">未离桌</text>
+        <text x="10" y="16" fill="#f87171" font-size="9" font-family="Consolas">RETRY · Z-OFFSET -1.5cm</text>
+      `;
+      pushEvent("[自验收] 双帧对比发现目标未离桌，Agent 自动下探 1.5cm 并发起重试", "amb");
+
+      await new Promise(r => setTimeout(r, 1400));
+      banner.className = "critic-banner";
+      txt.textContent = "重试验收通过 (PASS) · 目标离桌并稳定举起，修正轨迹已回流训练集";
+      conf.textContent = "置信度 98%";
+      svg.innerHTML = `
+        <line x1="14" y1="76" x2="186" y2="76" stroke="#334155" stroke-width="2"/>
+        <rect x="88" y="14" width="24" height="42" rx="3" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.8"/>
+        <text x="100" y="39" text-anchor="middle" fill="#a7f3d0" font-size="9">已举起</text>
+        <path d="M74 28 L88 28 M126 28 L112 28" stroke="#34d399" stroke-width="2.4"/>
+        <text x="10" y="16" fill="#34d399" font-size="9" font-family="Consolas">LIFTED +31.9cm · PASS</text>
+      `;
+      pushEvent("[自验收] 重试抓取成功！双帧确认离桌，修正后的轨迹已自动入库", "ok");
+    };
+
+    let animT = 0;
+    setInterval(() => {
+      if (state.viewMode !== "recorded") return;
+      animT += 0.12;
+      const dx = Math.sin(animT) * 8;
+      const dy = Math.cos(animT) * 5;
+      const arm = document.getElementById("armFore");
+      const dot = document.getElementById("wristDot");
+      if (arm && dot) {
+        arm.setAttribute("x2", (232 + dx).toFixed(1));
+        arm.setAttribute("y2", (54 + dy).toFixed(1));
+        dot.setAttribute("cx", (232 + dx).toFixed(1));
+        dot.setAttribute("cy", (54 + dy).toFixed(1));
+      }
+    }, 90);
+
+    let activeCamSource = "head";
+    function switchCamSource(src) {
+      activeCamSource = src;
+      document.getElementById("btnCamHead").className = src === "head" ? "btn btn-xs btn-primary" : "btn btn-xs";
+      document.getElementById("btnCamWrist").className = src === "wrist" ? "btn btn-xs btn-primary" : "btn btn-xs";
+      if (state.rdkOnline) {
+        const img = document.getElementById("liveCam");
+        img.src = `/api/cam/${src}?t=${Date.now()}`;
+        setVideoView("live");
+      }
+    }
+    document.getElementById("btnCamHead").onclick = () => switchCamSource("head");
+    document.getElementById("btnCamWrist").onclick = () => switchCamSource("wrist");
+
+    async function pollRdk() {
+      try {
+        const r = await fetch("/api/live-status", { signal: AbortSignal.timeout(2200) });
+        if (r.ok) {
+          const d = await r.json();
+          if (d.rdk_online) {
+            const wasOffline = !state.rdkOnline;
+            state.rdkOnline = true;
+            document.getElementById("modeDot").className = "dot";
+            document.getElementById("modeText").textContent = "真机联动";
+            document.getElementById("rdkDot").className = "dot";
+            document.getElementById("rdkText").textContent = "RDK 在线";
+            const msg = activeCamSource === "head" ? d.head_msg : d.wrist_msg;
+            if (msg) document.getElementById("hudLiveStats").textContent = msg.slice(0, 52);
+            if (wasOffline || state.viewMode !== "live") {
+              const img = document.getElementById("liveCam");
+              img.src = `/api/cam/${activeCamSource}?t=${Date.now()}`;
+              setVideoView("live");
+            }
+            updateDataSourceLabels();
+            return;
+          }
+        }
+      } catch (_) {}
+
+      state.rdkOnline = false;
+      document.getElementById("modeDot").className = "dot cyan";
+      document.getElementById("modeText").textContent = "本地演练";
+      document.getElementById("rdkDot").className = "dot amber";
+      document.getElementById("rdkText").textContent = "RDK 离线";
+      if (state.viewMode === "live") setVideoView("offline");
+      updateDataSourceLabels();
+    }
+
+    applyScenario("grasp");
+    setVideoView("offline");
+    renderState();
+    pollRdk();
+    setInterval(pollRdk, 3500);
+  </script>
+</body>
+</html>

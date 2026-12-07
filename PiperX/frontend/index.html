@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Embodied Data Flywheel · 无穿戴具身数据飞轮与自进化 Agent 指挥台</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: #0f1623;
+    --panel-2: #151f30;
+    --border: #23324a;
+    --text: #eef4fc;
+    --muted: #8fa3bf;
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.14);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.14);
+    --red: #f87171;
+    --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 20% 0%, #101c31 0%, #070b12 52%);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Top Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(7, 11, 18, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-badge {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    display: grid; place-items: center; font-weight: 900; color: #050a12; font-size: 15px;
+    box-shadow: 0 0 18px rgba(56,189,248,0.35);
+  }
+  .brand h1 { font-size: 16.5px; font-weight: 800; letter-spacing: 0.02em; }
+  .brand p { font-size: 11.5px; color: var(--muted); }
+  .top-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px;
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+  .btn {
+    padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; transition: 0.2s; font-family: var(--sans);
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn-primary { background: var(--cyan); border-color: var(--cyan); color: #04101a; }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .btn-danger { background: rgba(248,113,113,0.18); border-color: var(--red); color: #fecaca; }
+
+  .container { max-width: 1540px; margin: 0 auto; padding: 14px 20px 26px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* 6-Stage Flywheel Pipeline Strip */
+  .pipeline-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px;
+  }
+  .pipe-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .pipe-head span { font-size: 13px; font-weight: 700; color: #dbeafe; }
+  .pipe-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; position: relative; }
+  .pstep {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 11px; position: relative; transition: 0.25s; cursor: pointer;
+  }
+  .pstep.active {
+    border-color: var(--cyan); background: linear-gradient(180deg, rgba(56,189,248,0.18), rgba(15,22,35,0.9));
+    box-shadow: 0 0 18px rgba(56,189,248,0.2);
+  }
+  .pstep.done { border-color: rgba(52,211,153,0.55); }
+  .pstep-num { font-size: 11px; font-family: var(--mono); color: var(--cyan); margin-bottom: 3px; display: flex; justify-content: space-between; }
+  .pstep-title { font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
+  .pstep-sub { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+  /* Main 3-Column Workspace */
+  .main-grid { display: grid; grid-template-columns: 1.25fr 1.1fr 1.05fr; gap: 14px; align-items: stretch; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .card-head {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 13.5px; font-weight: 700;
+  }
+  .card-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+
+  /* Col 1: Wearable-free Vision & Scoring */
+  .video-box {
+    position: relative; border-radius: 9px; overflow: hidden;
+    background: #04070c; border: 1px solid var(--border); aspect-ratio: 16 / 9;
+  }
+  .video-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-overlay {
+    position: absolute; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 10px;
+  }
+  .v-tag {
+    align-self: flex-start; padding: 3px 9px; border-radius: 6px;
+    background: rgba(7,11,18,0.78); border: 1px solid rgba(56,189,248,0.4);
+    font-size: 11.5px; font-family: var(--mono); color: var(--cyan);
+  }
+  .v-bottom {
+    display: flex; justify-content: space-between; gap: 8px;
+    background: rgba(7,11,18,0.78); padding: 6px 10px; border-radius: 7px; font-size: 11.5px; font-family: var(--mono);
+  }
+
+  .score-panel {
+    background: #0a101b; border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px;
+    display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center;
+  }
+  .score-ring {
+    width: 86px; height: 86px; border-radius: 50%;
+    background: conic-gradient(var(--green) 0deg, var(--green) 320deg, #1e293b 320deg);
+    display: grid; place-items: center; margin: 0 auto;
+  }
+  .score-inner {
+    width: 68px; height: 68px; border-radius: 50%; background: #0a101b;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .score-inner strong { font-size: 22px; font-family: var(--mono); color: var(--green); line-height: 1; }
+  .score-inner span { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .metrics { display: flex; flex-direction: column; gap: 6px; }
+  .m-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .m-row span:first-child { width: 84px; color: var(--muted); }
+  .m-bar { flex: 1; height: 7px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+  .m-fill { height: 100%; border-radius: 999px; background: var(--cyan); transition: width 0.4s ease; }
+  .m-val { width: 34px; text-align: right; font-family: var(--mono); font-size: 11.5px; }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    background: var(--cyan-soft); border: 1px solid rgba(56,189,248,0.35); color: var(--cyan);
+  }
+  .tag.ok { background: var(--green-soft); border-color: rgba(52,211,153,0.4); color: var(--green); }
+  .tag.purp { background: var(--purple-soft); border-color: rgba(167,139,250,0.4); color: var(--purple); }
+  .tag.amb { background: var(--amber-soft); border-color: rgba(245,158,11,0.4); color: var(--amber); }
+
+  /* Col 2: Human Behavior -> Agent -> Robot Language */
+  .trans-box {
+    display: flex; flex-direction: column; gap: 8px; flex: 1;
+  }
+  .layer-box {
+    background: #0a101b; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;
+  }
+  .layer-title {
+    font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .layer-title em { font-style: normal; color: var(--cyan); font-family: var(--mono); }
+  .arrow-mid { text-align: center; font-size: 12px; color: var(--cyan); font-family: var(--mono); line-height: 1; }
+  pre.code {
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: #dbeafe;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .agent-log {
+    background: #0a101b; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;
+    font-size: 12px; line-height: 1.55; max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+  }
+  .alog-item { padding-left: 8px; border-left: 2px solid var(--cyan); color: #cbd5e1; }
+  .alog-item.ok { border-left-color: var(--green); }
+  .alog-item.amb { border-left-color: var(--amber); }
+
+  /* Col 3: Dataset Classification + Imitation Learning + Evolution Curve */
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kpi { background: #0a101b; border: 1px solid var(--border); border-radius: 8px; padding: 9px; text-align: center; }
+  .kpi span { font-size: 11px; color: var(--muted); display: block; }
+  .kpi strong { font-size: 20px; font-family: var(--mono); color: var(--cyan); margin-top: 2px; display: block; }
+  .kpi strong.ok { color: var(--green); }
+  .kpi strong.purp { color: var(--purple); }
+
+  .cat-list { display: flex; flex-direction: column; gap: 7px; }
+  .cat-item {
+    background: #0a101b; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+  }
+  .cat-left { display: flex; flex-direction: column; gap: 2px; }
+  .cat-left small { color: var(--muted); font-size: 11px; }
+  .cat-right { text-align: right; font-family: var(--mono); }
+
+  .chart-box {
+    background: #0a101b; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;
+  }
+  .chart-box svg { width: 100%; height: 150px; display: block; }
+
+  /* Bottom Bar: Interactive Trigger & Sample Pool */
+  .bottom-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+  .cmd-bar { display: flex; gap: 8px; }
+  .cmd-bar input {
+    flex: 1; background: #0a101b; color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 12px; font-size: 13px;
+  }
+  .sample-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .sample-table th, .sample-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  .sample-table th { color: var(--muted); font-weight: 600; font-size: 11.5px; }
+  .badge-pass { color: var(--green); font-weight: 700; }
+  .badge-drop { color: var(--red); font-weight: 700; }
+
+  @media (max-width: 1180px) {
+    .pipe-steps { grid-template-columns: repeat(3, 1fr); }
+    .main-grid, .bottom-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">X5</div>
+      <div>
+        <h1>无穿戴具身数据飞轮 & 自进化 Agent 指挥台</h1>
+        <p>奥比中光 Gemini 2 · 地瓜 RDK X5 (BPU) · Vbot 机器狗 + PiPER 六轴机械臂</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="chip"><span class="dot" id="rdkDot"></span><span id="rdkStatus">RDK X5 实时感知</span></span>
+      <span class="chip"><span class="dot amber"></span><span>策略版本 <strong id="genBadge" style="color:#eef4fc;">Gen-3</strong></span></span>
+      <button class="btn btn-primary" id="btnRunCycle">▶ 演示一次完整自迭代飞轮</button>
+      <button class="btn btn-ok" id="btnAutoLoop">开启自动循环采集</button>
+      <button class="btn btn-danger" id="btnEstop">急停保护</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 6-Stage Data Flywheel Strip -->
+    <section class="pipeline-card">
+      <div class="pipe-head">
+        <span>全链路自进化飞轮（人类自然行为 → Agent 解析评估 → 机器控制语言 → 模仿学习迭代）</span>
+        <span style="font-size:12px;color:var(--muted);" id="pipeStateText">点击任意阶段查看详情，或点右上角「演示一次完整自迭代飞轮」</span>
+      </div>
+      <div class="pipe-steps" id="pipeSteps">
+        <div class="pstep active" data-step="0">
+          <div class="pstep-num"><span>STAGE 01</span><span>22ms</span></div>
+          <div class="pstep-title">无穿戴采集</div>
+          <div class="pstep-sub">Gemini 2 RGB-D + BPU 骨骼实时捕捉人类动作</div>
+        </div>
+        <div class="pstep" data-step="1">
+          <div class="pstep-num"><span>STAGE 02</span><span>SCORE</span></div>
+          <div class="pstep-title">数据质量打分</div>
+          <div class="pstep-sub">清晰度 / 轨迹平滑 / 遮挡率 / 完整性多维评分</div>
+        </div>
+        <div class="pstep" data-step="2">
+          <div class="pstep-num"><span>STAGE 03</span><span>LABEL</span></div>
+          <div class="pstep-title">自动打标分类</div>
+          <div class="pstep-sub">Agent 自动语义标注，剔除低分噪声，归类入库</div>
+        </div>
+        <div class="pstep" data-step="3">
+          <div class="pstep-num"><span>STAGE 04</span><span>RETARGET</span></div>
+          <div class="pstep-title">人→机器语言</div>
+          <div class="pstep-sub">将人类 3D 动作翻译为 PiPER 关节与 Vbot 底盘指令</div>
+        </div>
+        <div class="pstep" data-step="4">
+          <div class="pstep-num"><span>STAGE 05</span><span>TRAIN</span></div>
+          <div class="pstep-title">模仿学习训练</div>
+          <div class="pstep-sub">增量微调残差策略与动作原语（ACT / Residual IL）</div>
+        </div>
+        <div class="pstep" data-step="5">
+          <div class="pstep-num"><span>STAGE 06</span><span>EVOLVE</span></div>
+          <div class="pstep-title">Agent 自我迭代</div>
+          <div class="pstep-sub">真机视觉自验收回流，策略热更新至下一代</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 3-Column Dashboard -->
+    <section class="main-grid">
+      <!-- Column 1: Wearable-Free RGB-D Capture & Quality Scoring -->
+      <div class="card">
+        <div class="card-head">
+          <span>① 无穿戴深度视觉采集 & ② 质量打分</span>
+          <span style="font-size:12px;color:var(--cyan);font-family:var(--mono);" id="camFps">Gemini 2 · 15 fps</span>
+        </div>
+        <div class="card-body">
+          <div class="video-box">
+            <img id="liveCam" src="http://10.204.221.197:8090/stream/rgb" alt="RDK X5 实时画面"
+                 onerror="this.style.display='none'; document.getElementById('simFallback').style.display='flex';" />
+            <div id="simFallback" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#94a3b8;font-size:13px;">
+              <svg width="240" height="120" viewBox="0 0 240 120" fill="none">
+                <circle cx="120" cy="24" r="10" stroke="#38bdf8" stroke-width="2.5"/>
+                <line x1="90" y1="48" x2="150" y2="48" stroke="#34d399" stroke-width="3"/>
+                <line x1="120" y1="34" x2="120" y2="84" stroke="#34d399" stroke-width="3"/>
+                <line x1="150" y1="48" x2="178" y2="66" stroke="#38bdf8" stroke-width="3"/>
+                <line x1="178" y1="66" x2="206" y2="40" stroke="#f59e0b" stroke-width="3.5"/>
+                <circle cx="206" cy="40" r="5" fill="#f59e0b"/>
+                <line x1="90" y1="48" x2="68" y2="76" stroke="#34d399" stroke-width="3"/>
+              </svg>
+              <span>RDK X5 离线演练视图（连上 10.204.221.197:8090 自动切真机实拍）</span>
+            </div>
+            <div class="video-overlay">
+              <span class="v-tag" id="vStatusTag">CAPTURE · 无穿戴 17 点骨骼 + 深度流</span>
+              <div class="v-bottom">
+                <span>BPU: <strong id="bpuMs">22.4 ms</strong></span>
+                <span>深度有效率: <strong id="depthCov">96.2%</strong></span>
+                <span>状态: <strong id="capDecision" style="color:var(--green);">高质量入选</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quality Scoring Panel -->
+          <div class="score-panel">
+            <div class="score-ring" id="scoreRing">
+              <div class="score-inner">
+                <strong id="totalScore">92</strong>
+                <span>综合质量分</span>
+              </div>
+            </div>
+            <div class="metrics">
+              <div class="m-row"><span>骨骼置信度</span><div class="m-bar"><div class="m-fill" id="m1" style="width:94%;background:var(--green);"></div></div><span class="m-val" id="mv1">94</span></div>
+              <div class="m-row"><span>轨迹平滑度</span><div class="m-bar"><div class="m-fill" id="m2" style="width:89%;background:var(--cyan);"></div></div><span class="m-val" id="mv2">89</span></div>
+              <div class="m-row"><span>深度完整度</span><div class="m-bar"><div class="m-fill" id="m3" style="width:95%;background:var(--purple);"></div></div><span class="m-val" id="mv3">95</span></div>
+              <div class="m-row"><span>动作完整度</span><div class="m-bar"><div class="m-fill" id="m4" style="width:90%;background:var(--amber);"></div></div><span class="m-val" id="mv4">90</span></div>
+            </div>
+          </div>
+
+          <!-- Auto Tags -->
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">③ Agent 自动标注标签与入库决策（阈值 ≥ 80 分自动进入训练集）：</div>
+            <div class="tags-row" id="autoTags">
+              <span class="tag ok">✅ 合格样本 (入库训练)</span>
+              <span class="tag">动作类: grasp_icetea</span>
+              <span class="tag purp">场景: 露营第三只手</span>
+              <span class="tag amb">主体: 右手持物</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Human Behavior -> Agent -> Robot Language -->
+      <div class="card">
+        <div class="card-head">
+          <span>④ 人类个人行为 → Agent → 机器控制语言</span>
+          <span style="font-size:11.5px;color:var(--purple);font-family:var(--mono);">Action Retargeting</span>
+        </div>
+        <div class="card-body">
+          <div class="trans-box">
+            <div class="layer-box">
+              <div class="layer-title"><span>1. 人类行为表征（无穿戴观测）</span><em>Human Space</em></div>
+              <pre class="code" id="humanJson">{
+  "source": "Orbbec Gemini 2 + BPU YOLO11n-Pose",
+  "human_intent": "伸手拿取桌面 250ml 统一冰红茶",
+  "wrist_3d_m": [0.324, 0.029, 0.132],
+  "velocity_peak": "0.42 m/s",
+  "quality_score": 92
+}</pre>
+            </div>
+
+            <div class="arrow-mid">↓ Agent 语义解析 · 手眼矩阵 T_ee_cam · 运动学重定向 ↓</div>
+
+            <div class="layer-box" style="border-color:rgba(56,189,248,0.4);">
+              <div class="layer-title"><span>2. 机器执行语言（PiPER + Vbot 统一协议）</span><em>Robot Language</em></div>
+              <pre class="code" id="robotJson">{
+  "skill_id": "CAMP_GRASP_DELIVER",
+  "vbot_base_cmd": {"vx": 0.0, "vy": 0.0, "wz": 0.0, "stance": "LOCK"},
+  "piper_end_pose_mm": [324.0, 29.0, 87.0, -119.0, -6.0, -80.5],
+  "piper_joints_deg": [5.1, 82.4, -71.2, 0.4, 68.5, 2.1],
+  "gripper_mm": 28,
+  "verify_policy": "GEMINI_DUAL_FRAME_CRITIC"
+}</pre>
+            </div>
+
+            <div class="layer-title" style="margin-top:4px;"><span>Agent 实时思考与自检日志</span><em>System 2 Reflection</em></div>
+            <div class="agent-log" id="agentLog">
+              <div class="alog-item">[Agent] 收到深度视觉帧，完成无穿戴 17 点骨骼提取（22.4ms）</div>
+              <div class="alog-item ok">[Critic] 综合质量打分 92/100（≥80），自动打标 grasp_icetea，归入高质量数据集</div>
+              <div class="alog-item">[Retarget] 经腕部手眼矩阵转换，输出 PiPER 6 轴控制语言与夹爪目标</div>
+              <div class="alog-item amb">[Evolve] 已累计新增 12 条高分轨迹，触发轻量残差模仿学习，策略升至 Gen-3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: Categorized Dataset + Imitation Learning + Self-Evolution Curve -->
+      <div class="card">
+        <div class="card-head">
+          <span>⑤ 分类数据集 & ⑥ 模仿学习自我迭代</span>
+          <span style="font-size:11.5px;color:var(--green);font-family:var(--mono);" id="trainState">增量训练就绪</span>
+        </div>
+        <div class="card-body">
+          <div class="kpi-row">
+            <div class="kpi"><span>累计采集片段</span><strong id="kpiTotal">48</strong></div>
+            <div class="kpi"><span>高分入选率</span><strong class="ok" id="kpiPass">83.3%</strong></div>
+            <div class="kpi"><span>当前策略成功率</span><strong class="purp" id="kpiAcc">91.5%</strong></div>
+          </div>
+
+          <div style="font-size:12px;color:var(--muted);">自动分类数据集池（低分模糊/遮挡数据已自动隔离）：</div>
+          <div class="cat-list" id="catList">
+            <div class="cat-item">
+              <div class="cat-left"><strong>🏕️ 桌面精准抓取 (grasp_object)</strong><small>统一冰红茶 / 水瓶 / 工具递送</small></div>
+              <div class="cat-right"><strong style="color:var(--green);" id="cat0">16 条</strong><div style="font-size:10.5px;color:var(--muted);">均分 91.2</div></div>
+            </div>
+            <div class="cat-item">
+              <div class="cat-left"><strong>⚔️ 光剑三向格挡 (saber_block)</strong><small>竖劈横挡 / 左扫 / 右扫预判</small></div>
+              <div class="cat-right"><strong style="color:var(--cyan);" id="cat1">14 条</strong><div style="font-size:10.5px;color:var(--muted);">均分 88.7</div></div>
+            </div>
+            <div class="cat-item">
+              <div class="cat-left"><strong>🚶 人体丝滑跟随 (human_follow)</strong><small>Vbot 狗 + PiPER 协同防抖轨迹</small></div>
+              <div class="cat-right"><strong style="color:var(--purple);" id="cat2">10 条</strong><div style="font-size:10.5px;color:var(--muted);">均分 86.4</div></div>
+            </div>
+            <div class="cat-item" style="border-color:rgba(248,113,113,0.3);">
+              <div class="cat-left"><strong>🗑️ 已过滤低质噪声 (rejected)</strong><small>严重遮挡 / 抖动过猛 / 低于 80 分</small></div>
+              <div class="cat-right"><strong style="color:var(--red);" id="cat3">8 条</strong><div style="font-size:10.5px;color:var(--muted);">已自动剔除</div></div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span style="font-weight:700;">模仿学习自我迭代曲线（成功率 ↑ / 追踪误差 ↓）</span>
+              <span style="color:var(--green);font-family:var(--mono);" id="curveNote">Gen-0 → Gen-3 (+37%)</span>
+            </div>
+            <svg id="evoSvg" viewBox="0 0 420 140"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Agent Command Bar + Recent Scored Data Pool -->
+    <section class="bottom-grid">
+      <div class="card">
+        <div class="card-head">
+          <span>Agent 自然语言指令入口（现场交互演示）</span>
+          <span style="font-size:11.5px;color:var(--muted);">支持露营抓取 / 光剑格挡 / 人体跟随</span>
+        </div>
+        <div class="card-body">
+          <div class="cmd-bar">
+            <input id="agentInput" type="text" value="观察我拿冰红茶的动作，打分入库并转化成 PiPER 抓取指令" placeholder="输入自然语言指令让 Agent 调度全链路..." />
+            <button class="btn btn-primary" id="btnSendAgent">发送给 Agent</button>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="btn" onclick="triggerScenario('grasp')">场景1：抓统一冰红茶（高分入库）</button>
+            <button class="btn" onclick="triggerScenario('saber')">场景2：光剑竖劈格挡（22ms 快脑）</button>
+            <button class="btn" onclick="triggerScenario('follow')">场景3：人体丝滑跟随（狗+臂协同）</button>
+            <button class="btn" onclick="triggerScenario('noisy')">场景4：模拟遮挡噪声（低分自动拦截）</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span>最近采集与自动打标流水（实时数据飞轮记录）</span>
+          <span style="font-size:11.5px;color:var(--muted);">自动清洗 + 增量训练</span>
+        </div>
+        <div class="card-body" style="padding:8px 12px;">
+          <table class="sample-table">
+            <thead>
+              <tr><th>时间</th><th>自动标签</th><th>质量分</th><th>归类</th><th>状态</th></tr>
+            </thead>
+            <tbody id="sampleTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SCENARIOS = {
+      grasp: {
+        label: "grasp_icetea",
+        scene: "露营第三只手",
+        catIdx: 0,
+        score: 94,
+        m: [96, 91, 95, 94],
+        pass: true,
+        human: {
+          source: "Orbbec Gemini 2 + BPU YOLO11n-Pose",
+          human_intent: "右手伸向桌面拿取 250ml 统一冰红茶",
+          wrist_3d_m: [0.324, 0.029, 0.132],
+          velocity_peak: "0.38 m/s",
+          quality_score: 94
+        },
+        robot: {
+          skill_id: "CAMP_GRASP_ICETEA",
+          vbot_base_cmd: { vx: 0.0, vy: 0.0, wz: 0.0, stance: "HOLD_STABLE" },
+          piper_end_pose_mm: [324.0, 29.0, 87.0, -119.0, -6.0, -80.5],
+          gripper_mm: 28,
+          verify_policy: "GEMINI_DUAL_FRAME_CRITIC"
+        },
+        logs: [
+          "[Capture] 捕获无穿戴 RGB-D 动作片段（1.8s，27 帧）",
+          "[Score] 骨骼置信度 96 · 深度完整 95 → 综合得分 94/100（优秀）",
+          "[Label] 自动打标 grasp_icetea，归入「桌面精准抓取」黄金池",
+          "[Retarget] 已将人手轨迹转为 PiPER 6 轴抓取语言并下发执行"
+        ]
+      },
+      saber: {
+        label: "saber_chop_block",
+        scene: "AI 光剑剑客",
+        catIdx: 1,
+        score: 91,
+        m: [93, 88, 92, 91],
+        pass: true,
+        human: {
+          source: "Orbbec Gemini 2 + BPU YOLO11n-Pose (22ms)",
+          human_intent: "对手右手高举向下竖劈（VERTICAL）",
+          rel_wrist_disp: { dx: 0.06, dy: 0.94, shoulder_norm: 1.0 },
+          quality_score: 91
+        },
+        robot: {
+          skill_id: "BLOCK_HORIZONTAL",
+          vbot_base_cmd: { vx: 0.0, vy: 0.0, wz: 0.0, stance: "COMBAT_BRACE" },
+          piper_joints_deg: [4.0, 62.5, -54.0, 0.0, 12.0, 88.0],
+          speed_pct: 65,
+          latency_ms: 22.4
+        },
+        logs: [
+          "[Capture] 快脑 BPU 22ms 锁定对手竖劈轨迹，过滤抬手蓄力阶段",
+          "[Score] 动作干脆清晰 → 综合得分 91/100（合格入选）",
+          "[Label] 自动打标 saber_chop_block，更新对手剑风转移矩阵",
+          "[Retarget] 瞬间转为横剑格挡指令 BLOCK_HORIZONTAL（提前量 +80ms）"
+        ]
+      },
+      follow: {
+        label: "human_follow_smooth",
+        scene: "狗臂协同跟随",
+        catIdx: 2,
+        score: 89,
+        m: [91, 92, 87, 86],
+        pass: true,
+        human: {
+          source: "Gemini 2 + BPU Pose + Kalman Filter",
+          human_intent: "操作者向左侧缓步移动并抬手示意",
+          person_dist_m: 1.35,
+          target_bearing_deg: -14.5,
+          quality_score: 89
+        },
+        robot: {
+          skill_id: "WHOLE_BODY_FOLLOW",
+          vbot_base_cmd: { vx: 0.28, vy: 0.0, wz: 0.22, smooth_alpha: 0.22 },
+          piper_keep_pose: "SAFE_FOLD_LOOK",
+          distance_guard_m: 1.0
+        },
+        logs: [
+          "[Capture] 持续跟踪人体肩心坐标，卡尔曼滤波消除步态抖动",
+          "[Score] 轨迹平滑度 92 → 综合得分 89/100（入选跟随训练集）",
+          "[Label] 自动打标 human_follow_smooth，用于优化狗臂防抖增益",
+          "[Retarget] 输出 Vbot 平滑底盘速度 (vx=0.28, wz=0.22) + PiPER 稳态保持"
+        ]
+      },
+      noisy: {
+        label: "occluded_motion_noise",
+        scene: "异常数据拦截",
+        catIdx: 3,
+        score: 54,
+        m: [58, 42, 61, 55],
+        pass: false,
+        human: {
+          source: "Orbbec Gemini 2",
+          human_intent: "画面严重遮挡且骨骼发生单帧跳变",
+          occlusion_ratio: "48%",
+          quality_score: 54
+        },
+        robot: {
+          skill_id: "SAFE_HOLD_REJECT",
+          action: "REJECT_DATA_AND_HOLD_POSITION",
+          reason: "Quality score 54 < threshold 80, blocked from training & actuation"
+        },
+        logs: [
+          "[Capture] 检测到剧烈骨骼跳变与 48% 局部遮挡",
+          "[Score] 综合得分仅 54/100（低于 80 分安全门槛）",
+          "[Filter] 自动拦截！打标 occluded_noise 并隔离，防止污染模仿学习模型",
+          "[Safety] 机械臂与机器狗保持原地安全待机，拒绝误动作"
+        ]
+      }
+    };
+
+    let state = {
+      gen: 3,
+      total: 48,
+      passed: 40,
+      cats: [16, 14, 10, 8],
+      curve: [54, 68, 81, 91.5],
+      rows: [
+        { time: "21:04:12", tag: "grasp_icetea", score: 94, cat: "桌面抓取", pass: true },
+        { time: "21:05:38", tag: "saber_chop_block", score: 91, cat: "光剑格挡", pass: true },
+        { time: "21:06:19", tag: "occluded_noise", score: 54, cat: "低质剔除", pass: false },
+        { time: "21:07:45", tag: "human_follow", score: 89, cat: "人体跟随", pass: true },
+      ]
+    };
+
+    function renderCurve() {
+      const svg = document.getElementById("evoSvg");
+      const pts = state.curve;
+      const W = 420, H = 140, padL = 36, padR = 18, padT = 16, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const stepX = plotW / Math.max(1, pts.length - 1);
+
+      let grid = "";
+      [50, 75, 100].forEach(val => {
+        const y = padT + plotH * (1 - (val - 40) / 60);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e293b" stroke-dasharray="3 3"/>`;
+        grid += `<text x="6" y="${y + 4}" fill="#64748b" font-size="10" font-family="Consolas">${val}%</text>`;
+      });
+
+      const coords = pts.map((v, i) => [
+        padL + i * stepX,
+        padT + plotH * (1 - (Math.min(99, Math.max(40, v)) - 40) / 60)
+      ]);
+      const poly = coords.map(p => p.join(",")).join(" ");
+      const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1][0]},${padT + plotH}`;
+
+      let dots = "";
+      coords.forEach(([x, y], i) => {
+        dots += `<circle cx="${x}" cy="${y}" r="4.5" fill="#34d399" stroke="#070b12" stroke-width="2"/>`;
+        dots += `<text x="${x}" y="${y - 8}" text-anchor="middle" fill="#eef4fc" font-size="10" font-family="Consolas">${pts[i].toFixed(1)}%</text>`;
+        dots += `<text x="${x}" y="${H - 6}" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Consolas">Gen-${i}</text>`;
+      });
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#34d399" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        ${grid}
+        <polygon points="${area}" fill="url(#gArea)"/>
+        <polyline points="${poly}" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        ${dots}
+      `;
+      const gain = (pts[pts.length - 1] - pts[0]).toFixed(1);
+      document.getElementById("curveNote").textContent = `Gen-0 → Gen-${pts.length - 1} (+${gain}%)`;
+    }
+
+    function renderState() {
+      document.getElementById("genBadge").textContent = `Gen-${state.gen}`;
+      document.getElementById("kpiTotal").textContent = state.total;
+      document.getElementById("kpiPass").textContent = ((state.passed / state.total) * 100).toFixed(1) + "%";
+      document.getElementById("kpiAcc").textContent = state.curve[state.curve.length - 1].toFixed(1) + "%";
+      state.cats.forEach((c, i) => document.getElementById("cat" + i).textContent = c + " 条");
+      document.getElementById("sampleTbody").innerHTML = state.rows.slice(0, 5).map(r => `
+        <tr>
+          <td style="font-family:var(--mono);color:var(--muted);">${r.time}</td>
+          <td style="font-family:var(--mono);">${r.tag}</td>
+          <td style="font-family:var(--mono);font-weight:700;color:${r.pass ? 'var(--green)' : 'var(--red)'};">${r.score}</td>
+          <td>${r.cat}</td>
+          <td class="${r.pass ? 'badge-pass' : 'badge-drop'}">${r.pass ? '✅ 入库训练' : '✖ 过滤丢弃'}</td>
+        </tr>
+      `).join("");
+      renderCurve();
+    }
+
+    function highlightStep(idx) {
+      document.querySelectorAll(".pstep").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+        el.classList.toggle("done", i < idx);
+      });
+    }
+
+    function addLog(text, cls = "") {
+      const box = document.getElementById("agentLog");
+      const div = document.createElement("div");
+      div.className = "alog-item " + cls;
+      div.textContent = text;
+      box.prepend(div);
+      while (box.children.length > 10) box.lastChild.remove();
+    }
+
+    function applyScenario(key) {
+      const sc = SCENARIOS[key];
+      const deg = Math.round((sc.score / 100) * 360);
+      const col = sc.pass ? "var(--green)" : "var(--red)";
+      document.getElementById("scoreRing").style.background = `conic-gradient(${col} 0deg, ${col} ${deg}deg, #1e293b ${deg}deg)`;
+      document.getElementById("totalScore").textContent = sc.score;
+      document.getElementById("totalScore").style.color = col;
+      sc.m.forEach((v, i) => {
+        document.getElementById("m" + (i + 1)).style.width = v + "%";
+        document.getElementById("mv" + (i + 1)).textContent = v;
+      });
+      document.getElementById("capDecision").textContent = sc.pass ? "高质量入选" : "低分已过滤";
+      document.getElementById("capDecision").style.color = col;
+
+      document.getElementById("autoTags").innerHTML = `
+        <span class="tag ${sc.pass ? 'ok' : 'amb'}">${sc.pass ? '✅ 合格入库 (≥80)' : '✖ 低分拦截 (<80)'}</span>
+        <span class="tag">标签: ${sc.label}</span>
+        <span class="tag purp">分类: ${sc.scene}</span>
+      `;
+      document.getElementById("humanJson").textContent = JSON.stringify(sc.human, null, 2);
+      document.getElementById("robotJson").textContent = JSON.stringify(sc.robot, null, 2);
+    }
+
+    let runningCycle = false;
+    async function triggerScenario(key) {
+      if (runningCycle) return;
+      runningCycle = true;
+      const sc = SCENARIOS[key];
+      const stepLabels = [
+        "Stage 01: 无穿戴深度相机采集人类行为...",
+        "Stage 02: 多维度计算数据质量得分...",
+        "Stage 03: Agent 自动打标签并按质量分类...",
+        "Stage 04: 人类行为重定向翻译为机器控制语言...",
+        "Stage 05: 高分样本触发模仿学习增量微调...",
+        "Stage 06: 策略热更新完成，Agent 进入下一代迭代！"
+      ];
+
+      applyScenario(key);
+      for (let i = 0; i < 6; i++) {
+        highlightStep(i);
+        document.getElementById("pipeStateText").textContent = stepLabels[i];
+        if (sc.logs[i]) addLog(sc.logs[i], i === 1 ? (sc.pass ? "ok" : "amb") : "");
+        if (i === 4 && sc.pass) {
+          document.getElementById("trainState").textContent = "增量模仿学习中...";
+        }
+        await new Promise(r => setTimeout(r, 520));
+      }
+
+      // Update dataset & flywheel curve
+      state.total += 1;
+      if (sc.pass) state.passed += 1;
+      state.cats[sc.catIdx] += 1;
+      const catNames = ["桌面抓取", "光剑格挡", "人体跟随", "低质剔除"];
+      state.rows.unshift({
+        time: new Date().toLocaleTimeString().slice(0, 8),
+        tag: sc.label,
+        score: sc.score,
+        cat: catNames[sc.catIdx],
+        pass: sc.pass
+      });
+      if (sc.pass && state.curve.length < 7) {
+        state.gen += 1;
+        const last = state.curve[state.curve.length - 1];
+        state.curve.push(Math.min(98.2, +(last + (99 - last) * 0.24).toFixed(1)));
+        addLog(`[Evolve] 新策略 Gen-${state.gen} 验收通过，成功率提升至 ${state.curve[state.curve.length - 1]}%`, "ok");
+      }
+      document.getElementById("trainState").textContent = `策略 Gen-${state.gen} 已热更新`;
+      renderState();
+      runningCycle = false;
+    }
+
+    document.getElementById("btnRunCycle").onclick = () => triggerScenario("grasp");
+    document.getElementById("btnSendAgent").onclick = () => {
+      const txt = document.getElementById("agentInput").value;
+      if (txt.includes("剑") || txt.includes("劈")) triggerScenario("saber");
+      else if (txt.includes("跟") || txt.includes("狗")) triggerScenario("follow");
+      else if (txt.includes("遮") || txt.includes("噪")) triggerScenario("noisy");
+      else triggerScenario("grasp");
+    };
+
+    let autoTimer = null;
+    const autoKeys = ["grasp", "saber", "follow", "noisy"];
+    let autoIdx = 0;
+    document.getElementById("btnAutoLoop").onclick = () => {
+      const b = document.getElementById("btnAutoLoop");
+      if (autoTimer) {
+        clearInterval(autoTimer); autoTimer = null;
+        b.textContent = "开启自动循环采集";
+      } else {
+        b.textContent = "暂停自动循环";
+        triggerScenario(autoKeys[autoIdx++ % autoKeys.length]);
+        autoTimer = setInterval(() => triggerScenario(autoKeys[autoIdx++ % autoKeys.length]), 4600);
+      }
+    };
+
+    document.getElementById("btnEstop").onclick = async () => {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById("btnAutoLoop").textContent = "开启自动循环采集"; }
+      addLog("[SAFETY] 已触发全局急停保护，所有执行器进入安全锁定", "amb");
+      try { await fetch("http://10.204.221.197:8090/api/stop", { method: "POST" }); } catch (_) {}
+    };
+
+    document.querySelectorAll(".pstep").forEach(el => {
+      el.addEventListener("click", () => highlightStep(parseInt(el.dataset.step)));
+    });
+
+    // Live poll from RDK X5 if online
+    async function pollRdk() {
+      try {
+        const r = await fetch("http://10.204.221.197:8090/api/state", { signal: AbortSignal.timeout(1200) });
+        if (r.ok) {
+          const d = await r.json();
+          document.getElementById("rdkDot").className = "dot";
+          document.getElementById("rdkStatus").textContent = `RDK X5 在线 · ${d.cam_online ? 'Gemini 2 就绪' : '待机'}`;
+          return;
+        }
+      } catch (_) {}
+      document.getElementById("rdkDot").className = "dot amber";
+      document.getElementById("rdkStatus").textContent = "本地演练模式 (RDK 离线)";
+    }
+
+    renderState();
+    pollRdk();
+    setInterval(pollRdk, 3500);
+  </script>
+</body>
+</html>
